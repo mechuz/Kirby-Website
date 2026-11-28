@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-27T18:59:51Z",
+ "fetched_at": "2026-11-28T17:32:51Z",
  "sources": [
   {
    "name": "Senior Housing News",
@@ -68,7 +68,7 @@
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/mind_brain/alzheimer's.xml",
    "ok": true,
-   "count": 6,
+   "count": 5,
    "error": ""
   },
   {
@@ -108,6 +108,12 @@
   }
  ],
  "items": [
+  {
+   "title": "Yale scientists may have found a shortcut to the anti-aging benefits of eating less",
+   "link": "https://www.sciencedaily.com/releases/2026/11/261128010416.htm",
+   "source": "ScienceDaily",
+   "published": "2026-11-28T13:44:12Z"
+  },
   {
    "title": "12 strategies to cut your risk of dementia. Take this quiz to start",
    "link": "https://www.npr.org/2026/11/27/nx-s1-6050867/prevent-dementia-alzheimers-your-turn",
@@ -257,18 +263,6 @@
    "link": "https://www.sciencedaily.com/releases/2026/11/261114202130.htm",
    "source": "ScienceDaily",
    "published": "2026-11-15T04:31:56Z"
-  },
-  {
-   "title": "Stanford scientists discover hidden brain signals that predict Alzheimer’s years before symptoms",
-   "link": "https://www.sciencedaily.com/releases/2026/11/261112230444.htm",
-   "source": "ScienceDaily",
-   "published": "2026-11-14T12:25:05Z"
-  },
-  {
-   "title": "Yale scientists reveal what really slows aging and what doesn't",
-   "link": "https://www.sciencedaily.com/releases/2026/11/261112230452.htm",
-   "source": "ScienceDaily",
-   "published": "2026-11-14T04:26:12Z"
   }
  ]
 }
