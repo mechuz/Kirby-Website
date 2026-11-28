@@ -140,7 +140,7 @@
         },
         rpc: function (name, args) {
           var u = me();
-          if (name === "my_profile") return Promise.resolve({ data: u ? { id: u.id, username: u.username, name: u.name, role: u.role, depts: u.depts, mustChangePassword: false } : null, error: null });
+          if (name === "my_profile") return Promise.resolve({ data: u ? { id: u.id, username: u.username, name: u.name, role: u.role, depts: u.depts, mustChangePassword: false, canReopen: u.username === "partner" } : null, error: null });
           if (name === "password_changed") return Promise.resolve({ data: null, error: null });
           if (name === "team_status") {
             if (!u || u.role !== "admin") return Promise.resolve({ data: [], error: null });

@@ -732,7 +732,7 @@ function submittedBanner(c, dept, date, id){
     h("strong", {}, "Submitted " + fmtStamp(c.submittedAt) + (c.submittedBy && S.people.get(c.submittedBy) ? " by " + S.people.get(c.submittedBy) : "")), isLate(c, date) ? h("span", {class:"chip warn"}, "After the 2:30 PM deadline") : null,
     h("span", {}, "Signed: " + (c.signature || "—")),
     h("span", {class:"spacer"}),
-    canEditData(dept.id) ? h("button", {class:"btn small", type:"button", onclick:() => writeDoc("checks", id, baseFields(date, dept.id, {submitted:false, reopenedAt:new Date().toISOString()}))}, "Reopen to correct") : null);
+    S.profile && S.profile.canReopen ? h("button", {class:"btn small", type:"button", onclick:() => writeDoc("checks", id, baseFields(date, dept.id, {submitted:false, reopenedAt:new Date().toISOString()}))}, "Reopen to correct") : null);
 }
 function signoff(dept, date, id, x, c, locked){
   const ncIds = dept.items.map((_, i) => i + 1).filter(n => x.marks[n] === "NC");
@@ -1335,7 +1335,7 @@ async function loadProfile(){
     render(true); renderStatus(); return;
   }
   const d = res.data;
-  S.profile = {id:d.id, username:d.username, name:d.name || d.username, role:d.role, depts:d.depts || [], mustChangePassword:!!d.mustChangePassword};
+  S.profile = {id:d.id, username:d.username, name:d.name || d.username, role:d.role, depts:d.depts || [], mustChangePassword:!!d.mustChangePassword, canReopen:!!d.canReopen};
   applyVisibility(S.profile);
   if (IS_DEMO) S.profile.termsOk = true;
   else {

@@ -556,3 +556,17 @@ grant execute on function public.accept_terms(text, text) to authenticated;
 -- Who has agreed (run in the SQL Editor):
 --   select s.full_name, t.version, t.accepted_at at time zone 'America/Chicago' as accepted_central
 --   from public.staff s left join public.staff_terms t on t.user_id = s.user_id order by s.full_name;
+
+-- ------------------------------------------- reopening checklists: Kena only ---
+-- (Applied to the live project as migration "only_kena_can_reopen".)
+-- Only accounts with can_reopen = true may reopen a submitted checklist. Currently Kena.
+alter table public.staff add column if not exists can_reopen boolean not null default false;
+update public.staff set can_reopen = (username = 'kena');
+create or replace function public.my_profile()
+returns json language sql stable security definer set search_path = public as $$
+  select json_build_object('id', user_id, 'username', username, 'name', full_name, 'role', role,
+    'depts', depts, 'mustChangePassword', must_change_password, 'canReopen', can_reopen)
+  from public.staff where user_id = auth.uid() and active
+$$;
+-- save_doc: the reopen rule is the only change from the version above:
+--   if exists_row and submitted and (p_patch->>'submitted') = 'false' and not me.can_reopen then raise ...
