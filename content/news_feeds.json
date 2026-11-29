@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-28T17:32:51Z",
+ "fetched_at": "2026-11-29T17:51:33Z",
  "sources": [
   {
    "name": "Senior Housing News",
@@ -108,6 +108,12 @@
   }
  ],
  "items": [
+  {
+   "title": "Memory loss may not be the first warning sign of Alzheimer’s",
+   "link": "https://www.sciencedaily.com/releases/2026/11/261127203635.htm",
+   "source": "ScienceDaily",
+   "published": "2026-11-29T13:17:14Z"
+  },
   {
    "title": "Yale scientists may have found a shortcut to the anti-aging benefits of eating less",
    "link": "https://www.sciencedaily.com/releases/2026/11/261128010416.htm",
@@ -257,12 +263,6 @@
    "link": "https://www.sciencedaily.com/releases/2026/11/261114202233.htm",
    "source": "ScienceDaily",
    "published": "2026-11-18T11:53:30Z"
-  },
-  {
-   "title": "Alzheimer’s may start shrinking two brain regions years before memory loss",
-   "link": "https://www.sciencedaily.com/releases/2026/11/261114202130.htm",
-   "source": "ScienceDaily",
-   "published": "2026-11-15T04:31:56Z"
   }
  ]
 }
