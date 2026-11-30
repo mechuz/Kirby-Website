@@ -1,11 +1,11 @@
 {
- "fetched_at": "2026-11-29T17:51:33Z",
+ "fetched_at": "2026-11-30T22:36:01Z",
  "sources": [
   {
    "name": "Senior Housing News",
    "url": "https://seniorhousingnews.com/feed/",
    "ok": true,
-   "count": 6,
+   "count": 4,
    "error": ""
   },
   {
@@ -33,7 +33,7 @@
    "name": "KFF Health News",
    "url": "https://kffhealthnews.org/topics/aging/feed/",
    "ok": true,
-   "count": 1,
+   "count": 2,
    "error": ""
   },
   {
@@ -89,7 +89,7 @@
    "name": "NPR Health",
    "url": "https://feeds.npr.org/1128/rss.xml",
    "ok": true,
-   "count": 2,
+   "count": 1,
    "error": ""
   },
   {
@@ -108,6 +108,42 @@
   }
  ],
  "items": [
+  {
+   "title": "Save the Date: Argentum Advocates Year-End Policy Briefing",
+   "link": "https://www.argentum.org/save-the-date-argentum-advocates-year-end-policy-briefing/",
+   "source": "Argentum",
+   "published": "2026-11-30T20:26:29Z"
+  },
+  {
+   "title": "ICYMI: Argentum Urges Treasury to Protect Senior Living Investment in ROAD to Housing Rule",
+   "link": "https://www.argentum.org/icymi-argentum-urges-treasury-to-protect-senior-living-investment-in-road-to-housing-rule/",
+   "source": "Argentum",
+   "published": "2026-11-30T20:06:03Z"
+  },
+  {
+   "title": "This Wednesday: Senate Aging Committee to Examine Caregivers and AI",
+   "link": "https://www.argentum.org/this-wednesday-senate-aging-committee-to-examine-caregivers-and-ai/",
+   "source": "Argentum",
+   "published": "2026-11-30T19:58:09Z"
+  },
+  {
+   "title": "National Media Spotlights Aging and Long-Term Care",
+   "link": "https://www.argentum.org/national-media-spotlights-aging-and-long-term-care/",
+   "source": "Argentum",
+   "published": "2026-11-30T19:43:18Z"
+  },
+  {
+   "title": "Congress Returns with Year-End Deadlines and Senior Living Priorities in Focus",
+   "link": "https://www.argentum.org/congress-returns-with-year-end-deadlines-and-senior-living-priorities-in-focus/",
+   "source": "Argentum",
+   "published": "2026-11-30T19:33:09Z"
+  },
+  {
+   "title": "A Little Extra Weight May Benefit Older People",
+   "link": "https://kffhealthnews.org/aging/bmi-older-adults-extra-weight-longevity-obesity-paradox-new-old-age/",
+   "source": "KFF Health News",
+   "published": "2026-11-30T10:00:00Z"
+  },
   {
    "title": "Memory loss may not be the first warning sign of Alzheimer’s",
    "link": "https://www.sciencedaily.com/releases/2026/11/261127203635.htm",
@@ -163,12 +199,6 @@
    "published": "2026-11-25T14:36:19Z"
   },
   {
-   "title": "What Senior Living Leaders Took From the 2026 Leadership Summit",
-   "link": "https://www.argentum.org/what-senior-living-leaders-took-from-the-2026-leadership-summit/",
-   "source": "Argentum",
-   "published": "2026-11-25T14:35:57Z"
-  },
-  {
    "title": "New nose drops restore youthful memory and fight Alzheimer’s in aging mice",
    "link": "https://www.sciencedaily.com/releases/2026/11/261123005337.htm",
    "source": "ScienceDaily",
@@ -193,58 +223,16 @@
    "published": "2026-11-23T22:39:39Z"
   },
   {
-   "title": "What an Emergency Plan Looks Like in Practice",
-   "link": "https://www.argentum.org/what-an-emergency-plan-looks-like-in-practice/",
-   "source": "Argentum",
-   "published": "2026-11-23T20:13:13Z"
-  },
-  {
-   "title": "Argentum Leadership Summit Examines the Policies Shaping Senior Living",
-   "link": "https://www.argentum.org/argentum-leadership-summit-examines-the-policies-shaping-senior-living/",
-   "source": "Argentum",
-   "published": "2026-11-23T19:44:09Z"
-  },
-  {
-   "title": "Half the Ledger: Why Record Demand Hasn’t Produced Record Development",
-   "link": "https://www.argentum.org/half-the-ledger-why-record-demand-hasnt-produced-record-development/",
-   "source": "Argentum",
-   "published": "2026-11-23T19:06:19Z"
-  },
-  {
-   "title": "Making the Holidays a Time for Connection in Senior Living",
-   "link": "https://www.argentum.org/making-the-holidays-a-time-for-connection-in-senior-living/",
-   "source": "Argentum",
-   "published": "2026-11-23T18:58:00Z"
-  },
-  {
-   "title": "'Medicare for all' is back on the drawing board. Does it stand a better chance this time?",
-   "link": "https://www.npr.org/2026/11/23/nx-s1-6047706/health-medicare-for-all-chances",
-   "source": "NPR Health",
-   "published": "2026-11-23T16:00:49Z"
-  },
-  {
    "title": "Alzheimer’s breakthrough exposes a hidden flaw in the brain’s cleanup system",
    "link": "https://www.sciencedaily.com/releases/2026/11/261120075600.htm",
    "source": "ScienceDaily",
    "published": "2026-11-22T03:00:27Z"
   },
   {
-   "title": "Senior Living Marketers Prepare for ‘Zero-Click Move-ins’ as Prospects Use AI Tools",
-   "link": "https://seniorhousingnews.com/2026/11/20/senior-living-marketers-prepare-for-zero-click-move-ins-as-prospects-use-ai-tools/",
-   "source": "Senior Housing News",
-   "published": "2026-11-20T20:19:13Z"
-  },
-  {
    "title": "This simple habit is linked to a 33% lower risk of Alzheimer's",
    "link": "https://www.sciencedaily.com/releases/2026/11/261118065536.htm",
    "source": "ScienceDaily",
    "published": "2026-11-20T12:06:07Z"
-  },
-  {
-   "title": "In the Pipeline: Cedarhurst Plans Latest Nebraska Development; Covenant Starts on Expansions",
-   "link": "https://seniorhousingnews.com/2026/11/19/in-the-pipeline-cedarhurst-plans-latest-nebraska-development-covenant-starts-on-expansions/",
-   "source": "Senior Housing News",
-   "published": "2026-11-19T22:13:14Z"
   },
   {
    "title": "What’s Behind a Recent Spike in Early Social Security Claims?",
