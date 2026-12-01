@@ -666,7 +666,8 @@ function viewChecklists(){
 
   const viewOnly = !canEditData(dept.id) ? h("div", {class:"panel note"}, "View only. Your account can fill in: " + (myDepts().map(d => d.short).join(", ") || "no departments") + ".") : null;
   return h("div", {class:"stack"}, noDbNotice(), urgentBanner(), head, viewOnly,
-    x.submitted ? submittedBanner(c, dept, date, id) : null, meta, prog, items, signoff(dept, date, id, x, c, locked));
+    x.submitted ? submittedBanner(c, dept, date, id) : null, c.reopenedBy ? reopenNote(c) : null,
+    meta, prog, lastChangedLine(c), items, signoff(dept, date, id, x, c, locked));
 }
 // Section heading (the original paper form) before the first item of each section
 function secOf(dept, i){ let s = null; for (const x of dept.sections || []) if (i >= x.start) s = x; return s; }
@@ -700,7 +701,7 @@ function findingBlock(dept, date, n, text, aid, act, readonly){
         act.urgent ? h("span", {class:"chip urgent"}, "Resident safety") : null,
         h("span", {class:"t", style:"flex:1 1 200px"}, act.deficiency || ""),
         h("button", {class:"btn small", type:"button", onclick:() => { S.openAction = aid; S.actFilter = "all"; go("actions"); }}, "Open in tracker")),
-      h("div", {class:"note"}, [act.responsible ? "Responsible: " + act.responsible : null, act.targetDate ? "Target " + fmtDay(act.targetDate) : null].filter(Boolean).join(" · ")));
+      h("div", {class:"note"}, [act.responsible ? "Responsible: " + act.responsible : null, act.targetDate ? "Target " + fmtDay(act.targetDate) : null, act.updatedBy ? "Last changed by " + whoName(act.updatedBy) + " · " + fmtStamp(act.updatedAt) : null].filter(Boolean).join(" · ")));
   }
   if (readonly) return h("div", {class:"finding"}, h("span", {class:"note"}, "Needs correction. No finding has been logged yet."));
   const d = S.drafts[aid] || (S.drafts[aid] = act ? {deficiency:act.deficiency||"", safety:act.safety||"", corrective:act.corrective||"", responsible:act.responsible||"", targetDate:act.targetDate||"", urgent:!!act.urgent} : {deficiency:"", safety:"", corrective:"", responsible:"", targetDate:addDays(today(), 1), urgent:false});
@@ -727,12 +728,85 @@ function findingBlock(dept, date, n, text, aid, act, readonly){
       }}, act ? "Update finding" : "Log finding"),
       act ? h("button", {class:"btn", type:"button", onclick:() => { S.openFinding = null; delete S.drafts[aid]; render(); }}, "Cancel") : null));
 }
+// Reopen reasons typed but not yet sent, kept per checklist so a re-render does not lose them
+const reopenDraft = {};
+function whoName(uid){ return (uid && S.people.get(uid)) || "a staff member"; }
+function lastChangedLine(c){
+  return c.updatedBy ? h("div", {class:"note"}, "Last changed by " + whoName(c.updatedBy) + " · " + fmtStamp(c.updatedAt)) : null;
+}
+// Shown whenever a checklist has been reopened, so the trail stays visible
+function reopenNote(c){
+  return h("div", {class:"panel note", style:"margin:0"},
+    h("strong", {}, "Reopened " + fmtStamp(c.reopenedAt) + " by " + whoName(c.reopenedBy)),
+    c.reopenReason ? h("div", {}, "Reason: " + c.reopenReason) : null,
+    c.previousSubmittedBy ? h("div", {}, "Earlier submission kept on record: " + fmtStamp(c.previousSubmittedAt) + " by " + whoName(c.previousSubmittedBy) + (c.previousSignature ? ", signed " + c.previousSignature : "")) : null);
+}
 function submittedBanner(c, dept, date, id){
+  const can = !!(S.profile && S.profile.canReopen);
+  const typed = () => (reopenDraft[id] || "").trim();
+  const reopenBtn = can ? h("button", {class:"btn small", type:"button", disabled: typed().length < 3, onclick:() => {
+    const reason = typed(); if (reason.length < 3) return;
+    delete reopenDraft[id];
+    writeDoc("checks", id, baseFields(date, dept.id, {submitted:false, reopenReason:reason}));
+    toast("Checklist reopened. Make the changes, then submit again.");
+  }}, "Reopen to correct") : null;
+  const reasonBox = can ? h("div", {class:"field", style:"width:100%"},
+    h("label", {for:"reopen-" + id}, "Why reopen it? (required, at least 3 characters)"),
+    h("textarea", {class:"input", id:"reopen-" + id, rows:"2", value:reopenDraft[id] || "", placeholder:"For example: item 4 was marked in error",
+      oninput:e => { reopenDraft[id] = e.target.value; reopenBtn.disabled = typed().length < 3; }})) : null;
   return h("div", {class:"submitted"},
     h("strong", {}, "Submitted " + fmtStamp(c.submittedAt) + (c.submittedBy && S.people.get(c.submittedBy) ? " by " + S.people.get(c.submittedBy) : "")), isLate(c, date) ? h("span", {class:"chip warn"}, "After the 2:30 PM deadline") : null,
     h("span", {}, "Signed: " + (c.signature || "—")),
     h("span", {class:"spacer"}),
-    S.profile && S.profile.canReopen ? h("button", {class:"btn small", type:"button", onclick:() => writeDoc("checks", id, baseFields(date, dept.id, {submitted:false, reopenedAt:new Date().toISOString()}))}, "Reopen to correct") : null);
+    reasonBox, reopenBtn);
+}
+
+/* ---- Activity log: leadership only. Who changed, submitted or reopened what, and who signed in. */
+const ACT = {rows:null, access:null, err:null, busy:false};
+const TABLE_LABEL = {checks:"Checklist", actions:"Corrective action", audits:"Audit"};
+const EVENT_LABEL = {open:"Signed in", view:"Viewed a page", print:"Printed", export:"Exported", auto_lock:"Signed out automatically", sign_out:"Signed out"};
+async function loadActivity(){
+  ACT.busy = true; ACT.err = null; render(true);
+  try {
+    const [ch, ac] = await Promise.all([
+      S.sb.from("change_log").select("at,user_id,table_name,doc_id,patch").order("at", {ascending:false}).limit(200),
+      S.sb.from("access_log").select("at,user_id,event,detail").order("at", {ascending:false}).limit(200)]);
+    if (ch.error || ac.error) throw (ch.error || ac.error);
+    ACT.rows = ch.data || []; ACT.access = ac.data || [];
+  } catch (e) { ACT.err = "Could not load the activity log. " + (e && e.message ? e.message : ""); }
+  ACT.busy = false; render(true);
+}
+function describeChange(p){
+  p = p || {};
+  if (p.submitted === false) return "Reopened" + (p.reopenReason ? ": " + p.reopenReason : "");
+  if (p.submitted === true) return "Submitted";
+  if (p.status) return "Status set to " + p.status;
+  if (p.marks) return "Answers changed";
+  if (p.deficiency || p.corrective) return "Finding details changed";
+  if (p.reviewer) return "Reviewer named";
+  return "Details changed";
+}
+function activityPanel(){
+  if (!S.profile || S.profile.role !== "admin") return null;
+  const head = h("h2", {style:"font-size:16px"}, "Activity log (leadership only)");
+  if (ACT.rows === null) return h("section", {class:"panel stack", style:"gap:10px"}, head,
+    h("p", {class:"note", style:"margin:0"}, "Who changed, submitted or reopened each checklist, action and audit, and who signed in or viewed pages. Shows the latest 200 of each."),
+    h("button", {class:"btn", type:"button", disabled:ACT.busy, onclick:loadActivity}, ACT.busy ? "Loading…" : "Show activity"),
+    ACT.err ? h("div", {class:"err"}, ACT.err) : null);
+  const listStyle = "list-style:none;padding:0;margin:0;display:grid;gap:10px";
+  const changes = ACT.rows.map(r => h("li", {},
+    h("div", {class:"note"}, fmtStamp(r.at) + " · " + whoName(r.user_id)),
+    h("div", {}, (TABLE_LABEL[r.table_name] || r.table_name) + " — " + describeChange(r.patch))));
+  const access = ACT.access.map(r => h("li", {},
+    h("div", {class:"note"}, fmtStamp(r.at) + " · " + whoName(r.user_id)),
+    h("div", {}, (EVENT_LABEL[r.event] || r.event) + (r.detail ? " · " + r.detail : ""))));
+  return h("section", {class:"panel stack", style:"gap:12px"}, head,
+    h("div", {class:"row"}, h("span", {class:"note"}, "Newest first. Only leadership can see this."), h("span", {class:"spacer"}),
+      h("button", {class:"btn small", type:"button", disabled:ACT.busy, onclick:loadActivity}, ACT.busy ? "Loading…" : "Refresh")),
+    h("h3", {class:"sec-h"}, "Changes to records"),
+    h("ul", {style:listStyle}, changes.length ? changes : h("li", {class:"note"}, "No changes recorded yet.")),
+    h("h3", {class:"sec-h"}, "Sign-ins and page views"),
+    h("ul", {style:listStyle}, access.length ? access : h("li", {class:"note"}, "Nothing recorded yet.")));
 }
 function signoff(dept, date, id, x, c, locked){
   const ncIds = dept.items.map((_, i) => i + 1).filter(n => x.marks[n] === "NC");
@@ -1317,7 +1391,7 @@ function viewAccount(){
       h("div", {class:"row"}, h("button", {class:"btn", type:"button", onclick:signOut}, "Sign out of this phone"),
         IS_DEMO ? h("button", {class:"btn", type:"button", onclick:() => window.KG_DEMO_RESET && window.KG_DEMO_RESET()}, "Reset demo data") : null)),
     h("section", {class:"panel stack", style:"gap:10px"}, h("h2", {style:"font-size:16px"}, "Change password"), passwordForm(false)),
-    setupPanel());
+    activityPanel(), setupPanel());
 }
 async function loadProfile(){
   if (S.loadingProfile) return; S.loadingProfile = true;

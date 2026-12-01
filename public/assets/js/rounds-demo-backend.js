@@ -79,10 +79,20 @@
     if (!db[table]) return err("22023", "Unknown table");
     var dept = cur ? cur.dept : patch.dept;
     if (u.role === "director" && u.depts.indexOf(dept) < 0) return err("42501", "Your account cannot change this department");
-    ["updatedAt", "updatedBy", "submittedAt", "submittedBy", "createdAt", "createdBy", "doneAt", "closedAt"].forEach(function (k) { delete patch[k]; });
+    ["updatedAt", "updatedBy", "submittedAt", "submittedBy", "createdAt", "createdBy", "doneAt", "closedAt",
+     "reopenedBy", "reopenedAt", "previousSubmittedAt", "previousSubmittedBy", "previousSignature"].forEach(function (k) { delete patch[k]; });
     var stamp = new Date().toISOString(); patch.updatedAt = stamp; patch.updatedBy = u.id;
     if (table === "checks") {
-      if (cur && cur.data.submitted && !("submitted" in patch)) return err("55000", "This checklist is already submitted. Reopen it to make changes.");
+      var wasSubmitted = !!(cur && cur.data.submitted);
+      if (wasSubmitted && !("submitted" in patch)) return err("55000", "This checklist is already submitted. Reopen it to make changes.");
+      if (wasSubmitted && patch.submitted === false) {
+        if (u.username !== "partner") return err("42501", "Only the account allowed to reopen checklists can do this");
+        var reason = String(patch.reopenReason || "").trim();
+        if (reason.length < 3) return err("22023", "Give a reason for reopening this checklist");
+        patch.reopenReason = reason.slice(0, 500);
+        patch.reopenedBy = u.id; patch.reopenedAt = stamp;
+        patch.previousSubmittedAt = cur.data.submittedAt; patch.previousSubmittedBy = cur.data.submittedBy; patch.previousSignature = cur.data.signature;
+      }
       if (patch.submitted === true) { patch.submittedAt = stamp; patch.submittedBy = u.id; }
     } else if (table === "actions") {
       if (!cur) { patch.createdAt = stamp; patch.createdBy = u.id; }
@@ -93,6 +103,9 @@
     }
     var data = merge(cur ? clone(cur.data) : {}, patch);
     db[table][id] = { id: id, dept: dept, day: data.date || data.doneDate, data: data };
+    db.change_log = db.change_log || {};
+    var lk = "c" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+    db.change_log[lk] = { id: lk, at: stamp, user_id: u.id, table_name: table, doc_id: id, patch: clone(patch) };
     persist();
     return { data: data, error: null };
   }
@@ -108,6 +121,7 @@
       then: function (res, rej) {
         var out;
         if (!me()) out = err("42501", "permission denied");
+        else if ((table === "change_log" || table === "access_log") && me().role !== "admin") out = { data: [], error: null };
         else if (table === "staff") out = { data: Object.keys(USERS).map(function (k) { return { user_id: USERS[k].id, full_name: USERS[k].name }; }), error: null };
         else {
           var rows = Object.keys(db[table] || {}).map(function (k) { return db[table][k]; }).filter(function (r) { return filters.every(function (f) { return f(r); }); });
@@ -142,6 +156,11 @@
           var u = me();
           if (name === "my_profile") return Promise.resolve({ data: u ? { id: u.id, username: u.username, name: u.name, role: u.role, depts: u.depts, mustChangePassword: false, canReopen: u.username === "partner" } : null, error: null });
           if (name === "password_changed") return Promise.resolve({ data: null, error: null });
+          if (name === "log_access") {
+            if (u) { db.access_log = db.access_log || {}; var ak = "a" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+              db.access_log[ak] = { id: ak, at: new Date().toISOString(), user_id: u.id, event: args.p_event, detail: args.p_detail || null }; persist(); }
+            return Promise.resolve({ data: null, error: null });
+          }
           if (name === "team_status") {
             if (!u || u.role !== "admin") return Promise.resolve({ data: [], error: null });
             var now = Date.now();
