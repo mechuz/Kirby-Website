@@ -1,199 +1,167 @@
 {
- "month": "November",
+ "month": "December",
  "year": 2026,
- "note": "All activities are subject to change. Families are always welcome to join \u2014 call (901) 753-3449 to plan a visit around an event.",
+ "note": "December calendar from our memory care neighborhood. Every day also includes 9:30 AM Welcome &amp; preferred music, 10:45 AM Gentle seated movement and 4:30 PM Calm one-to-one visits. All activities are invitations, never requirements, and are subject to change. Families are always welcome &mdash; call (901) 753-3449 to plan a visit around an event.",
  "special": {
-  "6": "National Jersey Day",
-  "11": "Veterans Day",
-  "20": "Fudge Day",
-  "26": "Thanksgiving"
+  "24": "Christmas Eve",
+  "25": "Christmas Day",
+  "31": "New Year's Eve"
  },
  "days": {
   "1": [
-   "10:00 Christian Congregation Church",
-   "11:30 Name That Tune",
-   "1:30 Adult Coloring",
-   "2:30 Movies & Popcorn",
-   "6:30 Coffee and Conversation"
+   "10:15 Fold warm towels",
+   "2:00 Classic crooner sing-along",
+   "3:15 Soft fabric basket"
   ],
   "2": [
-   "11:30 Move Your Body / Devotion",
-   "2:00 Manicure Monday & Snack",
-   "3:00 Armchair Travel",
-   "6:00 Music Memories"
+   "10:15 Arrange silk flowers",
+   "2:00 Bird and garden pictures",
+   "3:15 Nature sounds"
   ],
   "3": [
-   "11:30 Exercise Your Body",
-   "2:00 Build Your Own Banana Split",
-   "3:00 Thanksgiving Trivia",
-   "6:30 Wheel of Fortune"
+   "10:15 Sort large scarves",
+   "2:00 Favorite hymn requests",
+   "3:15 Hand lotion"
   ],
   "4": [
-   "11:30 Balloon Volleyball",
-   "2:00 Table Games",
-   "3:00 Wine Down Wednesday",
-   "6:00 Andy Griffith"
+   "10:15 Set table napkins",
+   "2:00 Old family photo stories",
+   "3:15 Quiet guitar music"
   ],
   "5": [
-   "11:30 Chair Exercise",
-   "2:00 Arts & Crafts: Thanksgiving",
-   "3:00 Hallmark Thanksgiving Movie",
-   "5:30 Nightly News"
+   "10:15 Gentle ribbon movement",
+   "2:00 Saturday oldies hour",
+   "3:15 Window garden watch"
   ],
   "6": [
-   "11:30 Tighten Your Muscles / Devotion",
-   "2:30 Happy Hour with Bobby Lawson",
-   "3:30 Bingo \u2014 National Nachos Day",
-   "6:00 R&B Music in the Dining Room"
+   "10:15 Fold washcloths",
+   "2:00 Sunday hymns or reflection",
+   "3:15 Comfort reading"
   ],
   "7": [
-   "10:30 Walk in the Courtyard with Staff",
-   "1:30 Connect 4",
-   "3:00 Sing-Along",
-   "6:00 Music in the Living Room"
+   "10:15 Match large fabric pieces",
+   "2:00 Favorite work-life stories",
+   "3:15 Soft music"
   ],
   "8": [
-   "10:00 Christian Congregation Church",
-   "11:30 Name That Tune",
-   "1:30 Divine Life Evangelism Ministry",
-   "2:30 Movies & Popcorn",
-   "6:30 Coffee and Conversation"
+   "10:15 Place seasonal greenery",
+   "2:00 Winter nature scenes",
+   "3:15 Warm towel comfort"
   ],
   "9": [
-   "11:30 Move Your Body / Devotion",
-   "2:00 Manicure Monday & Snack",
-   "3:00 Armchair Travel",
-   "6:00 Music Memories"
+   "10:15 Sort safe kitchen tools",
+   "2:00 Familiar recipe memories",
+   "3:15 Calm piano"
   ],
   "10": [
-   "11:30 Exercise Your Body",
-   "2:00 Driving Sideways",
-   "3:00 Thanksgiving Trivia",
-   "6:30 Wheel of Fortune"
+   "10:15 Make simple flower posies",
+   "2:00 Big-brush winter painting",
+   "3:15 Texture basket"
   ],
   "11": [
-   "11:30 Balloon Volleyball",
-   "2:00 Veterans Celebration with Amedisys Hospice",
-   "3:00 Wine Down Wednesday",
-   "6:00 Andy Griffith"
+   "10:15 Fold clean linens",
+   "2:00 Songs from younger years",
+   "3:15 Family photo viewing"
   ],
   "12": [
-   "11:30 Chair Exercise",
-   "2:00 Arts & Crafts: Thanksgiving",
-   "3:00 Hallmark Thanksgiving Movie",
-   "5:30 Nightly News"
+   "10:15 Seated rhythm scarves",
+   "2:00 Favorite radio classics",
+   "3:15 Nature view"
   ],
   "13": [
-   "11:30 Tighten Your Muscles / Devotion",
-   "2:30 Happy Hour",
-   "3:30 Bingo",
-   "6:00 R&B Music in the Dining Room"
+   "10:15 Arrange table flowers",
+   "2:00 Sunday poetry and hymns",
+   "3:15 Gentle reassurance"
   ],
   "14": [
-   "10:30 Walk in the Courtyard with Staff",
-   "1:30 Connect 4",
-   "3:00 Sing-Along",
-   "6:00 Music in the Living Room"
+   "10:15 Sort colorful cloths",
+   "2:00 Travel and hometown photos",
+   "3:15 Soft instrumental"
   ],
   "15": [
-   "10:00 Christian Congregation Church",
-   "11:30 Name That Tune",
-   "1:30 Adult Coloring",
-   "2:30 Movies & Popcorn",
-   "6:30 Coffee and Conversation"
+   "10:15 Set dining placemats",
+   "2:00 Holiday songs by request",
+   "3:15 Soothing fabrics"
   ],
   "16": [
-   "11:30 Move Your Body / Devotion",
-   "2:00 Manicure Monday & Snack",
-   "3:00 Armchair Travel",
-   "6:00 Music Memories"
+   "10:15 Fold hand towels",
+   "2:00 Birdsong and nature scenes",
+   "3:15 Comfort hand care"
   ],
   "17": [
-   "11:30 Tim, the Piano Man",
-   "2:00 Build Your Own Banana Split",
-   "3:00 Thanksgiving Trivia",
-   "6:30 Wheel of Fortune"
+   "10:15 Arrange winter florals",
+   "2:00 Memories of family meals",
+   "3:15 Quiet jazz"
   ],
   "18": [
-   "11:30 Balloon Volleyball",
-   "2:00 Thanksgiving Cooking & Baking",
-   "3:00 Wine Down Wednesday",
-   "6:00 Andy Griffith"
+   "10:15 Sort large picture cards",
+   "2:00 Oldies music and clapping",
+   "3:15 Window watch"
   ],
   "19": [
-   "11:30 Chair Exercise",
-   "2:00 Arts & Crafts: Thanksgiving",
-   "3:00 Hallmark Thanksgiving Movie",
-   "5:30 Nightly News"
+   "10:15 Gentle seated dance",
+   "2:00 Favorite singer showcase",
+   "3:15 Soft blanket touch"
   ],
   "20": [
-   "11:30 Tighten Your Muscles / Devotion",
-   "2:30 Happy Hour with Oscar Sueing",
-   "3:30 Bingo",
-   "6:00 R&B Music in the Dining Room"
+   "10:15 Fold linens together",
+   "2:00 Optional spiritual reflection",
+   "3:15 Calm music"
   ],
   "21": [
-   "10:30 Walk in the Courtyard with Staff",
-   "1:30 Connect 4",
-   "2:00 Melodies of Memphis",
-   "3:00 Sing-Along",
-   "6:00 Music in the Living Room"
+   "10:15 Seasonal table setting",
+   "2:00 Winter postcard viewing",
+   "3:15 Soothing sounds"
   ],
   "22": [
-   "10:00 Christian Congregation Church",
-   "11:30 Name That Tune",
-   "1:30 Adult Coloring",
-   "2:30 Movies & Popcorn",
-   "6:30 Coffee and Conversation"
+   "10:15 Arrange ribbon bundles",
+   "2:00 Familiar holiday baking stories",
+   "3:15 Sensory basket"
   ],
   "23": [
-   "11:30 Move Your Body / Devotion",
-   "2:00 Manicure Monday & Snack",
-   "3:00 Armchair Travel",
-   "6:00 Music Memories"
+   "10:15 Sort festive fabric",
+   "2:00 Seasonal music by choice",
+   "3:15 Quiet photo visits"
   ],
   "24": [
-   "11:30 Exercise Your Body",
-   "2:00 Build Your Own Banana Split",
-   "3:00 Thanksgiving Trivia",
-   "6:30 Thanksgiving Family Night Dinner with Baptist Hospice"
+   "10:15 Fold special napkins",
+   "2:00 Favorite traditions or oldies",
+   "3:15 Soft evening music"
   ],
   "25": [
-   "11:30 Balloon Volleyball",
-   "2:00 Name 5 Things You Do With a Turkey",
-   "3:00 Resident Council Meeting",
-   "6:00 Andy Griffith"
+   "10:15 Arrange table flowers",
+   "2:00 Optional Christmas hymns",
+   "3:15 Family connection"
   ],
   "26": [
-   "11:30 Chair Exercise",
-   "2:00 Arts & Crafts: Thanksgiving",
-   "3:00 Hallmark Thanksgiving Movie",
-   "5:30 Nightly News"
+   "10:15 Simple seated stretches",
+   "2:00 Saturday music memories",
+   "3:15 Garden and bird photos"
   ],
   "27": [
-   "11:30 Tighten Your Muscles / Devotion",
-   "2:30 Happy Hour",
-   "3:30 Bingo",
-   "6:00 R&B Music in the Dining Room"
+   "10:15 Fold warm towels",
+   "2:00 Sunday favorite readings",
+   "3:15 Quiet companionship"
   ],
   "28": [
-   "10:30 Walk in the Courtyard with Staff",
-   "1:30 Connect 4",
-   "3:00 Sing-Along",
-   "6:00 Music in the Living Room"
+   "10:15 Set placemats",
+   "2:00 Favorite childhood places",
+   "3:15 Soft jazz"
   ],
   "29": [
-   "10:00 Christian Congregation Church",
-   "11:30 Name That Tune",
-   "1:30 Adult Coloring",
-   "2:30 Movies & Popcorn",
-   "6:30 Coffee and Conversation"
+   "10:15 Arrange silk flowers",
+   "2:00 Photo album reminiscence",
+   "3:15 Texture basket"
   ],
   "30": [
-   "11:30 Move Your Body / Devotion",
-   "2:00 Manicure Monday & Snack",
-   "3:00 Armchair Travel",
-   "6:00 Music Memories"
+   "10:15 Sort large fabric squares",
+   "2:00 Sing-along favorites",
+   "3:15 Comfort visit"
+  ],
+  "31": [
+   "10:15 Fold linens together",
+   "2:00 Year-end favorite songs",
+   "3:15 Quiet reflection"
   ]
  }
 }
