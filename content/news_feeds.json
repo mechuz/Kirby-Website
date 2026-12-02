@@ -1,11 +1,11 @@
 {
- "fetched_at": "2026-11-30T22:36:01Z",
+ "fetched_at": "2026-12-02T06:55:40Z",
  "sources": [
   {
    "name": "Senior Housing News",
    "url": "https://seniorhousingnews.com/feed/",
    "ok": true,
-   "count": 4,
+   "count": 5,
    "error": ""
   },
   {
@@ -108,6 +108,12 @@
   }
  ],
  "items": [
+  {
+   "title": "Fitch Ratings: Neutral 2027 Outlook for Life Plan Communities as Housing Headwinds Emerge",
+   "link": "https://seniorhousingnews.com/2026/12/01/fitch-ratings-neutral-2027-outlook-for-life-plan-communities-as-housing-headwinds-emerge/",
+   "source": "Senior Housing News",
+   "published": "2026-12-01T22:18:47Z"
+  },
   {
    "title": "Save the Date: Argentum Advocates Year-End Policy Briefing",
    "link": "https://www.argentum.org/save-the-date-argentum-advocates-year-end-policy-briefing/",
