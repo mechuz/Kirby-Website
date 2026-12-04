@@ -1,11 +1,11 @@
 {
- "fetched_at": "2026-12-03T11:36:26Z",
+ "fetched_at": "2026-12-04T17:58:40Z",
  "sources": [
   {
    "name": "Senior Housing News",
    "url": "https://seniorhousingnews.com/feed/",
    "ok": true,
-   "count": 5,
+   "count": 4,
    "error": ""
   },
   {
@@ -68,14 +68,14 @@
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/mind_brain/alzheimer's.xml",
    "ok": true,
-   "count": 4,
+   "count": 5,
    "error": ""
   },
   {
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/health_medicine/healthy_aging.xml",
    "ok": true,
-   "count": 3,
+   "count": 2,
    "error": ""
   },
   {
@@ -108,6 +108,24 @@
   }
  ],
  "items": [
+  {
+   "title": "Scientists discover an overlooked protein that may play a key role in Alzheimer’s",
+   "link": "https://www.sciencedaily.com/releases/2026/11/261128193135.htm",
+   "source": "ScienceDaily",
+   "published": "2026-12-04T07:07:52Z"
+  },
+  {
+   "title": "Influential Intermediary: AI Tools Play Growing Role in Senior Living Prospect Decisions",
+   "link": "https://seniorhousingnews.com/2026/12/03/influential-intermediary-ai-tools-play-growing-role-in-senior-living-prospect-decisions/",
+   "source": "Senior Housing News",
+   "published": "2026-12-03T22:16:53Z"
+  },
+  {
+   "title": "New Argentum Research Finds AI Is Reshaping How Families Search for Senior Living",
+   "link": "https://www.argentum.org/new-argentum-research-finds-ai-is-reshaping-how-families-search-for-senior-living/",
+   "source": "Argentum",
+   "published": "2026-12-03T17:22:23Z"
+  },
   {
    "title": "Chiron Real Estate Continues SHOP Growth Strategy With Planned $365M, 3-Community Deal",
    "link": "https://seniorhousingnews.com/2026/12/02/chiron-real-estate-continues-shop-growth-strategy-with-planned-365m-3-community-deal/",
@@ -169,12 +187,6 @@
    "published": "2026-11-30T19:43:18Z"
   },
   {
-   "title": "Congress Returns with Year-End Deadlines and Senior Living Priorities in Focus",
-   "link": "https://www.argentum.org/congress-returns-with-year-end-deadlines-and-senior-living-priorities-in-focus/",
-   "source": "Argentum",
-   "published": "2026-11-30T19:33:09Z"
-  },
-  {
    "title": "A Little Extra Weight May Benefit Older People",
    "link": "https://kffhealthnews.org/aging/bmi-older-adults-extra-weight-longevity-obesity-paradox-new-old-age/",
    "source": "KFF Health News",
@@ -211,34 +223,16 @@
    "published": "2026-11-26T03:53:48Z"
   },
   {
-   "title": "High-End Senior Living Development Wave Offers New Opportunities to Go Green",
-   "link": "https://seniorhousingnews.com/2026/11/25/high-end-senior-living-development-wave-offers-new-opportunities-to-go-green/",
-   "source": "Senior Housing News",
-   "published": "2026-11-25T20:50:07Z"
-  },
-  {
    "title": "New nose drops restore youthful memory and fight Alzheimer’s in aging mice",
    "link": "https://www.sciencedaily.com/releases/2026/11/261123005337.htm",
    "source": "ScienceDaily",
    "published": "2026-11-24T23:31:52Z"
   },
   {
-   "title": "Affordable Senior Housing Operator Embrace Living Communities in Growth Mode, With Acquisitions, Renovations Planned",
-   "link": "https://seniorhousingnews.com/2026/11/24/affordable-senior-housing-operator-embrace-living-communities-in-growth-mode-with-acquisitions-renovations-planned/",
-   "source": "Senior Housing News",
-   "published": "2026-11-24T21:06:09Z"
-  },
-  {
    "title": "Alzheimer’s breakthrough exposes a hidden flaw in the brain’s cleanup system",
    "link": "https://www.sciencedaily.com/releases/2026/11/261120075600.htm",
    "source": "ScienceDaily",
    "published": "2026-11-22T03:00:27Z"
-  },
-  {
-   "title": "This simple habit is linked to a 33% lower risk of Alzheimer's",
-   "link": "https://www.sciencedaily.com/releases/2026/11/261118065536.htm",
-   "source": "ScienceDaily",
-   "published": "2026-11-20T12:06:07Z"
   }
  ]
 }
