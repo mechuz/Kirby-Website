@@ -1,11 +1,11 @@
 {
- "fetched_at": "2026-12-04T17:58:40Z",
+ "fetched_at": "2026-12-05T17:59:11Z",
  "sources": [
   {
    "name": "Senior Housing News",
    "url": "https://seniorhousingnews.com/feed/",
    "ok": true,
-   "count": 4,
+   "count": 6,
    "error": ""
   },
   {
@@ -33,7 +33,7 @@
    "name": "KFF Health News",
    "url": "https://kffhealthnews.org/topics/aging/feed/",
    "ok": true,
-   "count": 1,
+   "count": 2,
    "error": ""
   },
   {
@@ -75,7 +75,7 @@
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/health_medicine/healthy_aging.xml",
    "ok": true,
-   "count": 2,
+   "count": 3,
    "error": ""
   },
   {
@@ -108,6 +108,36 @@
   }
  ],
  "items": [
+  {
+   "title": "Journalists Discuss Iowa Lead Detonation, ‘Medicare for All,’ and ACA Open Enrollment",
+   "link": "https://kffhealthnews.org/on-air/december-5-2026-caregiving-m4a-iowa-lead-upf-measles-aca-open-enrollment/",
+   "source": "KFF Health News",
+   "published": "2026-12-05T10:00:00Z"
+  },
+  {
+   "title": "'This is an emergency.' Cities brace for Medicaid cuts with disaster plans",
+   "link": "https://www.npr.org/2026/12/05/nx-s1-6062429/medicaid-work-boston-portland-disaster-incident-command",
+   "source": "NPR Health",
+   "published": "2026-12-05T10:00:00Z"
+  },
+  {
+   "title": "Artemis Real Estate Partners Closes $3.4B Fund Targeting Senior Housing, Medical Outpatient Properties",
+   "link": "https://seniorhousingnews.com/2026/12/04/artemis-real-estate-partners-closes-3-4b-fund-targeting-senior-housing-medical-outpatient-properties/",
+   "source": "Senior Housing News",
+   "published": "2026-12-04T21:45:16Z"
+  },
+  {
+   "title": "Senior Living Industry Must Not Overlook the Power of Play to Engage Residents",
+   "link": "https://seniorhousingnews.com/2026/12/04/senior-living-industry-must-not-overlook-the-power-of-play-to-engage-residents/",
+   "source": "Senior Housing News",
+   "published": "2026-12-04T19:24:33Z"
+  },
+  {
+   "title": "Popular joint pain supplement glucosamine linked to faster Alzheimer’s progression",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261203012316.htm",
+   "source": "ScienceDaily",
+   "published": "2026-12-04T18:28:02Z"
+  },
   {
    "title": "Scientists discover an overlooked protein that may play a key role in Alzheimer’s",
    "link": "https://www.sciencedaily.com/releases/2026/11/261128193135.htm",
@@ -203,12 +233,6 @@
    "link": "https://www.sciencedaily.com/releases/2026/11/261128010416.htm",
    "source": "ScienceDaily",
    "published": "2026-11-28T13:44:12Z"
-  },
-  {
-   "title": "12 strategies to cut your risk of dementia. Take this quiz to start",
-   "link": "https://www.npr.org/2026/11/27/nx-s1-6050867/prevent-dementia-alzheimers-your-turn",
-   "source": "NPR Health",
-   "published": "2026-11-27T10:00:00Z"
   },
   {
    "title": "One type of physical activity is linked to a 20% higher dementia risk",
