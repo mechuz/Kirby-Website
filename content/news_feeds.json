@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-05T17:59:11Z",
+ "fetched_at": "2026-12-06T17:52:35Z",
  "sources": [
   {
    "name": "Senior Housing News",
@@ -68,7 +68,7 @@
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/mind_brain/alzheimer's.xml",
    "ok": true,
-   "count": 5,
+   "count": 4,
    "error": ""
   },
   {
@@ -251,12 +251,6 @@
    "link": "https://www.sciencedaily.com/releases/2026/11/261123005337.htm",
    "source": "ScienceDaily",
    "published": "2026-11-24T23:31:52Z"
-  },
-  {
-   "title": "Alzheimer’s breakthrough exposes a hidden flaw in the brain’s cleanup system",
-   "link": "https://www.sciencedaily.com/releases/2026/11/261120075600.htm",
-   "source": "ScienceDaily",
-   "published": "2026-11-22T03:00:27Z"
   }
  ]
 }
