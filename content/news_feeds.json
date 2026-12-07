@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-06T17:52:35Z",
+ "fetched_at": "2026-12-07T22:52:26Z",
  "sources": [
   {
    "name": "Senior Housing News",
@@ -61,7 +61,7 @@
    "name": "Alzheimer's News Today",
    "url": "https://alzheimersnewstoday.com/feed/",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": ""
   },
   {
@@ -109,6 +109,66 @@
  ],
  "items": [
   {
+   "title": "Save the Date and Your Seat at the Table in Washington",
+   "link": "https://www.argentum.org/save-the-date-and-your-seat-at-the-table-in-washington/",
+   "source": "Argentum",
+   "published": "2026-12-07T22:00:54Z"
+  },
+  {
+   "title": "Home Is Where the Heart Is: Celebrating the Spirit of Senior Living",
+   "link": "https://www.argentum.org/home-is-where-the-heart-is-celebrating-the-spirit-of-senior-living/",
+   "source": "Argentum",
+   "published": "2026-12-07T21:57:37Z"
+  },
+  {
+   "title": "Make the Season Bright: Give the Gift of Social Connection",
+   "link": "https://www.argentum.org/make-the-season-bright-give-the-gift-of-social-connection/",
+   "source": "Argentum",
+   "published": "2026-12-07T21:54:28Z"
+  },
+  {
+   "title": "Who Will LEAD the Future of Senior Living?",
+   "link": "https://www.argentum.org/who-will-lead-the-future-of-senior-living/",
+   "source": "Argentum",
+   "published": "2026-12-07T21:49:03Z"
+  },
+  {
+   "title": "New Federal Permitting Law Could Support Senior Living Development",
+   "link": "https://www.argentum.org/new-federal-permitting-law-could-support-senior-living-development/",
+   "source": "Argentum",
+   "published": "2026-12-07T21:45:35Z"
+  },
+  {
+   "title": "Join Argentum Advocates December 14 for Year-End Policy Briefing and 2027 Outlook",
+   "link": "https://www.argentum.org/join-argentum-advocates-december-14-for-year-end-policy-briefing-and-2027-outlook/",
+   "source": "Argentum",
+   "published": "2026-12-07T21:41:55Z"
+  },
+  {
+   "title": "Senate Plans Vote to Confirm Next FHA Commissioner",
+   "link": "https://www.argentum.org/senate-plans-vote-to-confirm-next-fha-commissioner/",
+   "source": "Argentum",
+   "published": "2026-12-07T21:38:39Z"
+  },
+  {
+   "title": "Federal Government Faces Shutdown on Friday as Senior Living Priorities Remain in Play in Year-End Package",
+   "link": "https://www.argentum.org/federal-government-faces-shutdown-on-friday-as-senior-living-priorities-remain-in-play-in-year-end-package/",
+   "source": "Argentum",
+   "published": "2026-12-07T21:32:57Z"
+  },
+  {
+   "title": "Sienna to Buy 5 Properties in Quebec for $399M, Growing Holdings By 20%",
+   "link": "https://seniorhousingnews.com/2026/12/07/sienna-to-buy-5-properties-in-quebec-for-399m-growing-holdings-by-20/",
+   "source": "Senior Housing News",
+   "published": "2026-12-07T19:33:12Z"
+  },
+  {
+   "title": "Experimental treatment may slow cognitive decline in early Alzheimer’s",
+   "link": "https://alzheimersnewstoday.com/news/experimental-treatment-slow-congnitive-decline-alzheimers/",
+   "source": "Alzheimer's News Today",
+   "published": "2026-12-07T14:15:23Z"
+  },
+  {
    "title": "Journalists Discuss Iowa Lead Detonation, ‘Medicare for All,’ and ACA Open Enrollment",
    "link": "https://kffhealthnews.org/on-air/december-5-2026-caregiving-m4a-iowa-lead-upf-measles-aca-open-enrollment/",
    "source": "KFF Health News",
@@ -151,12 +211,6 @@
    "published": "2026-12-03T22:16:53Z"
   },
   {
-   "title": "New Argentum Research Finds AI Is Reshaping How Families Search for Senior Living",
-   "link": "https://www.argentum.org/new-argentum-research-finds-ai-is-reshaping-how-families-search-for-senior-living/",
-   "source": "Argentum",
-   "published": "2026-12-03T17:22:23Z"
-  },
-  {
    "title": "Chiron Real Estate Continues SHOP Growth Strategy With Planned $365M, 3-Community Deal",
    "link": "https://seniorhousingnews.com/2026/12/02/chiron-real-estate-continues-shop-growth-strategy-with-planned-365m-3-community-deal/",
    "source": "Senior Housing News",
@@ -167,54 +221,6 @@
    "link": "https://seniorhousingnews.com/2026/12/02/how-wesleylife-masonicare-help-senior-living-residents-stay-when-their-money-runs-out/",
    "source": "Senior Housing News",
    "published": "2026-12-02T20:02:09Z"
-  },
-  {
-   "title": "Meadow Ridge Hosts Renowned Political Analyst John Ellis as Older Voters Prove Their Power in the 2026 Midterms",
-   "link": "https://www.argentum.org/meadow-ridge-hosts-renowned-political-analyst-john-ellis-as-older-voters-prove-their-power-in-the-2026-midterms/",
-   "source": "Argentum",
-   "published": "2026-12-02T18:27:05Z"
-  },
-  {
-   "title": "Oak Trace Senior Living Turkey Trot Brings Fitness, Fun and Giving-Back to Downers Grove",
-   "link": "https://www.argentum.org/oak-trace-senior-living-turkey-trot-brings-fitness-fun-and-giving-back-to-downers-grove/",
-   "source": "Argentum",
-   "published": "2026-12-02T18:21:31Z"
-  },
-  {
-   "title": "Wyndemere’s Kelly Berger-Valadez Recognized Among North America’s Top 5 Wellness Directors",
-   "link": "https://www.argentum.org/wyndemeres-kelly-berger-valadez-recognized-among-north-americas-top-5-wellness-directors/",
-   "source": "Argentum",
-   "published": "2026-12-02T17:47:18Z"
-  },
-  {
-   "title": "Fitch Ratings: Neutral 2027 Outlook for Life Plan Communities as Housing Headwinds Emerge",
-   "link": "https://seniorhousingnews.com/2026/12/01/fitch-ratings-neutral-2027-outlook-for-life-plan-communities-as-housing-headwinds-emerge/",
-   "source": "Senior Housing News",
-   "published": "2026-12-01T22:18:47Z"
-  },
-  {
-   "title": "Save the Date: Argentum Advocates Year-End Policy Briefing",
-   "link": "https://www.argentum.org/save-the-date-argentum-advocates-year-end-policy-briefing/",
-   "source": "Argentum",
-   "published": "2026-11-30T20:26:29Z"
-  },
-  {
-   "title": "ICYMI: Argentum Urges Treasury to Protect Senior Living Investment in ROAD to Housing Rule",
-   "link": "https://www.argentum.org/icymi-argentum-urges-treasury-to-protect-senior-living-investment-in-road-to-housing-rule/",
-   "source": "Argentum",
-   "published": "2026-11-30T20:06:03Z"
-  },
-  {
-   "title": "This Wednesday: Senate Aging Committee to Examine Caregivers and AI",
-   "link": "https://www.argentum.org/this-wednesday-senate-aging-committee-to-examine-caregivers-and-ai/",
-   "source": "Argentum",
-   "published": "2026-11-30T19:58:09Z"
-  },
-  {
-   "title": "National Media Spotlights Aging and Long-Term Care",
-   "link": "https://www.argentum.org/national-media-spotlights-aging-and-long-term-care/",
-   "source": "Argentum",
-   "published": "2026-11-30T19:43:18Z"
   },
   {
    "title": "A Little Extra Weight May Benefit Older People",
