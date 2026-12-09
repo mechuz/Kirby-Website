@@ -1,0 +1,110 @@
+/* Staff tools (Team Portal, Daily Rounds, Lead Tracker). Loaded after main.css on staff pages only. */
+:root{--bg:#fff;--alt:#f2f6f5;--card:#fff;--muted:#5b6b77;--line:#dde5e7;--teal:#2c7a80;--pine:#00916b;--pine-d:#007a5a;--mint:#e4f4ee;--warn:#b4561e;--warn-bg:#fbeee5;--r:14px}
+.app,.gate{font-size:1rem;line-height:1.55}
+:is(.app,.gate) h1,:is(.app,.gate) h2,:is(.app,.gate) h3{line-height:1.15}
+:is(.app,.gate) .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;font:500 17px var(--font-head);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s}
+:is(.app,.gate) .btn.go{background:var(--pine);color:#fff}
+:is(.app,.gate) .btn.go:hover{background:var(--pine-d)}
+:is(.app,.gate) .btn.ghost{border-color:currentColor;color:inherit;background:transparent}
+:is(.app,.gate) .btn.navy{background:var(--navy);color:#fff}
+:is(.app,.gate) .btn:focus-visible,:is(.app,.gate) input:focus-visible,:is(.app,.gate) select:focus-visible,:is(.app,.gate) textarea:focus-visible,:is(.app,.gate) button:focus-visible{outline:3px solid #f3b33d;outline-offset:2px}
+:is(.app,.gate) .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+:is(.app,.gate) label{display:block;font-weight:600;font-size:15px;margin:12px 0 5px}
+:is(.app,.gate) input,:is(.app,.gate) select,:is(.app,.gate) textarea{width:100%;font:16px var(--font-body);padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px}
+:is(.app,.gate) textarea{min-height:110px;resize:vertical}
+:is(.app,.gate) .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}
+:is(.app,.gate) .check input{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px}
+:is(.app,.gate) .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+@media(max-width:600px){
+:is(.app,.gate) .row2{grid-template-columns:minmax(0,1fr)}
+}
+:is(.app,.gate) .ok{display:none;background:var(--mint);border-radius:10px;padding:14px;margin-top:12px;font-weight:600}
+:is(.app,.gate) .ok.show{display:block}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+:is(.app,.gate) .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:center}
+:is(.app,.gate) .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:900px){
+:is(.app,.gate) .grid3,:is(.app,.gate) .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+:is(.app,.gate) .grid2{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+:is(.app,.gate) .grid3,:is(.app,.gate) .grid4{grid-template-columns:minmax(0,1fr)}
+}
+:is(.app,.gate) .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+:is(.app,.gate) .card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+:is(.app,.gate) .card .b{padding:20px;display:flex;flex-direction:column;flex:1}
+:is(.app,.gate) .card .b p{color:var(--muted)}
+:is(.app,.gate) .card .b .btn{margin-top:auto;align-self:flex-start}
+:is(.app,.gate) .photo{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+:is(.app,.gate) .photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+:is(.app,.gate) .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px}
+@media(max-width:820px){
+:is(.app,.gate) .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+:is(.app,.gate) .why{grid-template-columns:minmax(0,1fr)}
+}
+:is(.app,.gate) .why div{border-top:3px solid var(--pine);padding-top:14px}
+:is(.app,.gate) .why b{display:block;font:500 20px var(--font-head);margin-bottom:4px}
+:is(.app,.gate) .navyband .why b{color:#fff}
+:is(.app,.gate) .navyband .why p{color:#c7d8df}
+:is(.app,.gate) .ticks{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+:is(.app,.gate) .ticks li{padding-left:30px;position:relative}
+:is(.app,.gate) .ticks li::before{content:"";position:absolute;left:4px;top:.45em;width:13px;height:7px;border-left:3px solid var(--pine);border-bottom:3px solid var(--pine);transform:rotate(-45deg)}
+:is(.app,.gate) .cols2{columns:2;column-gap:40px}
+:is(.app,.gate) .cols2 li{break-inside:avoid}
+@media(max-width:600px){
+:is(.app,.gate) .cols2{columns:1}
+}
+:is(.app,.gate) .note{background:var(--alt);border-left:4px solid var(--teal);border-radius:8px;padding:14px 18px;font-size:16px}
+:is(.app,.gate) .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:14px;margin-top:26px}
+:is(.app,.gate) .facts div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 16px}
+:is(.app,.gate) .facts b{display:block;font:500 26px var(--font-head);color:#fff}
+:is(.app,.gate) .facts span{font-size:15px;color:#c7d8df}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+:is(.app,.gate) .gal figure{flex:0 0 min(78vw,380px);scroll-snap-align:start;margin:0}
+:is(.app,.gate) .gal img{border-radius:12px;aspect-ratio:600/485;object-fit:cover;width:100%}
+:is(.app,.gate) .gal figcaption{font-size:15px;color:var(--muted);margin-top:6px}
+:is(.app,.gate) .galnav{display:flex;gap:10px;justify-content:flex-end;margin-bottom:12px}
+:is(.app,.gate) .galnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.tbl{width:100%;border-collapse:collapse;font-size:17px}
+:is(.app,.gate) .tbl th{text-align:left;font:500 15px var(--font-head);color:var(--muted);border-bottom:2px solid var(--line);padding:10px 12px}
+:is(.app,.gate) .tbl td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+:is(.app,.gate) .tbl td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+:is(.app,.gate) .scroll{overflow-x:auto}
+@media(max-width:600px){
+:is(.app,.gate) .tbl{font-size:15px}
+:is(.app,.gate) .stack thead{display:none}
+:is(.app,.gate) .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+:is(.app,.gate) .stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0;text-align:right}
+:is(.app,.gate) .stack td::before{content:attr(data-l);font-weight:600;text-align:left}
+}
+details.q{border-bottom:1px solid var(--line);padding:14px 0}
+:is(.app,.gate) details.q summary{cursor:pointer;font:500 19px var(--font-head);list-style:none;display:flex;justify-content:space-between;gap:12px}
+:is(.app,.gate) details.q summary::after{content:"+";color:var(--pine);font-size:24px;line-height:1}
+:is(.app,.gate) details.q[open] summary::after{content:"–"}
+:is(.app,.gate) details.q p{margin:10px 0 0;color:var(--muted)}
+.app{max-width:1340px;margin:0 auto;padding:24px max(4vw,16px) 60px}
+.apphead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.apphead h1{font-size:clamp(28px,3.5vw,38px);color:var(--navy);margin:0}
+:is(.app,.gate) .pill{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--alt);color:var(--muted);white-space:nowrap}
+:is(.app,.gate) .pill.g{background:var(--mint);color:var(--pine-d)}
+:is(.app,.gate) .pill.w{background:var(--warn-bg);color:var(--warn)}
+:is(.app,.gate) .pill.n{background:#e6eef8;color:#264f86}
+:is(.app,.gate) .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-bottom:18px}
+:is(.app,.gate) .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+:is(.app,.gate) .kpi b{display:block;font:500 30px var(--font-head);color:var(--navy);font-variant-numeric:tabular-nums}
+:is(.app,.gate) .kpi span{font-size:14px;color:var(--muted)}
+:is(.app,.gate) .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+:is(.app,.gate) .toolbar input,:is(.app,.gate) .toolbar select{width:auto;flex:1 1 180px}
+:is(.app,.gate) .sbtn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px var(--font-head);cursor:pointer}
+:is(.app,.gate) .sbtn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+:is(.app,.gate) .sbtn.go{background:var(--pine);color:#fff;border-color:var(--pine)}
+.gate{max-width:440px;margin:40px auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--shadow)}
+:is(.app,.gate) .err{color:var(--warn);font-weight:600;margin-top:10px;min-height:1.4em}
+.hidden{display:none!important}
+@media(prefers-reduced-motion:reduce){
+*{transition:none!important;scroll-behavior:auto!important}
+}

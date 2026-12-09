@@ -85,7 +85,7 @@ function edit(id){
   openId = id;
   const l = id ? LEADS.find(x => x.id === id) : {stage:"New", source:"Phone call", interest:"Assisted Living", log:[], created:new Date().toISOString()};
   const d = app.querySelector("#c-dlg");
-  d.innerHTML = `<div style="position:fixed;inset:0;background:rgba(10,20,28,.5);z-index:80;display:flex;justify-content:flex-end" id="c-back">
+  d.innerHTML = `<div style="position:fixed;inset:0;background:rgba(10,20,28,.5);z-index:300;display:flex;justify-content:flex-end" id="c-back">
   <form id="c-f" style="background:var(--bg);width:min(560px,100%);height:100%;overflow:auto;padding:22px 22px 40px" novalidate>
    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="font-size:26px;margin:0">${id ? esc(l.name || "Lead") : "New lead"}</h2><button type="button" class="sbtn" id="c-x">Close</button></div>
    ${id ? `<p style="color:var(--muted);margin:4px 0 0">Received ${esc(new Date(l.created).toLocaleString())} · ${esc(l.source)}${l.page ? " (" + esc(l.page) + " page)" : ""}${l.sms ? " · OK to text" : ""}</p>` : ""}

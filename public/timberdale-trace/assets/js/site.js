@@ -1,19 +1,17 @@
 {
 const C = window.TT_CONFIG || {};
-/* nav */
-const burger = document.querySelector(".burger"), menu = document.querySelector(".menu");
-if(burger && menu){
-  burger.addEventListener("click", () => { const o = menu.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
-}
-document.querySelectorAll(".menu > li > button").forEach(b => b.addEventListener("click", () => {
+/* nav (same markup and behaviour as kirbygateliving.com) */
+const toggle = document.querySelector(".nav-toggle"), nav = document.querySelector(".main-nav");
+if(toggle && nav) toggle.addEventListener("click", () => { const o = nav.classList.toggle("open"); toggle.setAttribute("aria-expanded", o ? "true" : "false"); });
+document.querySelectorAll(".has-sub > button").forEach(b => b.addEventListener("click", () => {
   const li = b.parentElement, o = !li.classList.contains("open");
-  document.querySelectorAll(".menu > li.open").forEach(x => x.classList.remove("open"));
-  li.classList.toggle("open", o); b.setAttribute("aria-expanded", o);
+  document.querySelectorAll(".has-sub.open").forEach(x => { if(x !== li) x.classList.remove("open"); });
+  li.classList.toggle("open", o); b.setAttribute("aria-expanded", o ? "true" : "false");
 }));
-document.addEventListener("click", e => { if(!e.target.closest(".menu")) document.querySelectorAll(".menu > li.open").forEach(x => x.classList.remove("open")); });
+document.addEventListener("click", e => { if(!e.target.closest(".has-sub")) document.querySelectorAll(".has-sub.open").forEach(x => x.classList.remove("open")); });
 
 /* config-driven bits */
-document.querySelectorAll("[data-phone]").forEach(a => { a.textContent = a.dataset.phone === "call" ? "Call " + C.phone : C.phone; if(a.tagName === "A") a.href = "tel:" + C.phoneTel; });
+document.querySelectorAll("[data-phone]").forEach(a => { if(a.dataset.phone !== "keep") a.textContent = a.dataset.phone === "call" ? "Call " + C.phone : C.phone; if(a.tagName === "A") a.href = "tel:" + C.phoneTel; });
 document.querySelectorAll("[data-email]").forEach(el => { if(C.email){ el.innerHTML = `<a href="mailto:${C.email}">${C.email}</a>`; } else el.remove(); });
 document.querySelectorAll("[data-cfg-link]").forEach(a => { const u = C[a.dataset.cfgLink]; if(u) a.href = u; else (a.closest("li") || a).remove(); });
 if(C.evenline && C.evenline.enabled){
@@ -29,7 +27,7 @@ if(want){ document.querySelectorAll("select[name=interest]").forEach(s => { cons
 /* lead forms → CRM */
 document.querySelectorAll("form[data-lead]").forEach(f => f.addEventListener("submit", async e => {
   e.preventDefault();
-  const btn = f.querySelector("button[type=submit]"), ok = f.querySelector(".ok");
+  const btn = f.querySelector("button[type=submit]"), ok = f.querySelector(".lead-ok, .ok");
   const d = Object.fromEntries(new FormData(f).entries());
   if(!d.name || !d.phone){ ok.textContent = "Please add your name and phone number."; ok.classList.add("show"); return; }
   btn.disabled = true;
@@ -43,12 +41,4 @@ document.querySelectorAll("form[data-lead]").forEach(f => f.addEventListener("su
   ok.classList.add("show"); btn.disabled = false;
 }));
 
-/* gallery arrows */
-document.querySelectorAll("[data-gal]").forEach(nav => {
-  const g = document.getElementById(nav.dataset.gal);
-  const step = d => g.scrollBy({left: d * g.clientWidth * .8, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
-  nav.querySelector(".prev").addEventListener("click", () => step(-1));
-  nav.querySelector(".next").addEventListener("click", () => step(1));
-  g.addEventListener("keydown", e => { if(e.key === "ArrowRight") step(1); if(e.key === "ArrowLeft") step(-1); });
-});
 }
