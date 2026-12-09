@@ -117,7 +117,7 @@ TT.roundsDB = table("rounds");
 TT.addLead = async (f) => {
   const now = new Date().toISOString();
   const lead = {
-    id: TT.uid(), created: now, updated: now, stage: "New",
+    id: TT.uid(), created: now, updated: now, stage: f.stage||"New",
     name: f.name||"", phone: f.phone||"", email: f.email||"", who: f.who||"", interest: f.interest||"",
     resident: f.resident||"", timeline: f.timeline||"", payer: f.payer||"", source: f.source||"Website",
     page: f.page||"", owner: f.owner||"", next: f.next||"", sms: !!f.sms,

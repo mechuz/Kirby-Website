@@ -3,7 +3,7 @@ const TT = window.TT, esc = TT.esc;
 const STAGES = ["New", "Contacted", "Tour Scheduled", "Toured", "Assessment", "Deposit / Paperwork", "Moved In", "Closed – Lost"];
 const OPEN = STAGES.slice(0, 6);
 const INTEREST = ["Assisted Living", "Memory Care", "Respite Care (short stay)", "Scheduling a Tour", "Rates & Availability", "Paying for care / waivers", "Not sure yet", "Other"];
-const SOURCES = ["Website", "Phone call", "Walk-in", "Hospital / clinic referral", "County case manager", "Family or resident referral", "A Place for Mom", "Caring.com", "Facebook", "Google", "Evenline", "Other"];
+const SOURCES = ["Website", "Phone call", "Walk-in", "Hospital / clinic referral", "County case manager", "Family or resident referral", "A Place for Mom", "Caring.com", "Facebook", "Google", "Website chat", "Evenline", "Other"];
 const PAYERS = ["", "Private pay", "Long-term care insurance", "Elderly Waiver", "CADI / BI waiver", "Housing Support", "Veterans' benefits"];
 let LEADS = [], me = null, mode = "board", q = "", fInt = "", fSrc = "", openId = null;
 const app = document.getElementById("app");
