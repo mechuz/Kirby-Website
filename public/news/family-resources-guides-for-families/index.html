@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#4e9a51">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://www.google.com https://maps.google.com https://td.doubleclick.net https://www.googletagmanager.com; connect-src 'self' https://formsubmit.co https://hooks.zapier.com https://*.google.com https://*.google-analytics.com https://*.doubleclick.net https://*.googleadservices.com https://*.googletagmanager.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://www.google.com https://maps.google.com https://td.doubleclick.net https://www.googletagmanager.com; connect-src 'self' https://formsubmit.co https://hooks.zapier.com https://*.google.com https://*.google-analytics.com https://*.doubleclick.net https://*.googleadservices.com https://*.googletagmanager.com https://pagead2.googlesyndication.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Guides &amp; Resources: our new library of guides for families | Senior News | The Pointe at Kirby Gate</title>
   <meta name="description" content="We have opened Guides &amp; Resources, a library of plain-language guides for families comparing assisted living and memory care in East Memphis, written by…">
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/main.css?v=8ca1a0cf">
+  <link rel="stylesheet" href="/assets/css/main.css?v=39b5da9a">
   <!--analytics-->
   <!-- Google tag: Ads conversion tracking (AW-18300279647) + GA4 analytics (G-1X0LL0YDPZ) -->
   <!-- Thank-you page: count one form lead per browser session (window.kgLead); a reload/revisit goes home instead of re-firing the conversion -->
@@ -30,6 +30,13 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    // Cookie consent (Google Consent Mode v2). The notice at entry (cookie-consent.js) stores the
+    // visitor's choice in localStorage "kg_consent". Declined, or a Global Privacy Control signal,
+    // means no analytics or advertising cookies.
+    (function(){var c=null;try{c=localStorage.getItem("kg_consent");}catch(e){}
+      var off=c==="denied"||(c!=="granted"&&navigator.globalPrivacyControl===true),v=off?"denied":"granted";
+      gtag('consent','default',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v});
+      if(off)gtag('set','ads_data_redaction',true);})();
     gtag('js', new Date());
     gtag('config', 'AW-18300279647');
     gtag('config', 'G-1X0LL0YDPZ');
@@ -129,7 +136,7 @@
       <p class="cta-actions"><a href="/visit/" class="btn btn-primary" data-track="news-visit">Book a visit</a> <a href="/rates-floor-plans/" class="btn btn-secondary" data-track="news-rates">See rates</a></p>
       <p class="news-cta-call"><a href="tel:9017533449" data-track="phone">Call (901) 753-3449</a></p>
     </div>
-    <section class="news-related" aria-labelledby="news-related-h"><h2 id="news-related-h">More senior news</h2><ul class="headline-list"><li class="news-community"><p class="news-badge">Community update</p><a href="/news/2026-11-23-new-guide-selling-a-parent-s-home-to-pay-for-assisted-living/" data-track="news-related">New guide: selling a parent&#x27;s home to pay for assisted living</a><span class="headline-meta">The Pointe at Kirby Gate &middot; <time datetime="2026-11-23">November 23, 2026</time></span></li><li class="news-community"><p class="news-badge">Community update</p><a href="/news/2026-11-16-new-guide-choosing-assisted-living-near-east-memphis-and-germantown/" data-track="news-related">New guide: choosing assisted living near East Memphis and Germantown</a><span class="headline-meta">The Pointe at Kirby Gate &middot; <time datetime="2026-11-16">November 16, 2026</time></span></li><li class="news-community"><p class="news-badge">Community update</p><a href="/news/2026-11-09-what-is-respite-care-and-when-should-you-use-it/" data-track="news-related">What Is Respite Care and When Should You Use It?</a><span class="headline-meta">The Pointe at Kirby Gate &middot; <time datetime="2026-11-09">November 9, 2026</time></span></li></ul></section>
+    <section class="news-related" aria-labelledby="news-related-h"><h2 id="news-related-h">More senior news</h2><ul class="headline-list"><li class="news-community"><p class="news-badge">Community update</p><a href="/news/2026-12-07-new-guide-caregiver-burnout-warning-signs-and-where-to-get-help-in-me/" data-track="news-related">New guide: caregiver burnout warning signs and where to get help in Memphis</a><span class="headline-meta">The Pointe at Kirby Gate &middot; <time datetime="2026-12-07">December 7, 2026</time></span></li><li class="news-community"><p class="news-badge">Community update</p><a href="/news/2026-11-30-private-pay-senior-living-in-memphis-a-family-guide/" data-track="news-related">Private Pay Senior Living in Memphis: A Family Guide</a><span class="headline-meta">The Pointe at Kirby Gate &middot; <time datetime="2026-11-30">November 30, 2026</time></span></li><li class="news-community"><p class="news-badge">Community update</p><a href="/news/2026-11-30-how-to-talk-to-a-parent-about-moving-to-assisted-living/" data-track="news-related">How to Talk to a Parent About Moving to Assisted Living</a><span class="headline-meta">The Pointe at Kirby Gate &middot; <time datetime="2026-11-30">November 30, 2026</time></span></li></ul></section>
     <p class="post-all"><a href="/news/" data-track="news-all">&larr; All senior living news</a></p>
     <p class="news-disclaimer">We share these links for information only. They are not medical, legal or financial advice, and we are not responsible for the content of other websites.</p>
   </div>
@@ -201,6 +208,7 @@
       <ul>
         <li><a href="/ada-compliance/">ADA Compliance</a></li>
         <li><a href="/privacy-policy/">Privacy Policy</a></li>
+        <li><a href="/privacy-policy/#cookies" data-cookie-settings>Cookie Settings</a></li>
         <li><a href="/terms-of-service/">Terms of Service</a></li>
         <li><a href="/nondiscrimination/">Notice of Nondiscrimination</a></li>
       </ul>
@@ -222,7 +230,15 @@
     <p>&copy; 2026 The Pointe at Kirby Gate &middot; 6480 Quince Rd, Memphis, TN 38119 &middot; <a href="/privacy-policy/">Privacy</a> &middot; <a href="/terms-of-service/">Terms</a> &middot; <a href="/ada-compliance/">Accessibility</a> &middot; <a href="/nondiscrimination/">Nondiscrimination</a></p>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=b1a223f1" defer></script>
-<script src="/assets/js/chat.js?v=b1a223f1" defer></script>
+<div class="cookie-notice" id="cookie-notice" role="region" aria-label="Cookie notice" hidden>
+  <p><strong>We use cookies.</strong> Some keep this site working. With your OK, Google Analytics and Google Ads cookies also help us understand visits and measure our ads. We never sell your information. <a href="/privacy-policy/#cookies">Cookie details</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn-primary" data-consent="granted">Accept</button>
+    <button type="button" class="btn btn-outline-light" data-consent="denied">Decline</button>
+  </div>
+</div>
+<script src="/assets/js/main.js?v=433746be" defer></script>
+<script src="/assets/js/chat.js?v=433746be" defer></script>
+<script src="/assets/js/cookie-consent.js?v=433746be" defer></script>
 </body>
 </html>

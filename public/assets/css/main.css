@@ -799,3 +799,27 @@ body[data-page="team"] .cta-band,body[data-page="visit"] .cta-band{display:none}
 .offer-card h2 { margin-bottom: 0.6rem; }
 .offer-card .offer-terms { font-size: 0.92rem; color: var(--ink); opacity: 0.85; margin-top: 0.9rem; }
 .offer-card .btn-row { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.1rem; }
+
+/* Cookie notice at entry (templates/base.html #cookie-notice, assets/js/cookie-consent.js) */
+.cookie-notice {
+  position: fixed; left: 18px; bottom: 18px; z-index: 950;
+  width: min(520px, calc(100vw - 36px));
+  background: var(--navy); color: #fff;
+  border-radius: 16px; padding: 1.1rem 1.25rem;
+  box-shadow: 0 12px 40px rgba(31, 77, 43, 0.35);
+  font-size: 0.95rem; line-height: 1.5;
+}
+.cookie-notice[hidden] { display: none; }
+.cookie-notice p { margin: 0 0 0.85rem; color: #fff; }
+.cookie-notice a { color: #fff; text-decoration: underline; }
+.cookie-notice a:hover, .cookie-notice a:focus-visible { color: var(--green-light); }
+.cookie-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.cookie-actions .btn { padding: 0.6rem 1.4rem; font-size: 0.95rem; }
+.cookie-actions .btn:focus-visible { outline: 3px solid var(--green-light); outline-offset: 2px; }
+/* The chat button steps aside while the notice is open. */
+.has-cookie-notice .kgc-launch { display: none; }
+@media (max-width: 600px) {
+  .cookie-notice { left: 12px; right: 12px; bottom: 12px; width: auto; padding: 1rem; font-size: 0.9rem; }
+  .cookie-actions .btn { flex: 1 1 0; justify-content: center; }
+}
+@media print { .cookie-notice { display: none !important; } }

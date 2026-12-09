@@ -79,6 +79,11 @@ def parse(src: str, name="content file"):
 def fhash(path):
     return hashlib.md5(path.read_bytes()).hexdigest()[:8]
 
+def js_hash():
+    """One cache-buster for every script that templates/base.html loads with ?v={{js_v}}."""
+    js = PUBLIC / "assets" / "js"
+    return hashlib.md5(b"".join((js / n).read_bytes() for n in ("main.js", "chat.js", "cookie-consent.js"))).hexdigest()[:8]
+
 def check_unique_images():
     """No photo may appear more than once across the whole site (visual slots only)."""
     import collections
@@ -266,7 +271,7 @@ def render_html(meta, body, head_extra=""):
         "path": meta["path"],
         "year": str(datetime.date.today().year),
         "css_v": fhash(PUBLIC / "assets" / "css" / "main.css"),
-        "js_v": fhash(PUBLIC / "assets" / "js" / "main.js"),
+        "js_v": js_hash(),
         "head_extra": meta.get("head_extra", "") + head_extra,
         "body_attr": (" " + meta["body_attr"]) if meta.get("body_attr") else "",
     }
@@ -1380,7 +1385,7 @@ def build():
     check_unique_images()
     year = str(datetime.date.today().year)
     css_v = fhash(PUBLIC / "assets" / "css" / "main.css")
-    js_v = fhash(PUBLIC / "assets" / "js" / "main.js")
+    js_v = js_hash()
     fetch_doorloop()
     _dl_tokens = doorloop_tokens()
     sitemap_paths = []
