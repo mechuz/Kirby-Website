@@ -83,16 +83,77 @@
 <section class="section section-alt">
   <div class="container">
     <div class="center narrow">
-      <p class="eyebrow">Floor Plans</p>
-      <h2>Choose Your Suite</h2>
-      <p>Rates depend on the suite and on the care in each resident&rsquo;s service plan. Ask and we&rsquo;ll send current pricing and availability the same day.</p>
+      <p class="eyebrow">Interactive Floor Plans</p>
+      <h2>Pick Your Suite</h2>
+      <p>Tap a plan to explore it, and tap the drawing to see it full-screen. Rates depend on the suite and on the care in each resident&rsquo;s service plan; ask and we&rsquo;ll send current pricing and availability the same day.</p>
     </div>
-    <table class="plan-table">
-      <thead><tr><th>Suite</th><th>Approx. size</th><th>Floor plan</th><th>Monthly rate</th></tr></thead>
-      <tbody><tr><td class="suite" data-l="Suite"><strong>Assisted Living: Private Suite</strong><small>Bedroom and living area, closet, nook, private bath</small></td><td data-l="Size">About 165 sq ft</td><td data-l="Plan"><a href="/timberdale-trace/assets/plans/al-private-suite.pdf" target="_blank" rel="noopener">View plan (PDF)</a></td><td data-l="Rate"><a href="/timberdale-trace/contact-us/?interest=rates">Request pricing</a></td></tr><tr><td class="suite" data-l="Suite"><strong>Assisted Living: Private Deluxe Suite</strong><small>Larger bedroom and living area, closet, nook, private bath</small></td><td data-l="Size">About 220 sq ft</td><td data-l="Plan"><a href="/timberdale-trace/assets/plans/al-private-deluxe-suite.pdf" target="_blank" rel="noopener">View plan (PDF)</a></td><td data-l="Rate"><a href="/timberdale-trace/contact-us/?interest=rates">Request pricing</a></td></tr><tr><td class="suite" data-l="Suite"><strong>Memory Care: Private Suite</strong><small>Bedroom and living area, closet, private bath</small></td><td data-l="Size">About 240 sq ft</td><td data-l="Plan"><a href="/timberdale-trace/assets/plans/mc-private-suite.pdf" target="_blank" rel="noopener">View plan (PDF)</a></td><td data-l="Rate"><a href="/timberdale-trace/contact-us/?interest=rates">Request pricing</a></td></tr><tr><td class="suite" data-l="Suite"><strong>Memory Care: Semi-Private Suite</strong><small>Two bedroom and living areas with closets, shared bath</small></td><td data-l="Size">About 400 sq ft</td><td data-l="Plan"><a href="/timberdale-trace/assets/plans/mc-semi-private-suite.pdf" target="_blank" rel="noopener">View plan (PDF)</a></td><td data-l="Rate"><a href="/timberdale-trace/contact-us/?interest=rates">Request pricing</a></td></tr></tbody>
-    </table>
-    <p class="form-note">Floor plans may vary. Sizes are approximate.</p>
-    <div class="center"><a href="/timberdale-trace/contact-us/?interest=rates" class="btn btn-primary btn-lg btn-arrow">Request Current Rates</a></div>
+    <div class="fp-tabs" role="tablist" aria-label="Floor plans"><button type="button" role="tab" data-fp="al-private-suite" aria-selected="true">Private<span class="fp-tab-price">Assisted Living &middot; 165 sq ft</span></button><button type="button" role="tab" data-fp="al-private-deluxe-suite" aria-selected="false">Private Deluxe<span class="fp-tab-price">Assisted Living &middot; 220 sq ft</span></button><button type="button" role="tab" data-fp="mc-private-suite" aria-selected="false">Private<span class="fp-tab-price">Memory Care &middot; 240 sq ft</span></button><button type="button" role="tab" data-fp="mc-semi-private-suite" aria-selected="false">Semi-Private<span class="fp-tab-price">Memory Care &middot; 400 sq ft</span></button></div>
+    <div class="fp-panel" id="fp-al-private-suite">
+      <div class="fp-media">
+        <img src="/timberdale-trace/assets/img/plan-al-private-suite.webp" alt="Assisted Living Private Suite floor plan, about 165 square feet" width="935" height="905" loading="lazy">
+      </div>
+      <div>
+        <h3>Assisted Living: Private Suite</h3>
+        <div class="fp-price-row"><span class="fp-price" style="font-size:1.5rem">Call for pricing</span><span class="fp-size">About 165 sq ft</span></div>
+        <p>A cozy private suite with room for your favorite chair, bed and dresser. Help is close by whenever you want it.</p>
+        <ul class="check-list"><li>Private bath with walk-in shower</li><li>Closet and nook for storage</li><li>Bring your own furniture</li><li>Assisted living at 334 Cedardale Dr. SE</li></ul>
+        <div class="fp-ctas">
+          <a href="/timberdale-trace/contact-us/?interest=rates" class="btn btn-primary btn-lg btn-arrow">Request Pricing</a>
+          <a href="/timberdale-trace/visit/" class="btn btn-secondary">Book a Tour</a>
+        </div>
+        <p style="margin-top:0.75rem;font-size:0.95rem"><a href="/timberdale-trace/assets/plans/al-private-suite.pdf" target="_blank" rel="noopener">Download the plan (PDF)</a></p>
+      </div>
+    </div>
+    <div class="fp-panel" id="fp-al-private-deluxe-suite" hidden>
+      <div class="fp-media">
+        <img src="/timberdale-trace/assets/img/plan-al-private-deluxe-suite.webp" alt="Assisted Living Private Deluxe Suite floor plan, about 220 square feet" width="935" height="905" loading="lazy">
+      </div>
+      <div>
+        <h3>Assisted Living: Private Deluxe Suite</h3>
+        <div class="fp-price-row"><span class="fp-price" style="font-size:1.5rem">Call for pricing</span><span class="fp-size">About 220 sq ft</span></div>
+        <p>Our larger assisted living suite, with extra space for a sitting area and the furniture that makes it feel like home.</p>
+        <ul class="check-list"><li>Larger bedroom and living area</li><li>Private bath with walk-in shower</li><li>Closet and nook for storage</li><li>Assisted living at 334 Cedardale Dr. SE</li></ul>
+        <div class="fp-ctas">
+          <a href="/timberdale-trace/contact-us/?interest=rates" class="btn btn-primary btn-lg btn-arrow">Request Pricing</a>
+          <a href="/timberdale-trace/visit/" class="btn btn-secondary">Book a Tour</a>
+        </div>
+        <p style="margin-top:0.75rem;font-size:0.95rem"><a href="/timberdale-trace/assets/plans/al-private-deluxe-suite.pdf" target="_blank" rel="noopener">Download the plan (PDF)</a></p>
+      </div>
+    </div>
+    <div class="fp-panel" id="fp-mc-private-suite" hidden>
+      <div class="fp-media">
+        <img src="/timberdale-trace/assets/img/plan-mc-private-suite.webp" alt="Memory Care Private Suite floor plan, about 240 square feet" width="935" height="905" loading="lazy">
+      </div>
+      <div>
+        <h3>Memory Care: Private Suite</h3>
+        <div class="fp-price-row"><span class="fp-price" style="font-size:1.5rem">Call for pricing</span><span class="fp-size">About 240 sq ft</span></div>
+        <p>A private suite in our secure memory care building, sized for comfort and easy to find your way around.</p>
+        <ul class="check-list"><li>Private bath with walk-in shower</li><li>Room for familiar furniture and photos</li><li>Secure, single-story building</li><li>Memory care at 364 Cedardale Dr. SE</li></ul>
+        <div class="fp-ctas">
+          <a href="/timberdale-trace/contact-us/?interest=rates" class="btn btn-primary btn-lg btn-arrow">Request Pricing</a>
+          <a href="/timberdale-trace/visit/" class="btn btn-secondary">Book a Tour</a>
+        </div>
+        <p style="margin-top:0.75rem;font-size:0.95rem"><a href="/timberdale-trace/assets/plans/mc-private-suite.pdf" target="_blank" rel="noopener">Download the plan (PDF)</a></p>
+      </div>
+    </div>
+    <div class="fp-panel" id="fp-mc-semi-private-suite" hidden>
+      <div class="fp-media">
+        <img src="/timberdale-trace/assets/img/plan-mc-semi-private-suite.webp" alt="Memory Care Semi-Private Suite floor plan, about 400 square feet" width="935" height="905" loading="lazy">
+      </div>
+      <div>
+        <h3>Memory Care: Semi-Private Suite</h3>
+        <div class="fp-price-row"><span class="fp-price" style="font-size:1.5rem">Call for pricing</span><span class="fp-size">About 400 sq ft</span></div>
+        <p>A shared suite with two bedroom and living areas, each with its own closet: companionship with space of your own.</p>
+        <ul class="check-list"><li>Two bedroom and living areas</li><li>Two closets, shared bath</li><li>Secure, single-story building</li><li>Memory care at 364 Cedardale Dr. SE</li></ul>
+        <div class="fp-ctas">
+          <a href="/timberdale-trace/contact-us/?interest=rates" class="btn btn-primary btn-lg btn-arrow">Request Pricing</a>
+          <a href="/timberdale-trace/visit/" class="btn btn-secondary">Book a Tour</a>
+        </div>
+        <p style="margin-top:0.75rem;font-size:0.95rem"><a href="/timberdale-trace/assets/plans/mc-semi-private-suite.pdf" target="_blank" rel="noopener">Download the plan (PDF)</a></p>
+      </div>
+    </div>
+
+    <p class="form-note center" style="margin-top:1rem">Floor plans may vary. Sizes are approximate.</p>
   </div>
 </section>
 

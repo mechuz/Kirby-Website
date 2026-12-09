@@ -42,3 +42,40 @@ document.querySelectorAll("form[data-lead]").forEach(f => f.addEventListener("su
 }));
 
 }
+
+/* Image lightbox (same as Kirby Gate): click to expand floor plans and photos. */
+(function () {
+  var targets = document.querySelectorAll(".fp-media img, .two-col > img, [data-zoom]");
+  if (!targets.length) return;
+  var box = document.createElement("div");
+  box.className = "lightbox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+  box.innerHTML = '<button class="lightbox-close" aria-label="Close image">×</button><figure style="margin:0;display:contents"><img alt=""><figcaption></figcaption></figure>';
+  document.body.appendChild(box);
+  var big = box.querySelector("img"), cap = box.querySelector("figcaption"), lastFocus = null;
+  function close() { box.classList.remove("open"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
+  box.addEventListener("click", function (e) { if (e.target === box || e.target.classList.contains("lightbox-close") || e.target === big) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.classList.contains("open")) close(); });
+  targets.forEach(function (img) {
+    img.classList.add("zoomable"); img.setAttribute("tabindex", "0"); img.setAttribute("role", "button");
+    img.setAttribute("aria-label", "Expand image: " + (img.alt || "photo"));
+    function open() {
+      lastFocus = img; big.src = img.currentSrc || img.src; big.alt = img.alt || ""; cap.textContent = img.alt || "";
+      box.classList.add("open"); document.body.style.overflow = "hidden"; box.querySelector(".lightbox-close").focus();
+    }
+    img.addEventListener("click", open);
+    img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  });
+})();
+
+/* Interactive floor plan tabs on /floor-plans/ (same as Kirby Gate). */
+(function () {
+  var tabs = document.querySelectorAll(".fp-tabs button");
+  tabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tabs.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+      document.querySelectorAll(".fp-panel").forEach(function (p) {
+        if (p.id === "fp-" + btn.dataset.fp) p.removeAttribute("hidden"); else p.setAttribute("hidden", "");
+      });
+    });
+  });
+})();
