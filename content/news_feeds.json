@@ -1,11 +1,11 @@
 {
- "fetched_at": "2026-12-08T21:22:35Z",
+ "fetched_at": "2026-12-10T00:05:31Z",
  "sources": [
   {
    "name": "Senior Housing News",
    "url": "https://seniorhousingnews.com/feed/",
    "ok": true,
-   "count": 5,
+   "count": 6,
    "error": ""
   },
   {
@@ -33,7 +33,7 @@
    "name": "KFF Health News",
    "url": "https://kffhealthnews.org/topics/aging/feed/",
    "ok": true,
-   "count": 2,
+   "count": 3,
    "error": ""
   },
   {
@@ -68,14 +68,14 @@
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/mind_brain/alzheimer's.xml",
    "ok": true,
-   "count": 5,
+   "count": 4,
    "error": ""
   },
   {
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/health_medicine/healthy_aging.xml",
    "ok": true,
-   "count": 3,
+   "count": 4,
    "error": ""
   },
   {
@@ -89,7 +89,7 @@
    "name": "NPR Health",
    "url": "https://feeds.npr.org/1128/rss.xml",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": ""
   },
   {
@@ -108,6 +108,30 @@
   }
  ],
  "items": [
+  {
+   "title": "How Senior Living Providers Tweak Staffing, Use Data to Solve Operational Blind Spots",
+   "link": "https://seniorhousingnews.com/2026/12/09/how-senior-living-providers-tweak-staffing-use-data-to-solve-operational-blind-spots/",
+   "source": "Senior Housing News",
+   "published": "2026-12-09T18:41:08Z"
+  },
+  {
+   "title": "Telehealth Is a Boon for Older Patients, but Will It Get Taken Away?",
+   "link": "https://kffhealthnews.org/aging/telehealth-telemedicine-older-patients-virtual-care-congress-authorization-new-old-age/",
+   "source": "KFF Health News",
+   "published": "2026-12-09T10:00:00Z"
+  },
+  {
+   "title": "Breakthrough drug reverses signs of skin aging and dramatically speeds healing",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261209014531.htm",
+   "source": "ScienceDaily",
+   "published": "2026-12-09T09:46:59Z"
+  },
+  {
+   "title": "Newly Updated HHS Plan Calls for Better Dementia Prevention, Treatment",
+   "link": "https://seniorhousingnews.com/2026/12/08/newly-updated-hhs-plan-calls-for-better-dementia-prevention-treatment/",
+   "source": "Senior Housing News",
+   "published": "2026-12-08T21:21:52Z"
+  },
   {
    "title": "Senior Living Operators Stress the Small Things to Up Hospitality for the Boomers",
    "link": "https://seniorhousingnews.com/2026/12/08/senior-living-operators-stress-the-small-things-to-up-hospitality-for-the-boomers/",
@@ -187,12 +211,6 @@
    "published": "2026-12-05T10:00:00Z"
   },
   {
-   "title": "'This is an emergency.' Cities brace for Medicaid cuts with disaster plans",
-   "link": "https://www.npr.org/2026/12/05/nx-s1-6062429/medicaid-work-boston-portland-disaster-incident-command",
-   "source": "NPR Health",
-   "published": "2026-12-05T10:00:00Z"
-  },
-  {
    "title": "Artemis Real Estate Partners Closes $3.4B Fund Targeting Senior Housing, Medical Outpatient Properties",
    "link": "https://seniorhousingnews.com/2026/12/04/artemis-real-estate-partners-closes-3-4b-fund-targeting-senior-housing-medical-outpatient-properties/",
    "source": "Senior Housing News",
@@ -215,12 +233,6 @@
    "link": "https://www.sciencedaily.com/releases/2026/11/261128193135.htm",
    "source": "ScienceDaily",
    "published": "2026-12-04T07:07:52Z"
-  },
-  {
-   "title": "Influential Intermediary: AI Tools Play Growing Role in Senior Living Prospect Decisions",
-   "link": "https://seniorhousingnews.com/2026/12/03/influential-intermediary-ai-tools-play-growing-role-in-senior-living-prospect-decisions/",
-   "source": "Senior Housing News",
-   "published": "2026-12-03T22:16:53Z"
   },
   {
    "title": "A Little Extra Weight May Benefit Older People",
@@ -251,12 +263,6 @@
    "link": "https://www.sciencedaily.com/releases/2026/11/261124055847.htm",
    "source": "ScienceDaily",
    "published": "2026-11-26T03:53:48Z"
-  },
-  {
-   "title": "New nose drops restore youthful memory and fight Alzheimer’s in aging mice",
-   "link": "https://www.sciencedaily.com/releases/2026/11/261123005337.htm",
-   "source": "ScienceDaily",
-   "published": "2026-11-24T23:31:52Z"
   }
  ]
 }
