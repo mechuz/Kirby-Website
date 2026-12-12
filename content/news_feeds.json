@@ -1,11 +1,11 @@
 {
- "fetched_at": "2026-12-11T02:38:13Z",
+ "fetched_at": "2026-12-12T02:28:55Z",
  "sources": [
   {
    "name": "Senior Housing News",
    "url": "https://seniorhousingnews.com/feed/",
    "ok": true,
-   "count": 7,
+   "count": 8,
    "error": ""
   },
   {
@@ -68,14 +68,14 @@
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/mind_brain/alzheimer's.xml",
    "ok": true,
-   "count": 4,
+   "count": 3,
    "error": ""
   },
   {
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/health_medicine/healthy_aging.xml",
    "ok": true,
-   "count": 3,
+   "count": 4,
    "error": ""
   },
   {
@@ -108,6 +108,30 @@
   }
  ],
  "items": [
+  {
+   "title": "Senior Housing and Care Industry Needs 675,000 New Workers by 2035",
+   "link": "https://seniorhousingnews.com/2026/12/11/senior-housing-and-care-industry-needs-675000-new-workers-by-2035/",
+   "source": "Senior Housing News",
+   "published": "2026-12-11T22:42:50Z"
+  },
+  {
+   "title": "For Senior Living Operators, Adding In-Home Services is a ‘No-Brainer’",
+   "link": "https://seniorhousingnews.com/2026/12/11/for-senior-living-operators-adding-in-home-services-is-a-no-brainer/",
+   "source": "Senior Housing News",
+   "published": "2026-12-11T21:38:22Z"
+  },
+  {
+   "title": "Nearly Half of Senior Living Nonprofit CEOs Earn Between $300,000, $450,000 Annually",
+   "link": "https://seniorhousingnews.com/2026/12/11/nearly-half-of-senior-living-nonprofit-ceos-earn-between-300000-450000-annually/",
+   "source": "Senior Housing News",
+   "published": "2026-12-11T20:00:27Z"
+  },
+  {
+   "title": "This simple weekly habit is linked to up to 67% lower dementia risk",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261209060303.htm",
+   "source": "ScienceDaily",
+   "published": "2026-12-11T00:59:55Z"
+  },
   {
    "title": "Where You Live Matters Gains Steam as Operators Embrace Industry-Led Referral Site",
    "link": "https://seniorhousingnews.com/2026/12/10/where-you-live-matters-gains-steam-as-operators-embrace-industry-led-referral-site/",
@@ -155,12 +179,6 @@
    "link": "https://seniorhousingnews.com/2026/12/08/newly-updated-hhs-plan-calls-for-better-dementia-prevention-treatment/",
    "source": "Senior Housing News",
    "published": "2026-12-08T21:21:52Z"
-  },
-  {
-   "title": "Senior Living Operators Stress the Small Things to Up Hospitality for the Boomers",
-   "link": "https://seniorhousingnews.com/2026/12/08/senior-living-operators-stress-the-small-things-to-up-hospitality-for-the-boomers/",
-   "source": "Senior Housing News",
-   "published": "2026-12-08T21:06:38Z"
   },
   {
    "title": "Tarkett Introduces Paired Path™ Abstract LVT: Connected Design with Effortless Flow",
@@ -211,12 +229,6 @@
    "published": "2026-12-07T21:41:55Z"
   },
   {
-   "title": "Sienna to Buy 5 Properties in Quebec for $399M, Growing Holdings By 20%",
-   "link": "https://seniorhousingnews.com/2026/12/07/sienna-to-buy-5-properties-in-quebec-for-399m-growing-holdings-by-20/",
-   "source": "Senior Housing News",
-   "published": "2026-12-07T19:33:12Z"
-  },
-  {
    "title": "Experimental treatment may slow cognitive decline in early Alzheimer’s",
    "link": "https://alzheimersnewstoday.com/news/experimental-treatment-slow-congnitive-decline-alzheimers/",
    "source": "Alzheimer's News Today",
@@ -257,12 +269,6 @@
    "link": "https://www.sciencedaily.com/releases/2026/11/261128010416.htm",
    "source": "ScienceDaily",
    "published": "2026-11-28T13:44:12Z"
-  },
-  {
-   "title": "One type of physical activity is linked to a 20% higher dementia risk",
-   "link": "https://www.sciencedaily.com/releases/2026/11/261125045246.htm",
-   "source": "ScienceDaily",
-   "published": "2026-11-27T08:45:06Z"
   }
  ]
 }
