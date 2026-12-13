@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-12T02:28:55Z",
+ "fetched_at": "2026-12-13T01:10:47Z",
  "sources": [
   {
    "name": "Senior Housing News",
@@ -75,7 +75,7 @@
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/health_medicine/healthy_aging.xml",
    "ok": true,
-   "count": 4,
+   "count": 3,
    "error": ""
   },
   {
@@ -263,12 +263,6 @@
    "link": "https://www.sciencedaily.com/releases/2026/11/261127203635.htm",
    "source": "ScienceDaily",
    "published": "2026-11-29T13:17:14Z"
-  },
-  {
-   "title": "Yale scientists may have found a shortcut to the anti-aging benefits of eating less",
-   "link": "https://www.sciencedaily.com/releases/2026/11/261128010416.htm",
-   "source": "ScienceDaily",
-   "published": "2026-11-28T13:44:12Z"
   }
  ]
 }
