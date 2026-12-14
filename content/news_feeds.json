@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-13T01:10:47Z",
+ "fetched_at": "2026-12-14T00:54:40Z",
  "sources": [
   {
    "name": "Senior Housing News",
@@ -68,7 +68,7 @@
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/mind_brain/alzheimer's.xml",
    "ok": true,
-   "count": 3,
+   "count": 2,
    "error": ""
   },
   {
@@ -257,12 +257,6 @@
    "link": "https://kffhealthnews.org/aging/bmi-older-adults-extra-weight-longevity-obesity-paradox-new-old-age/",
    "source": "KFF Health News",
    "published": "2026-11-30T10:00:00Z"
-  },
-  {
-   "title": "Memory loss may not be the first warning sign of Alzheimer’s",
-   "link": "https://www.sciencedaily.com/releases/2026/11/261127203635.htm",
-   "source": "ScienceDaily",
-   "published": "2026-11-29T13:17:14Z"
   }
  ]
 }
