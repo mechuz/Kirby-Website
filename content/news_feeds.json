@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-15T06:39:10Z",
+ "fetched_at": "2026-12-16T04:19:23Z",
  "sources": [
   {
    "name": "Senior Housing News",
@@ -12,7 +12,7 @@
    "name": "NIC MAP",
    "url": "https://www.nicmap.com/feed/",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": ""
   },
   {
@@ -33,7 +33,7 @@
    "name": "KFF Health News",
    "url": "https://kffhealthnews.org/topics/aging/feed/",
    "ok": true,
-   "count": 3,
+   "count": 4,
    "error": ""
   },
   {
@@ -68,7 +68,7 @@
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/mind_brain/alzheimer's.xml",
    "ok": true,
-   "count": 2,
+   "count": 3,
    "error": ""
   },
   {
@@ -108,6 +108,36 @@
   }
  ],
  "items": [
+  {
+   "title": "Assisted Living, Memory Care Operators Raising Rates at Slower Pace in 3Q",
+   "link": "https://seniorhousingnews.com/2026/12/15/assisted-living-memory-care-operators-raising-rates-at-slower-pace-in-3q/",
+   "source": "Senior Housing News",
+   "published": "2026-12-15T22:13:40Z"
+  },
+  {
+   "title": "What Will Drive the Next Senior Housing Construction Cycle? NIC MAP at Argentum’s 2026 Leadership Summit",
+   "link": "https://www.nicmap.com/blog/senior-housing-construction-cycle/",
+   "source": "NIC MAP",
+   "published": "2026-12-15T21:22:11Z"
+  },
+  {
+   "title": "The Mather One of Three Senior Living Communities Nationwide to Achieve WELL Gold Certification for Health and Wellbeing",
+   "link": "https://www.argentum.org/the-mather-one-of-three-senior-living-communities-nationwide-to-achieve-well-gold-certification-for-health-and-wellbeing/",
+   "source": "Argentum",
+   "published": "2026-12-15T20:24:40Z"
+  },
+  {
+   "title": "Simple amino acid supplement dramatically reduces Alzheimer’s damage in mice",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261214203101.htm",
+   "source": "ScienceDaily",
+   "published": "2026-12-15T10:38:55Z"
+  },
+  {
+   "title": "Dementia Fears Fuel an $11B Global Market for Unproven Brain Supplements",
+   "link": "https://kffhealthnews.org/aging/dementia-supplements-brain-memory-unproven-older-people-rfk-oz-fda-neuroscience/",
+   "source": "KFF Health News",
+   "published": "2026-12-15T10:00:00Z"
+  },
   {
    "title": "Senior Housing Demand Is Surging. Why Isn’t Construction Keeping Pace?",
    "link": "https://www.argentum.org/senior-housing-demand-is-surging-why-isnt-construction-keeping-pace/",
@@ -157,12 +187,6 @@
    "published": "2026-12-14T19:34:30Z"
   },
   {
-   "title": "Fresh Thinking for Senior Living’s Biggest Challenges",
-   "link": "https://www.argentum.org/fresh-thinking-for-senior-livings-biggest-challenges/",
-   "source": "Argentum",
-   "published": "2026-12-14T19:30:49Z"
-  },
-  {
    "title": "First Responders Note More Calls About People With Dementia and Nowhere To Go",
    "link": "https://kffhealthnews.org/aging/dementia-crisis-response-involuntary-commitment-alzheimers-montana/",
    "source": "KFF Health News",
@@ -203,12 +227,6 @@
    "link": "https://seniorhousingnews.com/2026/12/10/in-the-pipeline-fdu-plans-intergenerational-development-in-new-jersey-standard-communities-enters-tennessee/",
    "source": "Senior Housing News",
    "published": "2026-12-10T22:16:10Z"
-  },
-  {
-   "title": "Senate Plan to Grill Insurance CEOs Signals What’s Coming for Senior Living",
-   "link": "https://seniorhousingnews.com/2026/12/10/senate-plan-to-grill-insurance-ceos-signals-whats-coming-for-senior-living/",
-   "source": "Senior Housing News",
-   "published": "2026-12-10T20:26:58Z"
   },
   {
    "title": "Telehealth Is a Boon for Older Patients, but Will It Get Taken Away?",
