@@ -1,11 +1,11 @@
 {
- "fetched_at": "2026-12-16T19:27:42Z",
+ "fetched_at": "2026-12-17T15:49:11Z",
  "sources": [
   {
    "name": "Senior Housing News",
    "url": "https://seniorhousingnews.com/feed/",
    "ok": true,
-   "count": 7,
+   "count": 6,
    "error": ""
   },
   {
@@ -109,6 +109,18 @@
  ],
  "items": [
   {
+   "title": "New Website Gives Senior Living Prospects AI Tools to Power Their Search",
+   "link": "https://seniorhousingnews.com/2026/12/16/new-website-gives-senior-living-prospects-ai-tools-to-power-their-search/",
+   "source": "Senior Housing News",
+   "published": "2026-12-16T21:52:08Z"
+  },
+  {
+   "title": "Senior Living Providers Balance Independent Living Staffing Costs With Rising Resident Expectations",
+   "link": "https://seniorhousingnews.com/2026/12/16/senior-living-providers-balance-independent-living-staffing-costs-with-rising-resident-expectations/",
+   "source": "Senior Housing News",
+   "published": "2026-12-16T20:50:17Z"
+  },
+  {
    "title": "The New Front Door: AI Is Now the First Stop in the Senior Living Search",
    "link": "https://www.argentum.org/the-new-front-door-ai-is-now-the-first-stop-in-the-senior-living-search/",
    "source": "Argentum",
@@ -205,28 +217,10 @@
    "published": "2026-12-11T21:38:22Z"
   },
   {
-   "title": "Nearly Half of Senior Living Nonprofit CEOs Earn Between $300,000, $450,000 Annually",
-   "link": "https://seniorhousingnews.com/2026/12/11/nearly-half-of-senior-living-nonprofit-ceos-earn-between-300000-450000-annually/",
-   "source": "Senior Housing News",
-   "published": "2026-12-11T20:00:27Z"
-  },
-  {
    "title": "This simple weekly habit is linked to up to 67% lower dementia risk",
    "link": "https://www.sciencedaily.com/releases/2026/12/261209060303.htm",
    "source": "ScienceDaily",
    "published": "2026-12-11T00:59:55Z"
-  },
-  {
-   "title": "Where You Live Matters Gains Steam as Operators Embrace Industry-Led Referral Site",
-   "link": "https://seniorhousingnews.com/2026/12/10/where-you-live-matters-gains-steam-as-operators-embrace-industry-led-referral-site/",
-   "source": "Senior Housing News",
-   "published": "2026-12-10T22:23:31Z"
-  },
-  {
-   "title": "In the Pipeline: FDU Plans Intergenerational Development in New Jersey; Standard Communities Enters Tennessee",
-   "link": "https://seniorhousingnews.com/2026/12/10/in-the-pipeline-fdu-plans-intergenerational-development-in-new-jersey-standard-communities-enters-tennessee/",
-   "source": "Senior Housing News",
-   "published": "2026-12-10T22:16:10Z"
   },
   {
    "title": "Telehealth Is a Boon for Older Patients, but Will It Get Taken Away?",
