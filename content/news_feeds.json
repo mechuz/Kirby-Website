@@ -1,11 +1,11 @@
 {
- "fetched_at": "2026-12-17T15:49:11Z",
+ "fetched_at": "2026-12-18T15:46:21Z",
  "sources": [
   {
    "name": "Senior Housing News",
    "url": "https://seniorhousingnews.com/feed/",
    "ok": true,
-   "count": 6,
+   "count": 5,
    "error": ""
   },
   {
@@ -68,14 +68,14 @@
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/mind_brain/alzheimer's.xml",
    "ok": true,
-   "count": 3,
+   "count": 2,
    "error": ""
   },
   {
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/health_medicine/healthy_aging.xml",
    "ok": true,
-   "count": 3,
+   "count": 5,
    "error": ""
   },
   {
@@ -108,6 +108,30 @@
   }
  ],
  "items": [
+  {
+   "title": "AI could spot early signs of Alzheimer’s in under a minute",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261215225746.htm",
+   "source": "ScienceDaily",
+   "published": "2026-12-18T12:53:19Z"
+  },
+  {
+   "title": "Your voice may reveal how fast your brain and body are aging",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261213035442.htm",
+   "source": "ScienceDaily",
+   "published": "2026-12-18T10:47:39Z"
+  },
+  {
+   "title": "Senior Living Industry Stuck Between a Rock and a Hard Place With Staffing, Margins",
+   "link": "https://seniorhousingnews.com/2026/12/17/senior-living-industry-stuck-between-a-rock-and-a-hard-place-with-staffing-margins/",
+   "source": "Senior Housing News",
+   "published": "2026-12-17T20:08:56Z"
+  },
+  {
+   "title": "Executive Perspectives: Terra Vicario, Chief Client Officer, Viventium",
+   "link": "https://seniorhousingnews.com/2026/12/17/executive-perspectives-terra-vicario-chief-client-officer-viventium/",
+   "source": "Senior Housing News",
+   "published": "2026-12-17T18:33:15Z"
+  },
   {
    "title": "New Website Gives Senior Living Prospects AI Tools to Power Their Search",
    "link": "https://seniorhousingnews.com/2026/12/16/new-website-gives-senior-living-prospects-ai-tools-to-power-their-search/",
@@ -193,28 +217,10 @@
    "published": "2026-12-14T20:14:57Z"
   },
   {
-   "title": "Brain Food: Inside the Dining Strategies of 4 Memory Care Operators",
-   "link": "https://seniorhousingnews.com/2026/12/14/brain-food-inside-the-dining-strategies-of-4-memory-care-operators/",
-   "source": "Senior Housing News",
-   "published": "2026-12-14T19:40:29Z"
-  },
-  {
    "title": "First Responders Note More Calls About People With Dementia and Nowhere To Go",
    "link": "https://kffhealthnews.org/aging/dementia-crisis-response-involuntary-commitment-alzheimers-montana/",
    "source": "KFF Health News",
    "published": "2026-12-14T10:00:00Z"
-  },
-  {
-   "title": "Senior Housing and Care Industry Needs 675,000 New Workers by 2035",
-   "link": "https://seniorhousingnews.com/2026/12/11/senior-housing-and-care-industry-needs-675000-new-workers-by-2035/",
-   "source": "Senior Housing News",
-   "published": "2026-12-11T22:42:50Z"
-  },
-  {
-   "title": "For Senior Living Operators, Adding In-Home Services is a ‘No-Brainer’",
-   "link": "https://seniorhousingnews.com/2026/12/11/for-senior-living-operators-adding-in-home-services-is-a-no-brainer/",
-   "source": "Senior Housing News",
-   "published": "2026-12-11T21:38:22Z"
   },
   {
    "title": "This simple weekly habit is linked to up to 67% lower dementia risk",
@@ -257,12 +263,6 @@
    "link": "https://www.sciencedaily.com/releases/2026/12/261203012316.htm",
    "source": "ScienceDaily",
    "published": "2026-12-04T18:28:02Z"
-  },
-  {
-   "title": "Scientists discover an overlooked protein that may play a key role in Alzheimer’s",
-   "link": "https://www.sciencedaily.com/releases/2026/11/261128193135.htm",
-   "source": "ScienceDaily",
-   "published": "2026-12-04T07:07:52Z"
   }
  ]
 }
