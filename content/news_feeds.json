@@ -1,11 +1,11 @@
 {
- "fetched_at": "2026-12-18T15:46:21Z",
+ "fetched_at": "2026-12-19T14:59:11Z",
  "sources": [
   {
    "name": "Senior Housing News",
    "url": "https://seniorhousingnews.com/feed/",
    "ok": true,
-   "count": 5,
+   "count": 7,
    "error": ""
   },
   {
@@ -33,7 +33,7 @@
    "name": "KFF Health News",
    "url": "https://kffhealthnews.org/topics/aging/feed/",
    "ok": true,
-   "count": 4,
+   "count": 3,
    "error": ""
   },
   {
@@ -75,7 +75,7 @@
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/health_medicine/healthy_aging.xml",
    "ok": true,
-   "count": 5,
+   "count": 4,
    "error": ""
   },
   {
@@ -108,6 +108,42 @@
   }
  ],
  "items": [
+  {
+   "title": "Survey: 75% of Assisted Living Residents Don’t Always Get the Care They Need",
+   "link": "https://seniorhousingnews.com/2026/12/18/survey-75-of-assisted-living-residents-dont-always-get-the-care-they-need/",
+   "source": "Senior Housing News",
+   "published": "2026-12-18T20:55:04Z"
+  },
+  {
+   "title": "Movers and Shakers: National Development Promotes Managing Partner; Westminster Creates Position to Expand Services",
+   "link": "https://seniorhousingnews.com/2026/12/18/movers-and-shakers-national-development-promotes-managing-partner-westminster-creates-position-to-expand-services/",
+   "source": "Senior Housing News",
+   "published": "2026-12-18T20:50:13Z"
+  },
+  {
+   "title": "EPOCH Senior Living Reinforces Commitment to Dementia Care Excellence as Three Connecticut Communities Earn Purple Flag™ Reaccreditation",
+   "link": "https://www.argentum.org/epoch-senior-living-reinforces-commitment-to-dementia-care-excellence-as-three-connecticut-communities-earn-purple-flag-reaccreditation/",
+   "source": "Argentum",
+   "published": "2026-12-18T20:07:23Z"
+  },
+  {
+   "title": "Global Study Reveals Top Three Priorities for Aging Well",
+   "link": "https://www.argentum.org/global-study-reveals-top-three-priorities-for-aging-well/",
+   "source": "Argentum",
+   "published": "2026-12-18T20:00:16Z"
+  },
+  {
+   "title": "Argentum Launches I Love Senior Living Magazine to Help Families Explore Senior Living",
+   "link": "https://www.argentum.org/argentum-launches-i-love-senior-living-magazine-to-help-families-explore-senior-living/",
+   "source": "Argentum",
+   "published": "2026-12-18T19:56:56Z"
+  },
+  {
+   "title": "More Senior Living Operators, Tech Vendors Seeking Collaboration, Transparency in Partnerships",
+   "link": "https://seniorhousingnews.com/2026/12/18/more-senior-living-operators-tech-vendors-seeking-collaboration-transparency-in-partnerships/",
+   "source": "Senior Housing News",
+   "published": "2026-12-18T19:19:05Z"
+  },
   {
    "title": "AI could spot early signs of Alzheimer’s in under a minute",
    "link": "https://www.sciencedaily.com/releases/2026/12/261215225746.htm",
@@ -163,12 +199,6 @@
    "published": "2026-12-16T14:00:07Z"
   },
   {
-   "title": "Assisted Living, Memory Care Operators Raising Rates at Slower Pace in 3Q",
-   "link": "https://seniorhousingnews.com/2026/12/15/assisted-living-memory-care-operators-raising-rates-at-slower-pace-in-3q/",
-   "source": "Senior Housing News",
-   "published": "2026-12-15T22:13:40Z"
-  },
-  {
    "title": "What Will Drive the Next Senior Housing Construction Cycle? NIC MAP at Argentum’s 2026 Leadership Summit",
    "link": "https://www.nicmap.com/blog/senior-housing-construction-cycle/",
    "source": "NIC MAP",
@@ -197,24 +227,6 @@
    "link": "https://www.argentum.org/senior-housing-demand-is-surging-why-isnt-construction-keeping-pace/",
    "source": "Argentum",
    "published": "2026-12-14T21:00:36Z"
-  },
-  {
-   "title": "Celebrating the People and Programs That Make Us Love Senior Living",
-   "link": "https://www.argentum.org/celebrating-the-people-and-programs-that-make-us-love-senior-living/",
-   "source": "Argentum",
-   "published": "2026-12-14T20:38:26Z"
-  },
-  {
-   "title": "Watch Argentum’s Year-End Policy Briefing On-Demand",
-   "link": "https://www.argentum.org/watch-argentums-year-end-policy-briefing-on-demand/",
-   "source": "Argentum",
-   "published": "2026-12-14T20:28:12Z"
-  },
-  {
-   "title": "Make Your Voice Heard: Join Argentum’s 2027 Public Policy Fly-In, March 2–3",
-   "link": "https://www.argentum.org/make-your-voice-heard-join-argentums-2027-public-policy-fly-in-march-2-3/",
-   "source": "Argentum",
-   "published": "2026-12-14T20:14:57Z"
   },
   {
    "title": "First Responders Note More Calls About People With Dementia and Nowhere To Go",
@@ -251,18 +263,6 @@
    "link": "https://alzheimersnewstoday.com/news/experimental-treatment-slow-congnitive-decline-alzheimers/",
    "source": "Alzheimer's News Today",
    "published": "2026-12-07T14:15:23Z"
-  },
-  {
-   "title": "Journalists Discuss Iowa Lead Detonation, ‘Medicare for All,’ and ACA Open Enrollment",
-   "link": "https://kffhealthnews.org/on-air/december-5-2026-caregiving-m4a-iowa-lead-upf-measles-aca-open-enrollment/",
-   "source": "KFF Health News",
-   "published": "2026-12-05T10:00:00Z"
-  },
-  {
-   "title": "Popular joint pain supplement glucosamine linked to faster Alzheimer’s progression",
-   "link": "https://www.sciencedaily.com/releases/2026/12/261203012316.htm",
-   "source": "ScienceDaily",
-   "published": "2026-12-04T18:28:02Z"
   }
  ]
 }
