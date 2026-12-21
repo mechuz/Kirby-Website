@@ -1,11 +1,11 @@
 {
- "fetched_at": "2026-12-20T15:15:28Z",
+ "fetched_at": "2026-12-21T18:57:29Z",
  "sources": [
   {
    "name": "Senior Housing News",
    "url": "https://seniorhousingnews.com/feed/",
    "ok": true,
-   "count": 7,
+   "count": 6,
    "error": ""
   },
   {
@@ -61,14 +61,14 @@
    "name": "Alzheimer's News Today",
    "url": "https://alzheimersnewstoday.com/feed/",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": ""
   },
   {
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/mind_brain/alzheimer's.xml",
    "ok": true,
-   "count": 2,
+   "count": 3,
    "error": ""
   },
   {
@@ -108,6 +108,30 @@
   }
  ],
  "items": [
+  {
+   "title": "A Table for Every Memory: Local Restaurant Turns Date Night into a Dementia-Friendly Evening Out",
+   "link": "https://www.argentum.org/a-table-for-every-memory-local-restaurant-turns-date-night-into-a-dementia-friendly-evening-out/",
+   "source": "Argentum",
+   "published": "2026-12-21T18:51:31Z"
+  },
+  {
+   "title": "Oak Trace Resident Judy Wallace: A Career Ahead of Its Time and a Life Full of Possibilities",
+   "link": "https://www.argentum.org/oak-trace-resident-judy-wallace-a-career-ahead-of-its-time-and-a-life-full-of-possibilities/",
+   "source": "Argentum",
+   "published": "2026-12-21T18:42:41Z"
+  },
+  {
+   "title": "The Secret Ingredient: A Culinary Team with Heart",
+   "link": "https://www.argentum.org/the-secret-ingredient-a-culinary-team-with-heart/",
+   "source": "Argentum",
+   "published": "2026-12-21T18:39:04Z"
+  },
+  {
+   "title": "Losing muscle as you age could signal a 42% higher risk of dementia",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261215075926.htm",
+   "source": "ScienceDaily",
+   "published": "2026-12-21T12:23:15Z"
+  },
   {
    "title": "Survey: 75% of Assisted Living Residents Don’t Always Get the Care They Need",
    "link": "https://seniorhousingnews.com/2026/12/18/survey-75-of-assisted-living-residents-dont-always-get-the-care-they-need/",
@@ -175,12 +199,6 @@
    "published": "2026-12-16T21:52:08Z"
   },
   {
-   "title": "Senior Living Providers Balance Independent Living Staffing Costs With Rising Resident Expectations",
-   "link": "https://seniorhousingnews.com/2026/12/16/senior-living-providers-balance-independent-living-staffing-costs-with-rising-resident-expectations/",
-   "source": "Senior Housing News",
-   "published": "2026-12-16T20:50:17Z"
-  },
-  {
    "title": "The New Front Door: AI Is Now the First Stop in the Senior Living Search",
    "link": "https://www.argentum.org/the-new-front-door-ai-is-now-the-first-stop-in-the-senior-living-search/",
    "source": "Argentum",
@@ -193,22 +211,10 @@
    "published": "2026-12-16T14:00:39Z"
   },
   {
-   "title": "Every Community Has a Story. Take Yours to Capitol Hill.",
-   "link": "https://www.argentum.org/every-community-has-a-story-take-yours-to-capitol-hill/",
-   "source": "Argentum",
-   "published": "2026-12-16T14:00:07Z"
-  },
-  {
    "title": "What Will Drive the Next Senior Housing Construction Cycle? NIC MAP at Argentum’s 2026 Leadership Summit",
    "link": "https://www.nicmap.com/blog/senior-housing-construction-cycle/",
    "source": "NIC MAP",
    "published": "2026-12-15T21:22:11Z"
-  },
-  {
-   "title": "The Mather One of Three Senior Living Communities Nationwide to Achieve WELL Gold Certification for Health and Wellbeing",
-   "link": "https://www.argentum.org/the-mather-one-of-three-senior-living-communities-nationwide-to-achieve-well-gold-certification-for-health-and-wellbeing/",
-   "source": "Argentum",
-   "published": "2026-12-15T20:24:40Z"
   },
   {
    "title": "Simple amino acid supplement dramatically reduces Alzheimer’s damage in mice",
@@ -221,12 +227,6 @@
    "link": "https://kffhealthnews.org/aging/dementia-supplements-brain-memory-unproven-older-people-rfk-oz-fda-neuroscience/",
    "source": "KFF Health News",
    "published": "2026-12-15T10:00:00Z"
-  },
-  {
-   "title": "Senior Housing Demand Is Surging. Why Isn’t Construction Keeping Pace?",
-   "link": "https://www.argentum.org/senior-housing-demand-is-surging-why-isnt-construction-keeping-pace/",
-   "source": "Argentum",
-   "published": "2026-12-14T21:00:36Z"
   },
   {
    "title": "First Responders Note More Calls About People With Dementia and Nowhere To Go",
@@ -257,12 +257,6 @@
    "link": "https://www.sciencedaily.com/releases/2026/12/261202080925.htm",
    "source": "ScienceDaily",
    "published": "2026-12-08T10:33:33Z"
-  },
-  {
-   "title": "Experimental treatment may slow cognitive decline in early Alzheimer’s",
-   "link": "https://alzheimersnewstoday.com/news/experimental-treatment-slow-congnitive-decline-alzheimers/",
-   "source": "Alzheimer's News Today",
-   "published": "2026-12-07T14:15:23Z"
   }
  ]
 }
