@@ -1,11 +1,11 @@
 {
- "fetched_at": "2026-12-21T18:57:29Z",
+ "fetched_at": "2026-12-22T16:46:27Z",
  "sources": [
   {
    "name": "Senior Housing News",
    "url": "https://seniorhousingnews.com/feed/",
    "ok": true,
-   "count": 6,
+   "count": 7,
    "error": ""
   },
   {
@@ -68,7 +68,7 @@
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/mind_brain/alzheimer's.xml",
    "ok": true,
-   "count": 3,
+   "count": 4,
    "error": ""
   },
   {
@@ -109,6 +109,30 @@
  ],
  "items": [
   {
+   "title": "Stanford scientists discover a surprising seafood that may reverse signs of aging",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261221061308.htm",
+   "source": "ScienceDaily",
+   "published": "2026-12-22T15:37:12Z"
+  },
+  {
+   "title": "Senior Living Investors Rein in Cap Rate Expectations for 2027",
+   "link": "https://seniorhousingnews.com/2026/12/21/senior-living-investors-rein-in-cap-rate-expectations-for-2027/",
+   "source": "Senior Housing News",
+   "published": "2026-12-21T21:17:37Z"
+  },
+  {
+   "title": "How Lenders, Operators Work Together to Find Funding for New Projects",
+   "link": "https://seniorhousingnews.com/2026/12/21/how-lenders-operators-work-together-to-find-funding-for-new-projects/",
+   "source": "Senior Housing News",
+   "published": "2026-12-21T19:54:19Z"
+  },
+  {
+   "title": "Tenera Care Launches Tenera Connect to Bring AI-Powered Care and Operational Insights to Senior Living",
+   "link": "https://www.argentum.org/tenera-care-launches-tenera-connect-to-bring-ai-powered-care-and-operational-insights-to-senior-living/",
+   "source": "Argentum",
+   "published": "2026-12-21T18:55:43Z"
+  },
+  {
    "title": "A Table for Every Memory: Local Restaurant Turns Date Night into a Dementia-Friendly Evening Out",
    "link": "https://www.argentum.org/a-table-for-every-memory-local-restaurant-turns-date-night-into-a-dementia-friendly-evening-out/",
    "source": "Argentum",
@@ -127,13 +151,19 @@
    "published": "2026-12-21T18:39:04Z"
   },
   {
+   "title": "Boosting one protein helps the brain clear its own Alzheimer’s plaques",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261221073127.htm",
+   "source": "ScienceDaily",
+   "published": "2026-12-21T12:31:27Z"
+  },
+  {
    "title": "Losing muscle as you age could signal a 42% higher risk of dementia",
    "link": "https://www.sciencedaily.com/releases/2026/12/261215075926.htm",
    "source": "ScienceDaily",
    "published": "2026-12-21T12:23:15Z"
   },
   {
-   "title": "Survey: 75% of Assisted Living Residents Don’t Always Get the Care They Need",
+   "title": "75% of Assisted Living Residents In Survey Say They Don’t Always Get the Care They Need",
    "link": "https://seniorhousingnews.com/2026/12/18/survey-75-of-assisted-living-residents-dont-always-get-the-care-they-need/",
    "source": "Senior Housing News",
    "published": "2026-12-18T20:55:04Z"
@@ -193,22 +223,10 @@
    "published": "2026-12-17T18:33:15Z"
   },
   {
-   "title": "New Website Gives Senior Living Prospects AI Tools to Power Their Search",
-   "link": "https://seniorhousingnews.com/2026/12/16/new-website-gives-senior-living-prospects-ai-tools-to-power-their-search/",
-   "source": "Senior Housing News",
-   "published": "2026-12-16T21:52:08Z"
-  },
-  {
    "title": "The New Front Door: AI Is Now the First Stop in the Senior Living Search",
    "link": "https://www.argentum.org/the-new-front-door-ai-is-now-the-first-stop-in-the-senior-living-search/",
    "source": "Argentum",
    "published": "2026-12-16T14:00:48Z"
-  },
-  {
-   "title": "How Seniors Can Strengthen Relationships Despite Hearing Loss",
-   "link": "https://www.argentum.org/how-seniors-can-strengthen-relationships-despite-hearing-loss/",
-   "source": "Argentum",
-   "published": "2026-12-16T14:00:39Z"
   },
   {
    "title": "What Will Drive the Next Senior Housing Construction Cycle? NIC MAP at Argentum’s 2026 Leadership Summit",
@@ -251,12 +269,6 @@
    "link": "https://www.sciencedaily.com/releases/2026/12/261209014531.htm",
    "source": "ScienceDaily",
    "published": "2026-12-09T09:46:59Z"
-  },
-  {
-   "title": "People with dementia who carry extra weight may live longer",
-   "link": "https://www.sciencedaily.com/releases/2026/12/261202080925.htm",
-   "source": "ScienceDaily",
-   "published": "2026-12-08T10:33:33Z"
   }
  ]
 }
