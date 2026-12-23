@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-22T16:46:27Z",
+ "fetched_at": "2026-12-23T16:37:48Z",
  "sources": [
   {
    "name": "Senior Housing News",
@@ -33,7 +33,7 @@
    "name": "KFF Health News",
    "url": "https://kffhealthnews.org/topics/aging/feed/",
    "ok": true,
-   "count": 3,
+   "count": 2,
    "error": ""
   },
   {
@@ -75,7 +75,7 @@
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/health_medicine/healthy_aging.xml",
    "ok": true,
-   "count": 4,
+   "count": 3,
    "error": ""
   },
   {
@@ -108,6 +108,18 @@
   }
  ],
  "items": [
+  {
+   "title": "Top 10 Senior Housing News Stories of 2026",
+   "link": "https://seniorhousingnews.com/2026/12/22/top-10-senior-housing-news-stories-of-2026/",
+   "source": "Senior Housing News",
+   "published": "2026-12-22T22:12:01Z"
+  },
+  {
+   "title": "Beacon Hill’s Appreciation Show Has Residents Seeing Stars (and Butterflies!)",
+   "link": "https://www.argentum.org/beacon-hills-appreciation-show-has-residents-seeing-stars-and-butterflies/",
+   "source": "Argentum",
+   "published": "2026-12-22T20:15:28Z"
+  },
   {
    "title": "Stanford scientists discover a surprising seafood that may reverse signs of aging",
    "link": "https://www.sciencedaily.com/releases/2026/12/261221061308.htm",
@@ -217,18 +229,6 @@
    "published": "2026-12-17T20:08:56Z"
   },
   {
-   "title": "Executive Perspectives: Terra Vicario, Chief Client Officer, Viventium",
-   "link": "https://seniorhousingnews.com/2026/12/17/executive-perspectives-terra-vicario-chief-client-officer-viventium/",
-   "source": "Senior Housing News",
-   "published": "2026-12-17T18:33:15Z"
-  },
-  {
-   "title": "The New Front Door: AI Is Now the First Stop in the Senior Living Search",
-   "link": "https://www.argentum.org/the-new-front-door-ai-is-now-the-first-stop-in-the-senior-living-search/",
-   "source": "Argentum",
-   "published": "2026-12-16T14:00:48Z"
-  },
-  {
    "title": "What Will Drive the Next Senior Housing Construction Cycle? NIC MAP at Argentum’s 2026 Leadership Summit",
    "link": "https://www.nicmap.com/blog/senior-housing-construction-cycle/",
    "source": "NIC MAP",
@@ -257,18 +257,6 @@
    "link": "https://www.sciencedaily.com/releases/2026/12/261209060303.htm",
    "source": "ScienceDaily",
    "published": "2026-12-11T00:59:55Z"
-  },
-  {
-   "title": "Telehealth Is a Boon for Older Patients, but Will It Get Taken Away?",
-   "link": "https://kffhealthnews.org/aging/telehealth-telemedicine-older-patients-virtual-care-congress-authorization-new-old-age/",
-   "source": "KFF Health News",
-   "published": "2026-12-09T10:00:00Z"
-  },
-  {
-   "title": "Breakthrough drug reverses signs of skin aging and dramatically speeds healing",
-   "link": "https://www.sciencedaily.com/releases/2026/12/261209014531.htm",
-   "source": "ScienceDaily",
-   "published": "2026-12-09T09:46:59Z"
   }
  ]
 }
