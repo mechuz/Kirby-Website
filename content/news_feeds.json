@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-24T16:30:09Z",
+ "fetched_at": "2026-12-25T16:35:39Z",
  "sources": [
   {
    "name": "Senior Housing News",
@@ -75,7 +75,7 @@
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/health_medicine/healthy_aging.xml",
    "ok": true,
-   "count": 3,
+   "count": 2,
    "error": ""
   },
   {
@@ -251,12 +251,6 @@
    "link": "https://kffhealthnews.org/aging/dementia-crisis-response-involuntary-commitment-alzheimers-montana/",
    "source": "KFF Health News",
    "published": "2026-12-14T10:00:00Z"
-  },
-  {
-   "title": "This simple weekly habit is linked to up to 67% lower dementia risk",
-   "link": "https://www.sciencedaily.com/releases/2026/12/261209060303.htm",
-   "source": "ScienceDaily",
-   "published": "2026-12-11T00:59:55Z"
   }
  ]
 }
