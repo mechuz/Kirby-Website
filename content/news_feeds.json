@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-26T15:41:59Z",
+ "fetched_at": "2026-12-27T16:11:06Z",
  "sources": [
   {
    "name": "Senior Housing News",
@@ -55,7 +55,7 @@
    "url": "https://www.beingpatient.com/feed/",
    "ok": false,
    "count": 0,
-   "error": "ParseError: junk after document element: line 12, column 0"
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "name": "Alzheimer's News Today",
@@ -89,7 +89,7 @@
    "name": "NPR Health",
    "url": "https://feeds.npr.org/1128/rss.xml",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": ""
   },
   {
@@ -108,6 +108,12 @@
   }
  ],
  "items": [
+  {
+   "title": "Dementia symptoms can cause a psychiatric crisis. Healthcare systems aren't prepared",
+   "link": "https://www.npr.org/2026/12/27/nx-s1-6035816/dementia-psychiatric-crisis-suicide-alzheimers-aging-montana",
+   "source": "NPR Health",
+   "published": "2026-12-27T12:00:00Z"
+  },
   {
    "title": "9 Quotes That Defined Senior Living in 2026, Set the Stage for 2027",
    "link": "https://seniorhousingnews.com/2026/12/23/9-quotes-that-defined-senior-living-in-2026-set-the-stage-for-2027/",
