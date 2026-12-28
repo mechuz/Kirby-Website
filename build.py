@@ -840,7 +840,7 @@ NEWS_FAMILY = {
     "caregiving": {
         "text": ("Caring for a parent is a big job, and family caregivers need rest too. A short respite stay gives a "
                  "caregiver time to rest, travel or recover while a parent stays in a furnished suite with meals, "
-                 "activities and a care team around the clock. Our guides cover other ways to share the load."),
+                 "activities, caregivers on site 24 hours a day, and a licensed nurse on site until 9 PM and on call overnight. Our guides cover other ways to share the load."),
         "links": [("/respite-care/", "Respite stays in East Memphis"), ("/blog/", "Guides for family caregivers")],
     },
     "memory": {
@@ -848,7 +848,7 @@ NEWS_FAMILY = {
                  "routines tend to come up sooner or later. Memory care is senior living built for people with memory "
                  "loss, with a calm, secure setting and caregivers trained in dementia care. A parent&rsquo;s doctor is "
                  "the right person to talk to about a diagnosis or treatment."),
-        "links": [("/memory-care/", "Memory care at The Pointe at Kirby Gate")],
+        "links": [("/memory-care/", "Memory care in Memphis")],
     },
     "health": {
         "text": ("Health research is a good starting point for a conversation with a parent&rsquo;s doctor, not a reason "
