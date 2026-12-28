@@ -12,7 +12,7 @@
   var MAIN = '<a href="tel:9017533449" data-track="phone">(901) 753-3449</a>';
   var RESV = '<a href="tel:9012475835" data-track="phone">(901) 247-5835</a>';
   var RESERVE = { label: "Reserve a suite", href: "/reserve/" };
-  var TOUR = { label: "Schedule a tour", href: "/contact-us/" };
+  var TOUR = { label: "Schedule a tour", href: "/visit/" };
   var CALLBACK = { label: "Have someone call me", action: "callback" };
 
   // Each entry: words that suggest the topic, the answer, and follow-up buttons.
