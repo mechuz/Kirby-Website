@@ -112,6 +112,10 @@
         // Google Ads conversion "Tour booking (/visit/ page)" (ID 7898949491), added 2026-11-11.
         gtag("event", "conversion", { send_to: "AW-18300279647/YoG6CPPOwbYdEN-2oJZE" });
       }
+      if (typeof fbq === "function") {
+        fbq("track", "Lead");
+        fbq("track", "Schedule");
+      }
       booked(name);
     }).catch(function () {
       btn.disabled = false;

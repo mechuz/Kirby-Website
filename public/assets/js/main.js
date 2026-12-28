@@ -25,11 +25,14 @@ var FORM_CONVERSION_LABEL = "9qxfCLvdra4dEN-2oJZE";
 (function () {
   document.addEventListener("click", function (e) {
     var el = e.target && e.target.closest ? e.target.closest('a[href^="tel:"], [data-track="phone"]') : null;
-    if (!el || typeof gtag !== "function") return;
-    gtag("event", "phone_click", { event_category: "engagement" });
-    // Google Ads conversion "Website phone click" (ID 7872108647) — counts
-    // tel: taps from ad visitors who call the main line instead of the ad number.
-    gtag("event", "conversion", { send_to: "AW-18300279647/jhcdCOew26kdEN-2oJZE" });
+    if (!el) return;
+    if (typeof gtag === "function") {
+      gtag("event", "phone_click", { event_category: "engagement" });
+      // Google Ads conversion "Website phone click" (ID 7872108647) — counts
+      // tel: taps from ad visitors who call the main line instead of the ad number.
+      gtag("event", "conversion", { send_to: "AW-18300279647/jhcdCOew26kdEN-2oJZE" });
+    }
+    if (typeof fbq === "function") fbq("track", "Contact");
   });
 })();
 
@@ -82,12 +85,15 @@ function kgLeadSource() {
   try { screened = sessionStorage.getItem("kg_lead_ok") === "1"; sessionStorage.removeItem("kg_lead_ok"); } catch (e) {}
   // Only count visitors who came through a screened form on this site (bots that post
   // straight to FormSubmit, job seekers and vendors never get the flag).
-  if (document.body.dataset.page === "thank-you" && window.kgLead && screened && typeof gtag === "function") {
-    gtag("event", "generate_lead", { event_category: "lead", lead_source: "website_form" });
-    // Google Ads conversion "Website form lead (thank-you page)" (ID 7881846459).
-    if (FORM_CONVERSION_LABEL) {
-      gtag("event", "conversion", { send_to: "AW-18300279647/" + FORM_CONVERSION_LABEL });
+  if (document.body.dataset.page === "thank-you" && window.kgLead && screened) {
+    if (typeof gtag === "function") {
+      gtag("event", "generate_lead", { event_category: "lead", lead_source: "website_form" });
+      // Google Ads conversion "Website form lead (thank-you page)" (ID 7881846459).
+      if (FORM_CONVERSION_LABEL) {
+        gtag("event", "conversion", { send_to: "AW-18300279647/" + FORM_CONVERSION_LABEL });
+      }
     }
+    if (typeof fbq === "function") fbq("track", "Lead");
   }
 })();
 
