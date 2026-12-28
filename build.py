@@ -167,7 +167,7 @@ def _ld(data):
 TOUR_CTA = """<div class="post-cta">
       <h2>Questions about care in East Memphis?</h2>
       <p>Our team answers questions like these every day, with no pressure. Call {{phone_fmt}} or schedule a private tour. Come for the visit, stay for lunch.</p>
-      <p class="cta-actions"><a href="/contact-us/" class="btn btn-primary">Schedule a Tour</a> <a href="tel:{{phone_tel}}" class="btn btn-secondary" data-track="phone">Call {{phone_fmt}}</a></p>
+      <p class="cta-actions"><a href="/visit/" class="btn btn-primary">Schedule a Tour</a> <a href="tel:{{phone_tel}}" class="btn btn-secondary" data-track="phone">Call {{phone_fmt}}</a></p>
     </div>"""
 
 
