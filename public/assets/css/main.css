@@ -136,6 +136,11 @@ body { letter-spacing: -0.005em; }
 .hero h1 { color: #fff; max-width: 720px; }
 .hero .tagline { color: var(--ice); font-size: 1.3rem; margin: 1rem 0 1.75rem; max-width: 600px; font-weight: 400; }
 .hero-page { min-height: 320px; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.hero-ctas .btn { justify-content: center; text-align: center; }
+.hero-also { margin: 0.9rem 0 0; color: #fff; font-size: 1rem; }
+.hero-also a { color: #fff; font-weight: 700; text-decoration: underline; }
+.hero-also a:hover, .hero-also a:focus-visible { color: var(--green-light); }
 
 /* Sections */
 .section { padding: 4.5rem 0; }
@@ -810,24 +815,67 @@ body[data-page="team"] .cta-band,body[data-page="visit"] .cta-band{display:none}
 
 /* Cookie notice at entry (templates/base.html #cookie-notice, assets/js/cookie-consent.js) */
 .cookie-notice {
-  position: fixed; left: 18px; bottom: 18px; z-index: 950;
-  width: min(520px, calc(100vw - 36px));
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 950;
+  display: flex; align-items: center; gap: 0.75rem;
+  width: 100%;
   background: var(--navy); color: #fff;
-  border-radius: 16px; padding: 1.1rem 1.25rem;
-  box-shadow: 0 12px 40px rgba(31, 77, 43, 0.35);
-  font-size: 0.95rem; line-height: 1.5;
+  padding: 0.55rem 1rem;
+  box-shadow: 0 -8px 24px rgba(31, 77, 43, 0.22);
+  font-size: 0.82rem; line-height: 1.35;
 }
 .cookie-notice[hidden] { display: none; }
-.cookie-notice p { margin: 0 0 0.85rem; color: #fff; }
+.cookie-notice p { margin: 0; color: #fff; flex: 1; }
 .cookie-notice a { color: #fff; text-decoration: underline; }
 .cookie-notice a:hover, .cookie-notice a:focus-visible { color: var(--green-light); }
-.cookie-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-.cookie-actions .btn { padding: 0.6rem 1.4rem; font-size: 0.95rem; }
+.cookie-actions { display: flex; gap: 0.45rem; flex-wrap: nowrap; flex-shrink: 0; }
+.cookie-actions .btn { padding: 0.45rem 0.95rem; font-size: 0.85rem; }
+.cookie-actions .btn-outline-light { border-color: #fff; color: #fff; background: transparent; }
 .cookie-actions .btn:focus-visible { outline: 3px solid var(--green-light); outline-offset: 2px; }
 /* The chat button steps aside while the notice is open. */
 .has-cookie-notice .kgc-launch { display: none; }
-@media (max-width: 600px) {
-  .cookie-notice { left: 12px; right: 12px; bottom: 12px; width: auto; padding: 1rem; font-size: 0.9rem; }
+
+/* Persistent Call / Book a Tour bar on phones. Desktop keeps the header CTAs. */
+.mobile-action-bar { display: none; }
+@media (max-width: 700px) {
+  .mobile-action-bar {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 960;
+    gap: 0.55rem; padding: 0.55rem 0.7rem calc(0.55rem + env(safe-area-inset-bottom, 0px));
+    background: #fff; box-shadow: 0 -6px 20px rgba(31, 77, 43, 0.16);
+  }
+  .mobile-action-bar a {
+    flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 52px; border-radius: 999px; font-weight: 700; font-size: 1.05rem;
+    text-decoration: none; text-align: center;
+  }
+  .mobile-action-call { background: #fff; color: var(--navy); border: 2px solid var(--navy); }
+  .mobile-action-call:hover, .mobile-action-call:focus-visible { background: var(--ice); color: var(--navy); }
+  .mobile-action-tour { background: var(--green); color: #fff; border: 2px solid var(--green); }
+  .mobile-action-tour:hover, .mobile-action-tour:focus-visible { background: #3d7f41; color: #fff; }
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+  .cookie-notice {
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    padding: 0.45rem 0.65rem;
+    flex-wrap: nowrap;
+    gap: 0.45rem;
+  }
+  .cookie-notice p { font-size: 0.72rem; }
+  .cookie-actions { width: auto; }
+  .cookie-actions .btn { flex: 0 0 auto; padding: 0.4rem 0.7rem; font-size: 0.8rem; min-height: 36px; }
+  .hero { min-height: 0; }
+  .hero-page { min-height: 0; }
+  .hero .container { padding-top: 1.35rem; padding-bottom: 1.35rem; }
+  .hero h1 { font-size: clamp(1.7rem, 8vw, 2.15rem); }
+  .hero .tagline { font-size: 1.05rem; margin: 0.65rem 0 1rem; }
+  .hero-ctas { flex-direction: column; align-items: stretch; }
+  .hero-ctas .btn { width: 100%; padding: 0.95rem 1rem; font-size: 1.02rem; }
+  .hero-also { font-size: 0.95rem; }
+}
+@media (max-width: 360px) {
+  .cookie-notice { flex-wrap: wrap; }
+  .cookie-actions { width: 100%; }
   .cookie-actions .btn { flex: 1 1 0; justify-content: center; }
 }
-@media print { .cookie-notice { display: none !important; } }
+@media print {
+  .cookie-notice, .mobile-action-bar { display: none !important; }
+  body { padding-bottom: 0; }
+}
