@@ -76,6 +76,17 @@ def parse(src: str, name="content file"):
         meta[k.strip()] = v.strip()
     return meta, src[m.end():]
 
+def write_rounds_sw():
+    """Service worker for the Daily Rounds app: lists exactly the versioned files its built pages load."""
+    import hashlib, json
+    pages = "".join((PUBLIC / d / "index.html").read_text() for d in ("rounds", "rounds/demo"))
+    assets = sorted(set(re.findall(r'(?:src|href)="(/(?:assets|rounds)/[^"]+\.(?:js|css|png|webmanifest)(?:\?[^"]*)?)"', pages))
+                    | {"/assets/img/mock-survey-192.png"})
+    src = (ROOT / "templates" / "rounds-sw.js").read_text()
+    version = hashlib.sha256((src + pages).encode()).hexdigest()[:10]
+    (PUBLIC / "rounds" / "sw.js").write_text(src.replace("{{version}}", version).replace("{{assets}}", json.dumps(assets)))
+
+
 def fhash(path):
     return hashlib.md5(path.read_bytes()).hexdigest()[:8]
 
@@ -1457,6 +1468,7 @@ def build():
         if meta.get("sitemap", "yes") != "no" and f.stem != "404":
             sitemap_paths.append(path)
         print(f"built {out.relative_to(ROOT)}")
+    write_rounds_sw()
 
     blog_entries = build_blog()
     news_entries = build_news()

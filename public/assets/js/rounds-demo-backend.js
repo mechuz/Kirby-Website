@@ -15,6 +15,7 @@
   var USERS = {};
   USERS["partner" + DOMAIN] = { pw: "demo", id: "demo-partner", username: "partner", name: DB_CFG.leaderName || "Partner (demo)", role: "admin", depts: [] };
   USERS["don" + DOMAIN] = { pw: "demo", id: "demo-don", username: "don", name: "Director of Nursing (demo)", role: "director", depts: ["nursing"] };
+  USERS["owner" + DOMAIN] = { pw: "demo", id: "demo-owner", username: "owner", name: "Owner (demo)", role: "viewer", depts: [] };
   USERS["dietary" + DOMAIN] = { pw: "demo", id: "demo-dietary", username: "dietary", name: "Dietary Director (demo)", role: "director", depts: ["dietary"] };
 
   function ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
@@ -78,6 +79,7 @@
     var table = a.p_table, id = a.p_id, patch = clone(a.p_patch), cur = db[table] && db[table][id];
     if (!db[table]) return err("22023", "Unknown table");
     var dept = cur ? cur.dept : patch.dept;
+    if (u.role === "viewer") return err("42501", "View-only account");
     if (u.role === "director" && u.depts.indexOf(dept) < 0) return err("42501", "Your account cannot change this department");
     ["updatedAt", "updatedBy", "submittedAt", "submittedBy", "createdAt", "createdBy", "doneAt", "closedAt",
      "reopenedBy", "reopenedAt", "previousSubmittedAt", "previousSubmittedBy", "previousSignature"].forEach(function (k) { delete patch[k]; });
@@ -162,7 +164,7 @@
             return Promise.resolve({ data: null, error: null });
           }
           if (name === "team_status") {
-            if (!u || u.role !== "admin") return Promise.resolve({ data: [], error: null });
+            if (!u || (u.role !== "admin" && u.role !== "viewer")) return Promise.resolve({ data: [], error: null });
             var now = Date.now();
             return Promise.resolve({ data: Object.keys(USERS).map(function (k, i) { var x = USERS[k];
               return { user_id: x.id, full_name: x.name, username: x.username, role: x.role, depts: x.depts, active: true,

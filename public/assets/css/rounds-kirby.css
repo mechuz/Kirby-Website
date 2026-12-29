@@ -55,3 +55,81 @@ h1,h2,h3{color:var(--kg-navy)}
   .tabs a .count{background:var(--kg-light);color:var(--kg-navy)}
   .tabs a .count.hot{background:#e5484d;color:#ffffff}
 }
+
+/* =====================================================================
+   App design: large greeting, stat cards with one dark feature card,
+   rounder cards, calm spacing. Kirby green throughout.
+   ===================================================================== */
+:root{--r:20px;--r-sm:14px;--kg-card:0 1px 2px rgba(31,77,43,.04),0 4px 16px rgba(31,77,43,.06);--shadow:var(--kg-card)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--shadow:var(--kg-card)}}
+body{background:var(--bg)}
+.panel,.dept,.item,.act,.audit,.tbl-wrap,.list,.empty{border:1px solid var(--line)}
+.panel .panel,.panel .list{box-shadow:none}
+.item.mark-NC{border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.act.urgent{border-color:color-mix(in srgb,var(--urgent) 40%,transparent)}
+.btn{border-radius:14px}.btn.small{border-radius:12px}
+.input,select.input,textarea.input{border-radius:14px}
+.chip{border-radius:999px;padding:4px 11px}.pill{border-radius:999px}
+.seg,.radios,.seg-f,.datenav,.tabs{border-radius:16px}
+.seg button,.radios label,.seg-f button,.tabs a{border-radius:12px}
+.finding,.slot,.check.agree,.auth-warning{border-radius:14px}
+.itembar,.mini{border-radius:999px}
+.itembar{height:12px}
+
+/* Header: slim and quiet, account as a round button */
+.band{border-bottom:1px solid var(--line)}
+.status-row .avatar{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--kg-navy);color:#fff;font-weight:700;font-size:15px;letter-spacing:.02em;text-decoration:none}
+.status-row .avatar[aria-current="page"]{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--kg-green)}
+
+/* Page titles */
+.hello h2,.stack>.section-h:first-child h2{font-size:34px;font-weight:700;letter-spacing:-.035em;line-height:1.12}
+.hello p{margin:6px 0 0;color:var(--muted);font-size:16px}
+.stack>.section-h:first-child{flex-direction:column;gap:6px;margin-bottom:0}
+
+/* Stat cards */
+.kpis.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cards .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;gap:4px;color:var(--ink);text-decoration:none;min-width:0}
+.cards .kpi .k{order:-1;font-size:14.5px;font-weight:600}
+.cards .kpi .v{font-size:36px;line-height:1.1;letter-spacing:-.04em;margin-top:6px;color:var(--kg-navy)}
+.cards .kpi .v small{font-size:17px;font-weight:600;color:var(--muted);letter-spacing:-.01em;margin-left:4px}
+.cards .kpi .note{font-size:14px;line-height:1.35}
+.cards .kpi.alert .v,.cards .kpi.alert .note{color:var(--urgent)}
+.cards .kpi.alert .v small{color:var(--urgent)}
+.cards .kpi.hero{background:radial-gradient(120% 140% at 100% 0%,rgba(142,191,94,.42),transparent 58%),#173a21;border-color:transparent}
+.cards .kpi.hero .v{color:#fff}
+.cards .kpi.hero .k,.cards .kpi.hero .note,.cards .kpi.hero .v small{color:rgba(255,255,255,.84)}
+a.kpi:active,.dept:active,.next-up:active{transform:scale(.985)}
+.score h3{font-size:18px}
+
+/* Department head's next step */
+.next-up{display:flex;align-items:center;gap:14px;background:var(--accent);color:#fff;text-decoration:none;border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow)}
+.next-up .nx-t{flex:1;display:flex;flex-direction:column;gap:2px;font-size:15px;min-width:0}
+.next-up strong{font-size:19px;letter-spacing:-.015em}
+.next-up .nx-go{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:28px;line-height:1;padding-bottom:4px;flex:none}
+
+/* Install card */
+.install{display:flex;gap:16px;align-items:flex-start}
+.install img{border-radius:13px;flex:none}
+.install h3{font-size:18px}
+.install .note{margin:4px 0 12px}
+.install ol.note{padding-left:20px}
+.in-t{flex:1;min-width:0}
+.auth-wrap{max-width:420px;margin:0 auto}
+.auth-wrap .auth{margin-top:4vh}
+
+@media (max-width:820px){.kpis.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){
+  .stack{gap:18px}
+  .kpis.cards{gap:12px}
+  .cards .kpi{padding:16px}
+  .hello h2,.stack>.section-h:first-child h2{font-size:30px}
+  .band .wrap{position:relative}
+  .brand{padding-right:56px;flex-basis:100%}
+  .status-row .avatar{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:8px}
+  .status-row .sync.live{display:none}
+  .status-row:not(:has(.pill:not(.sync.live))){display:contents}
+  .tabs{border-radius:0;padding-top:8px}
+  .tabs a{border-radius:14px}
+  .install{gap:12px}
+}
+.tabs:empty{display:none}

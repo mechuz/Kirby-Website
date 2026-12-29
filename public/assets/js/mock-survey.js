@@ -437,14 +437,16 @@ function renderStatus(){
   else if (S.stale) { cls = "off"; txt = "Can't reach the server"; }
   else if (!S.profile.mustChangePassword && S.profile.termsOk && !(S.loaded.checks && S.loaded.actions && S.loaded.audits)) { cls = "saving"; txt = "Loading…"; }
   else if (S.saving) { cls = "saving"; txt = "Saving…"; }
-  row.append(h("span", {class:"pill " + cls, title:"Sync status"}, h("span", {class:"dot"}), txt));
+  row.append(h("span", {class:"pill sync " + cls, title:"Sync status"}, h("span", {class:"dot"}), txt));
   if (IS_DEMO) row.append(h("span", {class:"pill demo-pill"}, "Demo · sample data"));
   const urg = openUrgent().length;
   if (urg) row.append(h("a", {class:"pill urgent-pill", href:"#actions", onclick:() => { S.actFilter = "active"; }}, urg + " urgent safety " + (urg === 1 ? "issue" : "issues")));
   if (S.readOnly) row.append(h("span", {class:"pill"}, "View only"));
-  row.append(h("a", {class:"pill", href:"#account", title:"Your account"}, S.meName || "Account"));
+  row.append(h("a", {class:"avatar", href:"#account", title:"Your account: " + (S.meName || ""), "aria-label":"Your account" + (S.meName ? ", " + S.meName : ""), "aria-current": S.view === "account" ? "page" : null}, initials(S.meName)));
   renderTabs();
 }
+function initials(n){ const w = String(n || "").replace(/\(.*?\)/g, "").trim().split(/\s+/).filter(x => /^[a-z]/i.test(x) && !/^of$/i.test(x)); return w.length ? (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : "")).toUpperCase() : "?"; }
+function greeting(){ const hr = hourNow(), n = S.meName || "", who = /\(/.test(n) ? n.replace(/\s*\(.*?\)/g, "") : n.trim().split(/\s+/)[0]; return "Good " + (hr < 12 ? "morning" : hr < 17 ? "afternoon" : "evening") + (who ? ", " + who : "") + "."; }
 function renderTabs(){
   const tabs = document.getElementById("tabs"); tabs.replaceChildren();
   if (!S.profile || S.profile.mustChangePassword || !S.profile.termsOk) return;
@@ -498,24 +500,24 @@ function viewDashboard(){
   const bars = [];
   for (const d of DEPTS) { const x = countFor(d, t); d.items.forEach((_, i) => bars.push(x.marks[i+1] || "")); }
 
-  const hero = h("section", {class:"panel ready"},
-    h("div", {class:"score"},
-      h("span", {class:"eyebrow"}, "Survey readiness · " + fmtDay(t)),
-      h("div", {class:"big num"}, score, h("small", {}, "%")),
-      h("div", {class:"sub"}, (tot.C + tot.NA) + " of " + TOTAL_ITEMS + " survey line items verified compliant (or not applicable) today. Items not yet checked count against the score."),
+  const hello = h("section", {class:"hello"},
+    h("h2", {}, greeting()),
+    h("p", {}, utc(t).toLocaleDateString("en-US", {timeZone:"UTC", weekday:"long", month:"long", day:"numeric"})));
+  const compliance = tot.C + tot.NC ? pct(tot.C, tot.C + tot.NC) + "% of checked items compliant" : "Nothing checked yet today";
+  const cards = h("section", {class:"kpis cards", "aria-label":"Today at a glance"},
+    kpi(h("span", {}, score, h("small", {}, "%")), "Survey readiness", false, compliance, {hero:true}),
+    kpi(h("span", {}, tot.submitted, h("small", {}, "of " + DEPTS.length)), DEPTS.length === 1 ? "Checklist submitted" : "Checklists submitted", dl.over && pendingN > 0, pendingN ? dl.text : "All in for today", {href:"#checklists"}),
+    kpi(active.length, "Open actions", overdue.length > 0, overdue.length ? overdue.length + " overdue" : "None overdue", {href:"#actions"}),
+    kpi(auditsDueCount(), "Audits due", auditsOverdueCount() > 0, auditsOverdueCount() ? auditsOverdueCount() + " overdue" : "None overdue", {href:"#audits"}));
+  const hero = h("section", {class:"panel score"},
+      h("div", {class:"row"}, h("h3", {}, "Today's " + TOTAL_ITEMS + " survey items"), h("span", {class:"spacer"}), h("span", {class:"note num"}, tot.answered + " checked")),
       h("div", {class:"itembar", role:"img", "aria-label": tot.C + " compliant, " + tot.NC + " need correction, " + tot.NA + " not applicable, " + (TOTAL_ITEMS - tot.answered) + " not checked"}, bars.map(m => h("span", {class:m}))),
       h("div", {class:"legend"},
         h("span", {}, h("i", {style:"background:var(--ok)"}), tot.C + " compliant"),
         h("span", {}, h("i", {style:"background:var(--bad)"}), tot.NC + " need correction"),
         h("span", {}, h("i", {style:"background:var(--na)"}), tot.NA + " not applicable"),
         h("span", {}, h("i", {style:"background:var(--empty)"}), (TOTAL_ITEMS - tot.answered) + " not checked")),
-      h("div", {class:"row"}, h("span", {class:"chip " + (dl.over && pendingN ? "bad" : "plain")}, dl.text),
-        h("span", {class:"note"}, pendingN ? pendingN + " of " + DEPTS.length + " checklists not submitted yet" : (DEPTS.length === 1 ? "Checklist submitted" : "All " + DEPTS.length + " checklists submitted")))),
-    h("div", {class:"kpis"},
-      kpi(tot.submitted + "/" + DEPTS.length, "Departments submitted today"),
-      kpi(tot.C + tot.NC ? pct(tot.C, tot.C + tot.NC) + "%" : "—", "Compliance rate of checked items"),
-      kpi(active.length, "Open corrective actions", overdue.length > 0, overdue.length ? overdue.length + " overdue" : "none overdue"),
-      kpi(auditsDueCount(), "Scheduled audits due or overdue", auditsOverdueCount() > 0, auditsOverdueCount() ? auditsOverdueCount() + " overdue" : "")));
+      h("div", {class:"note"}, "Items not checked yet count against readiness."));
 
   const board = h("section", {},
     h("div", {class:"section-h"}, h("h2", {}, "Departments today"), h("span", {class:"sub"}, "Tap a department to open its checklist")),
@@ -537,13 +539,23 @@ function viewDashboard(){
           x.c && x.c.reviewer ? h("span", {}, "· " + x.c.reviewer) : null));
     })));
 
-  return h("div", {class:"stack"}, noDbNotice(), urgentBanner(), hero, board, teamPanel(t), heatmap(t),
+  return h("div", {class:"stack"}, noDbNotice(), hello, installCard(true), urgentBanner(), nextUp(t), cards, hero, board, teamPanel(t), heatmap(t),
     h("div", {class:"two"}, meetingPanel(y, active, overdue), repeatPanel(t)));
 }
-/* Leadership only: who has signed in, when each person was last active, and how far
+/* Department heads: one tap to the checklist they still owe today. */
+function nextUp(t){
+  if (!S.profile || S.profile.role !== "director") return null;
+  const d = myDepts().find(x => !countFor(x, t).submitted); if (!d) return null;
+  const x = countFor(d, t), dl = deadlineText();
+  return h("a", {class:"next-up", href:"#dept-" + d.id, onclick:() => { S.date = t; }},
+    h("span", {class:"nx-t"}, h("strong", {}, (x.answered ? "Continue your " : "Start your ") + d.short + " checklist"),
+      h("span", {}, x.answered + " of " + x.total + " checked · " + dl.text)),
+    h("span", {class:"nx-go", "aria-hidden":"true"}, "›"));
+}
+/* Leadership and view-only owners: who has signed in, when each person was last active, and how far
    their own checklists are today. */
 function teamPanel(t){
-  if (!S.profile || S.profile.role !== "admin" || !Array.isArray(S.team) || !S.team.length) return null;
+  if (!S.profile || !["admin", "viewer"].includes(S.profile.role) || !Array.isArray(S.team) || !S.team.length) return null;
   const last = {};
   for (const coll of [S.checks, S.actions, S.audits]) for (const d of coll.values()) {
     if (d && d.updatedBy && d.updatedAt && (!last[d.updatedBy] || d.updatedAt > last[d.updatedBy])) last[d.updatedBy] = d.updatedAt;
@@ -566,11 +578,14 @@ function teamPanel(t){
         return h("span", {class:"chip " + cls, title:d.name}, d.short + ": " + txt);
       });
       return h("li", {class:"li"},
-        h("span", {class:"t"}, h("strong", {}, p.full_name), h("span", {class:"note"}, "  " + (p.role === "admin" ? "Leadership" : depts.map(d => d.short).join(", ") || "No department"))),
+        h("span", {class:"t"}, h("strong", {}, p.full_name), h("span", {class:"note"}, "  " + (p.role === "admin" ? "Leadership" : p.role === "viewer" ? "View only" : depts.map(d => d.short).join(", ") || "No department"))),
         status, today);
     })));
 }
-function kpi(v, k, alert, sub){ return h("div", {class:"kpi" + (alert ? " alert" : "")}, h("span", {class:"v"}, v), h("span", {class:"k"}, k), sub ? h("span", {class:"note"}, sub) : null); }
+function kpi(v, k, alert, sub, o){
+  o = o || {};
+  return h(o.href ? "a" : "div", {class:"kpi" + (alert ? " alert" : "") + (o.hero ? " hero" : ""), href:o.href || null}, h("span", {class:"v"}, v), h("span", {class:"k"}, k), sub ? h("span", {class:"note"}, sub) : null);
+}
 
 function heatmap(t){
   const days = []; for (let i = 13; i >= 0; i--) days.push(addDays(t, -i));
@@ -849,10 +864,10 @@ function signoff(dept, date, id, x, c, locked){
 function deptPicker(){
   const t = today();
   return h("div", {class:"stack"}, noDbNotice(),
-    h("div", {class:"section-h"}, h("h2", {}, "Daily departmental compliance checklists"), h("span", {class:"sub"}, fmtDay(t, {year:"numeric"}) + " · " + TOTAL_ITEMS + " line items across " + DEPTS.length + (DEPTS.length === 1 ? " department" : " departments"))),
+    h("div", {class:"section-h"}, h("h2", {}, "Checklists"), h("span", {class:"sub"}, fmtDay(t, {year:"numeric"}) + " · " + TOTAL_ITEMS + " line items across " + DEPTS.length + (DEPTS.length === 1 ? " department" : " departments"))),
     h("div", {class:"dept-pick"}, DEPTS.map(d => { const x = countFor(d, t);
       return h("button", {class:"dept", type:"button", onclick:() => { S.date = t; go("dept-" + d.id); }},
-        h("h3", {}, d.short), h("span", {class:"lead"}, d.items.length + " items · " + d.lead),
+        h("h3", {}, d.short), h("span", {class:"lead"}, d.items.length + (d.items.length === 1 ? " item · " : " items · ") + d.lead),
         x.submitted ? h("span", {class:"chip ok"}, "Submitted") : x.answered ? h("span", {class:"chip warn"}, x.answered + "/" + x.total + " checked") : h("span", {class:"chip plain"}, "Not started")); })),
     null);
 }
@@ -878,8 +893,9 @@ function viewActions(){
   list.sort(actionSort);
   const counts = {active: all.filter(a => a.status !== "Closed").length, overdue: all.filter(isOverdue).length, closed: all.filter(a => a.status === "Closed").length, all: all.length};
   const f = (k, label) => h("button", {type:"button", "aria-pressed": S.actFilter === k ? "true" : "false", onclick:() => { S.actFilter = k; render(); }}, label + " (" + counts[k] + ")");
-  return h("div", {class:"stack"}, noDbNotice(), urgentBanner(),
-    h("div", {class:"section-h"}, h("h2", {}, "Daily corrective-action tracking"), h("span", {class:"sub"}, "Every NC from a checklist lands here. Close an item only after someone else verifies the fix.")),
+  return h("div", {class:"stack"}, noDbNotice(),
+    h("div", {class:"section-h"}, h("h2", {}, "Corrective actions"), h("span", {class:"sub"}, "Every NC from a checklist lands here. Close an item only after someone else verifies the fix.")),
+    urgentBanner(),
     h("div", {class:"filters"},
       h("div", {class:"seg-f", role:"group", "aria-label":"Status filter"}, f("active", "Open"), f("overdue", "Overdue"), f("closed", "Closed"), f("all", "All")),
       h("select", {class:"input", style:"width:auto;min-height:40px", "aria-label":"Department", onchange:e => { S.actDept = e.target.value; render(true); }},
@@ -994,7 +1010,7 @@ function shiftSlots(a){
 }
 function viewAudits(){
   return h("div", {class:"stack"}, noDbNotice(),
-    h("div", {class:"section-h"}, h("h2", {}, "Additional compliance checks by frequency"), h("span", {class:"sub"}, "Scheduled audits that supplement the daily checklists so responsibilities do not get overlooked.")),
+    h("div", {class:"section-h"}, h("h2", {}, "Scheduled audits"), h("span", {class:"sub"}, "Scheduled audits that supplement the daily checklists so responsibilities do not get overlooked.")),
     h("div", {class:"audits"}, visibleAudits().map(auditCard)),
     h("p", {class:"note"}, "These are a combination of regulatory obligations, documentation reviews, and The Pointe's internal quality expectations. Not every item is required by Tennessee law at the listed frequency."));
 }
@@ -1249,7 +1265,40 @@ function viewNotConfigured(){
     h("h2", {}, BRAND.product + " isn't connected yet"),
     h("p", {class:"note", style:"margin:0"}, "Ownership still needs to connect the database. If you see this after setup, reload the page."));
 }
+/* ------------------------------------------------------------- install -- */
+/* Android, Chrome and Edge offer a one-tap install; iPhone needs the Share menu.
+   The service worker (/rounds/sw.js) keeps only the app's own files, never records. */
+let installEvent = null;
+const isInstalled = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
+const isAndroid = () => /android/i.test(navigator.userAgent);
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvent = e; render(); });
+window.addEventListener("appinstalled", () => { installEvent = null; toast(BRAND.product + " is installed. Open it from your home screen."); render(); });
+function installCard(dismissible){
+  if (IS_DEMO || isInstalled() || (dismissible && lsGet("kg-install-later"))) return null;
+  if (!installEvent && !isIOS() && !isAndroid()) return null;
+  const steps = isIOS() ? ["Open this page in Safari.", "Tap the Share button (on newer iPhones, tap ••• first).", "Tap \"Add to Home Screen\", then Add."]
+    : ["Open this page in Chrome.", "Tap the ⋮ menu at the top right.", "Tap \"Install app\" or \"Add to Home screen\"."];
+  return h("section", {class:"panel install"},
+    h("img", {src:"/assets/img/mock-survey-192.png", alt:"", width:"52", height:"52"}),
+    h("div", {class:"in-t"}, h("h3", {}, "Put " + BRAND.product + " on your phone"),
+      installEvent ? h("p", {class:"note"}, "Opens full screen from its own icon, like any other app.") : h("ol", {class:"note"}, steps.map(x => h("li", {}, x))),
+      h("div", {class:"row"},
+        installEvent ? h("button", {class:"btn small primary", type:"button", onclick:async () => { const ev = installEvent; installEvent = null; try { await ev.prompt(); await ev.userChoice; } catch (e) {} render(true); }}, "Install app") : null,
+        dismissible ? h("button", {class:"btn small", type:"button", onclick:() => { lsSet("kg-install-later", "1"); render(); toast("You can install it later from your account page."); }}, "Not now") : null)));
+}
+function viewOfflineStart(){
+  return h("section", {class:"panel stack auth"},
+    h("h2", {}, "You're offline"),
+    h("p", {class:"note", style:"margin:0"}, BRAND.product + " needs a connection to open today's checklists. Resident information is never kept on this phone. Check Wi-Fi or cell service, then try again."),
+    h("button", {class:"btn primary", type:"button", onclick:() => location.reload()}, "Try again"));
+}
+window.addEventListener("online", () => { if (S.netFail && !S.profile) location.reload(); });
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => { navigator.serviceWorker.register("/rounds/sw.js", {scope:"/rounds/"}).catch(() => {}); });
+}
 function viewLogin(){
+  if (S.netFail) return viewOfflineStart();
   if (!S.authChecked) return h("section", {class:"panel auth"}, h("p", {class:"note", style:"margin:0"}, "Checking your sign-in…"));
   const err = h("div", {class:"err", id:"li-err", role:"alert"}, S.errors.login || "");
   const btn = h("button", {class:"btn primary", type:"submit", style:"width:100%"}, "Sign in");
@@ -1275,13 +1324,14 @@ function viewLogin(){
     h("h2", {}, "Sign in"),
     !IS_DEMO && lsGet("kg-locked") ? h("div", {class:"submitted", role:"status"}, "For privacy, you were signed out after 15 minutes without activity. Sign in again to continue.") : null,
     h("p", {class:"note", style:"margin:0"}, "For " + BRAND.facilityShort + " department heads and leadership. Use the username and password you were given."),
-    IS_DEMO ? h("div", {class:"panel note"}, "Demo logins (password demo for each): partner (leadership view), don (Director of Nursing), dietary (Dietary Director).") : null,
+    IS_DEMO ? h("div", {class:"panel note"}, "Demo logins (password demo for each): partner (leadership view), owner (view only), don (Director of Nursing), dietary (Dietary Director).") : null,
     field("li-user", "Username", {type:"text", name:"username", value: IS_DEMO ? "" : (lsGet("kg-last-user") || ""), autocomplete:"username", autocapitalize:"none", autocorrect:"off", spellcheck:"false", required:true}),
     field("li-pass", "Password", {type:"password", name:"password", autocomplete:"current-password", required:true}),
     showPw(["li-pass"]), err, btn,
     h("p", {class:"auth-warning", role:"note"}, "Authorized " + BRAND.facilityShort + " staff only. This system contains confidential resident health information. Use is monitored and recorded. Unauthorized access is prohibited and may be reported."),
     h("p", {class:"note", style:"margin:0"}, IS_DEMO ? "Forgot your password? Ask ownership to reset it." : "Forgot your password? Ask ownership to reset it. For privacy, Daily Rounds signs you out after 15 minutes without activity."));
-  return form;
+  const inst = installCard(false);
+  return inst ? h("div", {class:"stack auth-wrap"}, form, inst) : form;
 }
 function passwordForm(forced){
   const err = h("div", {class:"err", role:"alert"});
@@ -1391,7 +1441,7 @@ function viewAccount(){
       h("div", {class:"row"}, h("button", {class:"btn", type:"button", onclick:signOut}, "Sign out of this phone"),
         IS_DEMO ? h("button", {class:"btn", type:"button", onclick:() => window.KG_DEMO_RESET && window.KG_DEMO_RESET()}, "Reset demo data") : null)),
     h("section", {class:"panel stack", style:"gap:10px"}, h("h2", {style:"font-size:16px"}, "Change password"), passwordForm(false)),
-    activityPanel(), setupPanel());
+    installCard(false), activityPanel(), setupPanel());
 }
 async function loadProfile(){
   if (S.loadingProfile) return; S.loadingProfile = true;
@@ -1399,6 +1449,7 @@ async function loadProfile(){
   try { res = await S.sb.rpc("my_profile"); } catch (e) { res = {error: {message: String(e)}}; }
   S.loadingProfile = false; S.authChecked = true;
   if (res.error) {
+    S.netFail = isNetErr(res.error) && navigator.onLine === false;
     S.errors.login = isNetErr(res.error) ? "Can't reach the server. Check your connection, then reload this page." : res.error.message;
     if (isAuthErr(res.error)) await S.sb.auth.signOut().catch(() => {});
     render(true); renderStatus(); return;
@@ -1444,5 +1495,5 @@ route(); renderStatus();
   try { session = (await S.sb.auth.getSession()).data.session; } catch (e) {}
   if (session && !IS_DEMO && idleTooLong()) { await autoLock(); return; }
   if (session) await loadProfile();
-  else { S.authChecked = true; render(true); renderStatus(); }
+  else { S.authChecked = true; S.netFail = navigator.onLine === false; render(true); renderStatus(); }
 })();
