@@ -1,0 +1,48 @@
+/* "Ask us" chat assistant (public/assets/js/chat.js) */
+.kgc-launch {
+  position: fixed; right: 18px; bottom: 18px; z-index: 900;
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.8rem 1.15rem; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--navy, #1e384c); color: #fff; font: 600 0.95rem/1.2 var(--font-body, sans-serif);
+  box-shadow: 0 6px 22px rgba(31, 77, 43, 0.28);
+}
+.kgc-launch:hover, .kgc-launch:focus-visible { background: var(--green, #00916b); }
+.kgc-launch.kgc-open { display: none; }
+/* Hidden while the short call-back form is on screen, so it never covers that form's button. */
+.kgc-launch.kgc-away { display: none; }
+/* Faded out (and not tappable) while a link, button or field is under it; see chat.js. */
+.kgc-launch { transition: opacity 0.15s ease; }
+.kgc-launch.kgc-step { opacity: 0; pointer-events: none; }
+.kgc-panel {
+  position: fixed; right: 18px; bottom: 18px; z-index: 901;
+  width: min(380px, calc(100vw - 24px)); height: min(560px, calc(100vh - 110px)); height: min(560px, calc(100dvh - 110px));
+  display: flex; flex-direction: column; overflow: hidden;
+  background: #fff; border-radius: 16px; box-shadow: 0 12px 40px rgba(31, 77, 43, 0.25);
+  font: 0.95rem/1.45 var(--font-body, sans-serif); color: var(--ink, #22313c);
+}
+.kgc-panel[hidden] { display: none; }
+.kgc-head { display: flex; align-items: center; justify-content: space-between; padding: 0.8rem 1rem; background: var(--navy, #1e384c); color: #fff; }
+.kgc-close { background: none; border: 0; color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; padding: 0 0.25rem; }
+.kgc-log { flex: 1; overflow-y: auto; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.55rem; background: var(--paper, #f4f8f8); overscroll-behavior: contain; }
+.kgc-msg { max-width: 88%; padding: 0.6rem 0.8rem; border-radius: 12px; }
+.kgc-bot { align-self: flex-start; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.kgc-user { align-self: flex-end; background: var(--ice, #e6f2f1); }
+.kgc-msg a { color: var(--blue, #22636a); }
+.kgc-chips, .kgc-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.kgc-chip { border: 1px solid var(--green, #00916b); background: #fff; color: var(--navy, #1e384c); border-radius: 999px; padding: 0.35rem 0.75rem; font: inherit; font-size: 0.88rem; cursor: pointer; }
+.kgc-chip:hover { background: var(--ice, #e6f2f1); }
+.kgc-btn { display: inline-block; border: 0; border-radius: 999px; padding: 0.5rem 0.95rem; background: var(--green, #00916b); color: #fff; font-family: inherit; font-weight: 600; font-size: 0.88rem; line-height: 1.2; text-decoration: none; cursor: pointer; }
+.kgc-btn:hover { background: var(--navy, #1e384c); color: #fff; }
+.kgc-form { display: flex; flex-direction: column; gap: 0.45rem; background: #fff; padding: 0.75rem; border-radius: 12px; }
+.kgc-form input, .kgc-form select { font: inherit; padding: 0.55rem 0.65rem; border: 1px solid #c8d7da; border-radius: 8px; }
+.kgc-input { display: flex; gap: 0.4rem; padding: 0.6rem; border-top: 1px solid #dde8ea; }
+.kgc-input input { flex: 1; min-width: 0; font: inherit; padding: 0.55rem 0.7rem; border: 1px solid #c8d7da; border-radius: 999px; }
+.kgc-input button { border: 0; border-radius: 999px; padding: 0 1rem; background: var(--navy, #1e384c); color: #fff; font-family: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+.kgc-note { margin: 0; padding: 0 0.9rem 0.6rem; font-size: 0.75rem; color: #4f5f6b; }
+.kgc-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 520px) {
+  /* Kept clear of the iPhone home indicator and rounded corners (safe-area insets). */
+  .kgc-launch { right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding: 0.7rem 1rem; font-size: 0.9rem; }
+  .kgc-panel { right: calc(8px + env(safe-area-inset-right, 0px)); left: calc(8px + env(safe-area-inset-left, 0px)); bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: auto; }
+}
+@media print { .kgc-launch, .kgc-panel { display: none !important; } }

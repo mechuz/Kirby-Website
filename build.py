@@ -79,6 +79,11 @@ def parse(src: str, name="content file"):
 def fhash(path):
     return hashlib.md5(path.read_bytes()).hexdigest()[:8]
 
+def js_hash():
+    """One cache-buster for every script that templates/base.html loads with ?v={{js_v}}."""
+    js = PUBLIC / "assets" / "js"
+    return hashlib.md5(b"".join((js / n).read_bytes() for n in ("main.js", "chat.js", "cookie-consent.js"))).hexdigest()[:8]
+
 def check_unique_images():
     """No photo may appear more than once across the whole site (visual slots only)."""
     import collections
@@ -162,7 +167,7 @@ def _ld(data):
 TOUR_CTA = """<div class="post-cta">
       <h2>Questions about care in East Memphis?</h2>
       <p>Our team answers questions like these every day, with no pressure. Call {{phone_fmt}} or schedule a private tour. Come for the visit, stay for lunch.</p>
-      <p class="cta-actions"><a href="/contact-us/" class="btn btn-primary">Schedule a Tour</a> <a href="tel:{{phone_tel}}" class="btn btn-secondary" data-track="phone">Call {{phone_fmt}}</a></p>
+      <p class="cta-actions"><a href="/visit/" class="btn btn-primary">Schedule a Tour</a> <a href="tel:{{phone_tel}}" class="btn btn-secondary" data-track="phone">Call {{phone_fmt}}</a></p>
     </div>"""
 
 
@@ -266,7 +271,7 @@ def render_html(meta, body, head_extra=""):
         "path": meta["path"],
         "year": str(datetime.date.today().year),
         "css_v": fhash(PUBLIC / "assets" / "css" / "main.css"),
-        "js_v": fhash(PUBLIC / "assets" / "js" / "main.js"),
+        "js_v": js_hash(),
         "head_extra": meta.get("head_extra", "") + head_extra,
         "body_attr": (" " + meta["body_attr"]) if meta.get("body_attr") else "",
     }
@@ -835,7 +840,7 @@ NEWS_FAMILY = {
     "caregiving": {
         "text": ("Caring for a parent is a big job, and family caregivers need rest too. A short respite stay gives a "
                  "caregiver time to rest, travel or recover while a parent stays in a furnished suite with meals, "
-                 "activities and a care team around the clock. Our guides cover other ways to share the load."),
+                 "activities, caregivers on site 24 hours a day, and a licensed nurse on site until 9 PM and on call overnight. Our guides cover other ways to share the load."),
         "links": [("/respite-care/", "Respite stays in East Memphis"), ("/blog/", "Guides for family caregivers")],
     },
     "memory": {
@@ -843,7 +848,7 @@ NEWS_FAMILY = {
                  "routines tend to come up sooner or later. Memory care is senior living built for people with memory "
                  "loss, with a calm, secure setting and caregivers trained in dementia care. A parent&rsquo;s doctor is "
                  "the right person to talk to about a diagnosis or treatment."),
-        "links": [("/memory-care/", "Memory care at The Pointe at Kirby Gate")],
+        "links": [("/memory-care/", "Memory care in Memphis")],
     },
     "health": {
         "text": ("Health research is a good starting point for a conversation with a parent&rsquo;s doctor, not a reason "
@@ -1380,7 +1385,7 @@ def build():
     check_unique_images()
     year = str(datetime.date.today().year)
     css_v = fhash(PUBLIC / "assets" / "css" / "main.css")
-    js_v = fhash(PUBLIC / "assets" / "js" / "main.js")
+    js_v = js_hash()
     fetch_doorloop()
     _dl_tokens = doorloop_tokens()
     sitemap_paths = []

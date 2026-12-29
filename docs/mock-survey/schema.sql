@@ -521,3 +521,136 @@ begin
 end $$;
 revoke all on function public.log_access(text, text, text) from public, anon;
 grant execute on function public.log_access(text, text, text) to authenticated;
+
+-- ------------------------------------------------ rules acceptance (terms) ---
+-- (Applied to the live project as migration "staff_terms_acceptance".)
+-- Everyone must agree to the confidentiality and acceptable-use rules (shown in
+-- the app, version TERMS_VERSION in mock-survey.js) before anything opens.
+create table if not exists public.staff_terms (
+  user_id uuid not null references public.staff(user_id) on delete cascade,
+  version text not null,
+  accepted_at timestamptz not null default now(),
+  user_agent text,
+  primary key (user_id, version)
+);
+alter table public.staff_terms enable row level security;
+revoke all on public.staff_terms from anon, authenticated;
+grant select on public.staff_terms to authenticated;
+drop policy if exists staff_terms_read on public.staff_terms;
+create policy staff_terms_read on public.staff_terms for select to authenticated
+  using (user_id = auth.uid() or public.is_leader());
+create or replace function public.accept_terms(p_version text, p_user_agent text default null)
+returns timestamptz language plpgsql security definer set search_path = public as $$
+declare t timestamptz;
+begin
+  if auth.uid() is null or not exists (select 1 from public.staff where user_id = auth.uid() and active) then
+    raise exception 'Not signed in' using errcode = '28000'; end if;
+  if p_version is null or p_version !~ '^[0-9A-Za-z._-]{1,40}$' then raise exception 'Bad version' using errcode = '22023'; end if;
+  insert into public.staff_terms (user_id, version, user_agent) values (auth.uid(), p_version, left(p_user_agent, 300))
+    on conflict (user_id, version) do nothing;
+  select accepted_at into t from public.staff_terms where user_id = auth.uid() and version = p_version;
+  return t;
+end $$;
+revoke all on function public.accept_terms(text, text) from public, anon;
+grant execute on function public.accept_terms(text, text) to authenticated;
+-- Who has agreed (run in the SQL Editor):
+--   select s.full_name, t.version, t.accepted_at at time zone 'America/Chicago' as accepted_central
+--   from public.staff s left join public.staff_terms t on t.user_id = s.user_id order by s.full_name;
+
+-- ------------------------------------------- reopening checklists: Kena only ---
+-- (Applied to the live project as migration "only_kena_can_reopen".)
+-- Only accounts with can_reopen = true may reopen a submitted checklist. Currently Kena.
+alter table public.staff add column if not exists can_reopen boolean not null default false;
+update public.staff set can_reopen = (username = 'kena');
+create or replace function public.my_profile()
+returns json language sql stable security definer set search_path = public as $$
+  select json_build_object('id', user_id, 'username', username, 'name', full_name, 'role', role,
+    'depts', depts, 'mustChangePassword', must_change_password, 'canReopen', can_reopen)
+  from public.staff where user_id = auth.uid() and active
+$$;
+-- ------------------------------ reopening needs a reason and keeps a trail ---
+-- (Applied to the live project as migration "reopen_requires_reason_and_trail".)
+-- Reopening a submitted checklist: only can_reopen accounts, with a reason of 3+ characters.
+-- The reopener, time, reason and the earlier submission are stamped by the server, so they
+-- cannot be forged from the app. Every write is also recorded in change_log.
+create or replace function public.save_doc(p_table text, p_id text, p_patch jsonb)
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
+declare
+  me public.staff; cur jsonb; v_dept text; v_day date; merged jsonb; exists_row boolean;
+  stamp text := to_char(now() at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"');
+begin
+  select * into me from public.staff where user_id = auth.uid() and active;
+  if me.user_id is null then raise exception 'Not signed in' using errcode = '28000'; end if;
+  if me.must_change_password then raise exception 'Change your password first' using errcode = '42501'; end if;
+  if me.role = 'viewer' then raise exception 'View-only account' using errcode = '42501'; end if;
+  if p_table not in ('checks','actions','audits') then raise exception 'Unknown table' using errcode = '22023'; end if;
+  if p_id !~ '^[A-Za-z0-9_.:-]{1,100}$' then raise exception 'Bad id' using errcode = '22023'; end if;
+  if p_patch is null or jsonb_typeof(p_patch) <> 'object' or length(p_patch::text) > 60000 then
+    raise exception 'Bad change' using errcode = '22023'; end if;
+
+  perform pg_advisory_xact_lock(hashtext(p_table || '/' || p_id));
+  execute format('select data, dept from public.%I where id = $1', p_table) into cur, v_dept using p_id;
+  exists_row := v_dept is not null;
+
+  if exists_row then
+    p_patch := p_patch - 'dept';
+    if p_table = 'checks' then p_patch := p_patch - 'date'; end if;
+  else
+    v_dept := p_patch ->> 'dept';
+  end if;
+  if v_dept is null or v_dept not in ('nursing','activities','dietary','maint','admin') then
+    raise exception 'Unknown department' using errcode = '22023'; end if;
+  if me.role = 'director' and not (v_dept = any(me.depts)) then
+    raise exception 'Your account cannot change this department' using errcode = '42501'; end if;
+
+  p_patch := p_patch - 'updatedAt' - 'updatedBy' - 'submittedAt' - 'submittedBy' - 'createdAt' - 'createdBy' - 'doneAt' - 'closedAt'
+             - 'reopenedBy' - 'previousSubmittedAt' - 'previousSubmittedBy' - 'previousSignature';
+  p_patch := p_patch || jsonb_build_object('updatedAt', stamp, 'updatedBy', me.user_id);
+
+  if p_table = 'checks' then
+    -- Reopening a submitted checklist: only the designated account, with a reason; the earlier
+    -- submission is kept on the record so nothing is lost.
+    if exists_row and coalesce((cur ->> 'submitted')::boolean, false) and (p_patch ->> 'submitted') = 'false' then
+      if not me.can_reopen then
+        raise exception 'Only the account allowed to reopen checklists can do this' using errcode = '42501'; end if;
+      if length(btrim(coalesce(p_patch ->> 'reopenReason', ''))) < 3 then
+        raise exception 'Give a reason for reopening this checklist' using errcode = '22023'; end if;
+      p_patch := p_patch || jsonb_build_object('reopenedBy', me.user_id, 'reopenedAt', stamp,
+        'reopenReason', left(btrim(p_patch ->> 'reopenReason'), 500),
+        'previousSubmittedAt', cur -> 'submittedAt', 'previousSubmittedBy', cur -> 'submittedBy',
+        'previousSignature', cur -> 'signature');
+    end if;
+    if exists_row and coalesce((cur ->> 'submitted')::boolean, false) and not (p_patch ? 'submitted') then
+      raise exception 'This checklist is already submitted. Reopen it to make changes.' using errcode = '55000'; end if;
+    if (p_patch ->> 'submitted') = 'true' then
+      p_patch := p_patch || jsonb_build_object('submittedAt', stamp, 'submittedBy', me.user_id);
+    elsif (p_patch ->> 'submitted') = 'false' and not exists_row then
+      p_patch := p_patch || jsonb_build_object('reopenedAt', stamp);
+    end if;
+  elsif p_table = 'actions' then
+    if not exists_row then p_patch := p_patch || jsonb_build_object('createdAt', stamp, 'createdBy', me.user_id); end if;
+    if (p_patch ->> 'status') = 'Closed' and coalesce(cur ->> 'status', '') <> 'Closed' then
+      p_patch := p_patch || jsonb_build_object('closedAt', stamp); end if;
+  elsif p_table = 'audits' then
+    if exists_row then raise exception 'This audit is already logged' using errcode = '55000'; end if;
+    p_patch := p_patch || jsonb_build_object('doneAt', stamp, 'userId', me.user_id,
+      'doneDate', to_char(public.central_today(), 'YYYY-MM-DD'));
+  end if;
+
+  merged := public.jsonb_merge_patch(cur, p_patch);
+  v_day := case p_table when 'checks' then (merged ->> 'date')::date
+                        when 'actions' then (merged ->> 'date')::date
+                        else (merged ->> 'doneDate')::date end;
+  if v_day is null then raise exception 'Missing date' using errcode = '22023'; end if;
+
+  if p_table = 'checks' and me.role = 'director'
+     and (v_day > public.central_today() or v_day < public.central_today() - 1) then
+    raise exception 'Directors can only fill in today''s or yesterday''s checklist' using errcode = '42501'; end if;
+
+  execute format(
+    'insert into public.%I (id, dept, day, data, updated_at, updated_by) values ($1,$2,$3,$4,now(),$5)
+     on conflict (id) do update set data = excluded.data, updated_at = now(), updated_by = excluded.updated_by',
+    p_table) using p_id, v_dept, v_day, merged, me.user_id;
+  insert into public.change_log (user_id, table_name, doc_id, patch) values (me.user_id, p_table, p_id, p_patch);
+  return merged;
+end $$;

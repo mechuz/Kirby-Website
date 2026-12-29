@@ -1,18 +1,18 @@
 {
- "fetched_at": "2026-11-25T19:15:51Z",
+ "fetched_at": "2026-12-28T20:01:19Z",
  "sources": [
   {
    "name": "Senior Housing News",
    "url": "https://seniorhousingnews.com/feed/",
    "ok": true,
-   "count": 5,
+   "count": 7,
    "error": ""
   },
   {
    "name": "NIC MAP",
    "url": "https://www.nicmap.com/feed/",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": ""
   },
   {
@@ -68,14 +68,14 @@
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/mind_brain/alzheimer's.xml",
    "ok": true,
-   "count": 5,
+   "count": 4,
    "error": ""
   },
   {
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/health_medicine/healthy_aging.xml",
    "ok": true,
-   "count": 3,
+   "count": 2,
    "error": ""
   },
   {
@@ -89,7 +89,7 @@
    "name": "NPR Health",
    "url": "https://feeds.npr.org/1128/rss.xml",
    "ok": true,
-   "count": 2,
+   "count": 1,
    "error": ""
   },
   {
@@ -109,148 +109,148 @@
  ],
  "items": [
   {
-   "title": "Are You Prepared for an Emergency?",
-   "link": "https://www.argentum.org/are-you-prepared-for-an-emergency/",
-   "source": "Argentum",
-   "published": "2026-11-25T15:44:10Z"
-  },
-  {
-   "title": "Adopt-a-Senior program brings connection and warmth to the holidays for Detroit-area older adults – and eyes national growth this year",
-   "link": "https://www.argentum.org/adopt-a-senior-program-brings-connection-and-warmth-to-the-holidays-for-detroit-area-older-adults-and-eyes-national-growth-this-year/",
-   "source": "Argentum",
-   "published": "2026-11-25T14:37:28Z"
-  },
-  {
-   "title": "Holiday Food Safety in Senior Living Communities",
-   "link": "https://www.argentum.org/holiday-food-safety-in-senior-living-communities/",
-   "source": "Argentum",
-   "published": "2026-11-25T14:36:19Z"
-  },
-  {
-   "title": "What Senior Living Leaders Took From the 2026 Leadership Summit",
-   "link": "https://www.argentum.org/what-senior-living-leaders-took-from-the-2026-leadership-summit/",
-   "source": "Argentum",
-   "published": "2026-11-25T14:35:57Z"
-  },
-  {
-   "title": "New nose drops restore youthful memory and fight Alzheimer’s in aging mice",
-   "link": "https://www.sciencedaily.com/releases/2026/11/261123005337.htm",
-   "source": "ScienceDaily",
-   "published": "2026-11-24T23:31:52Z"
-  },
-  {
-   "title": "Affordable Senior Housing Operator Embrace Living Communities in Growth Mode, With Acquisitions, Renovations Planned",
-   "link": "https://seniorhousingnews.com/2026/11/24/affordable-senior-housing-operator-embrace-living-communities-in-growth-mode-with-acquisitions-renovations-planned/",
-   "source": "Senior Housing News",
-   "published": "2026-11-24T21:06:09Z"
-  },
-  {
-   "title": "‘Like Foraging in the Woods’: Adaptive Reuse Still Challenging for Senior Living Operators",
-   "link": "https://seniorhousingnews.com/2026/11/24/like-foraging-in-the-woods-adaptive-reuse-still-challenging-for-senior-living-operators/",
-   "source": "Senior Housing News",
-   "published": "2026-11-24T20:26:41Z"
-  },
-  {
-   "title": "Senior Living Deals, Uneven Occupancy Gains and Slow Development Shape Second Half of 2026",
-   "link": "https://seniorhousingnews.com/2026/11/23/senior-living-deals-uneven-occupancy-gains-and-slow-development-shape-second-half-of-2026/",
-   "source": "Senior Housing News",
-   "published": "2026-11-23T22:39:39Z"
-  },
-  {
-   "title": "What an Emergency Plan Looks Like in Practice",
-   "link": "https://www.argentum.org/what-an-emergency-plan-looks-like-in-practice/",
-   "source": "Argentum",
-   "published": "2026-11-23T20:13:13Z"
-  },
-  {
-   "title": "Argentum Leadership Summit Examines the Policies Shaping Senior Living",
-   "link": "https://www.argentum.org/argentum-leadership-summit-examines-the-policies-shaping-senior-living/",
-   "source": "Argentum",
-   "published": "2026-11-23T19:44:09Z"
-  },
-  {
-   "title": "Half the Ledger: Why Record Demand Hasn’t Produced Record Development",
-   "link": "https://www.argentum.org/half-the-ledger-why-record-demand-hasnt-produced-record-development/",
-   "source": "Argentum",
-   "published": "2026-11-23T19:06:19Z"
-  },
-  {
-   "title": "Making the Holidays a Time for Connection in Senior Living",
-   "link": "https://www.argentum.org/making-the-holidays-a-time-for-connection-in-senior-living/",
-   "source": "Argentum",
-   "published": "2026-11-23T18:58:00Z"
-  },
-  {
-   "title": "'Medicare for all' is back on the drawing board. Does it stand a better chance this time?",
-   "link": "https://www.npr.org/2026/11/23/nx-s1-6047706/health-medicare-for-all-chances",
+   "title": "Dementia symptoms can cause a psychiatric crisis. Healthcare systems aren't prepared",
+   "link": "https://www.npr.org/2026/12/27/nx-s1-6035816/dementia-psychiatric-crisis-suicide-alzheimers-aging-montana",
    "source": "NPR Health",
-   "published": "2026-11-23T16:00:49Z"
+   "published": "2026-12-27T12:00:00Z"
   },
   {
-   "title": "Medicare looks a bit different in 2027, so don't miss open enrollment",
-   "link": "https://www.npr.org/2026/11/22/nx-s1-6036735/medicare-open-enrollment-2027",
-   "source": "NPR Health",
-   "published": "2026-11-22T13:11:04Z"
-  },
-  {
-   "title": "Alzheimer’s breakthrough exposes a hidden flaw in the brain’s cleanup system",
-   "link": "https://www.sciencedaily.com/releases/2026/11/261120075600.htm",
-   "source": "ScienceDaily",
-   "published": "2026-11-22T03:00:27Z"
-  },
-  {
-   "title": "Senior Living Marketers Prepare for ‘Zero-Click Move-ins’ as Prospects Use AI Tools",
-   "link": "https://seniorhousingnews.com/2026/11/20/senior-living-marketers-prepare-for-zero-click-move-ins-as-prospects-use-ai-tools/",
+   "title": "9 Quotes That Defined Senior Living in 2026, Set the Stage for 2027",
+   "link": "https://seniorhousingnews.com/2026/12/23/9-quotes-that-defined-senior-living-in-2026-set-the-stage-for-2027/",
    "source": "Senior Housing News",
-   "published": "2026-11-20T20:19:13Z"
+   "published": "2026-12-23T17:05:11Z"
   },
   {
-   "title": "This simple habit is linked to a 33% lower risk of Alzheimer's",
-   "link": "https://www.sciencedaily.com/releases/2026/11/261118065536.htm",
-   "source": "ScienceDaily",
-   "published": "2026-11-20T12:06:07Z"
-  },
-  {
-   "title": "In the Pipeline: Cedarhurst Plans Latest Nebraska Development; Covenant Starts on Expansions",
-   "link": "https://seniorhousingnews.com/2026/11/19/in-the-pipeline-cedarhurst-plans-latest-nebraska-development-covenant-starts-on-expansions/",
+   "title": "Top 10 Senior Housing News Stories of 2026",
+   "link": "https://seniorhousingnews.com/2026/12/22/top-10-senior-housing-news-stories-of-2026/",
    "source": "Senior Housing News",
-   "published": "2026-11-19T22:13:14Z"
+   "published": "2026-12-22T22:12:01Z"
   },
   {
-   "title": "What’s Behind a Recent Spike in Early Social Security Claims?",
-   "link": "https://kffhealthnews.org/aging/social-security-early-claims-spike-doge-new-old-age/",
+   "title": "Beacon Hill’s Appreciation Show Has Residents Seeing Stars (and Butterflies!)",
+   "link": "https://www.argentum.org/beacon-hills-appreciation-show-has-residents-seeing-stars-and-butterflies/",
+   "source": "Argentum",
+   "published": "2026-12-22T20:15:28Z"
+  },
+  {
+   "title": "Stanford scientists discover a surprising seafood that may reverse signs of aging",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261221061308.htm",
+   "source": "ScienceDaily",
+   "published": "2026-12-22T15:37:12Z"
+  },
+  {
+   "title": "Senior Living Investors Rein in Cap Rate Expectations for 2027",
+   "link": "https://seniorhousingnews.com/2026/12/21/senior-living-investors-rein-in-cap-rate-expectations-for-2027/",
+   "source": "Senior Housing News",
+   "published": "2026-12-21T21:17:37Z"
+  },
+  {
+   "title": "How Lenders, Operators Work Together to Find Funding for New Projects",
+   "link": "https://seniorhousingnews.com/2026/12/21/how-lenders-operators-work-together-to-find-funding-for-new-projects/",
+   "source": "Senior Housing News",
+   "published": "2026-12-21T19:54:19Z"
+  },
+  {
+   "title": "Tenera Care Launches Tenera Connect to Bring AI-Powered Care and Operational Insights to Senior Living",
+   "link": "https://www.argentum.org/tenera-care-launches-tenera-connect-to-bring-ai-powered-care-and-operational-insights-to-senior-living/",
+   "source": "Argentum",
+   "published": "2026-12-21T18:55:43Z"
+  },
+  {
+   "title": "A Table for Every Memory: Local Restaurant Turns Date Night into a Dementia-Friendly Evening Out",
+   "link": "https://www.argentum.org/a-table-for-every-memory-local-restaurant-turns-date-night-into-a-dementia-friendly-evening-out/",
+   "source": "Argentum",
+   "published": "2026-12-21T18:51:31Z"
+  },
+  {
+   "title": "Oak Trace Resident Judy Wallace: A Career Ahead of Its Time and a Life Full of Possibilities",
+   "link": "https://www.argentum.org/oak-trace-resident-judy-wallace-a-career-ahead-of-its-time-and-a-life-full-of-possibilities/",
+   "source": "Argentum",
+   "published": "2026-12-21T18:42:41Z"
+  },
+  {
+   "title": "The Secret Ingredient: A Culinary Team with Heart",
+   "link": "https://www.argentum.org/the-secret-ingredient-a-culinary-team-with-heart/",
+   "source": "Argentum",
+   "published": "2026-12-21T18:39:04Z"
+  },
+  {
+   "title": "Boosting one protein helps the brain clear its own Alzheimer’s plaques",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261221073127.htm",
+   "source": "ScienceDaily",
+   "published": "2026-12-21T12:31:27Z"
+  },
+  {
+   "title": "Losing muscle as you age could signal a 42% higher risk of dementia",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261215075926.htm",
+   "source": "ScienceDaily",
+   "published": "2026-12-21T12:23:15Z"
+  },
+  {
+   "title": "75% of Assisted Living Residents In Survey Say They Don’t Always Get the Care They Need",
+   "link": "https://seniorhousingnews.com/2026/12/18/survey-75-of-assisted-living-residents-dont-always-get-the-care-they-need/",
+   "source": "Senior Housing News",
+   "published": "2026-12-18T20:55:04Z"
+  },
+  {
+   "title": "Movers and Shakers: National Development Promotes Managing Partner; Westminster Creates Position to Expand Services",
+   "link": "https://seniorhousingnews.com/2026/12/18/movers-and-shakers-national-development-promotes-managing-partner-westminster-creates-position-to-expand-services/",
+   "source": "Senior Housing News",
+   "published": "2026-12-18T20:50:13Z"
+  },
+  {
+   "title": "EPOCH Senior Living Reinforces Commitment to Dementia Care Excellence as Three Connecticut Communities Earn Purple Flag™ Reaccreditation",
+   "link": "https://www.argentum.org/epoch-senior-living-reinforces-commitment-to-dementia-care-excellence-as-three-connecticut-communities-earn-purple-flag-reaccreditation/",
+   "source": "Argentum",
+   "published": "2026-12-18T20:07:23Z"
+  },
+  {
+   "title": "Global Study Reveals Top Three Priorities for Aging Well",
+   "link": "https://www.argentum.org/global-study-reveals-top-three-priorities-for-aging-well/",
+   "source": "Argentum",
+   "published": "2026-12-18T20:00:16Z"
+  },
+  {
+   "title": "Argentum Launches I Love Senior Living Magazine to Help Families Explore Senior Living",
+   "link": "https://www.argentum.org/argentum-launches-i-love-senior-living-magazine-to-help-families-explore-senior-living/",
+   "source": "Argentum",
+   "published": "2026-12-18T19:56:56Z"
+  },
+  {
+   "title": "More Senior Living Operators, Tech Vendors Seeking Collaboration, Transparency in Partnerships",
+   "link": "https://seniorhousingnews.com/2026/12/18/more-senior-living-operators-tech-vendors-seeking-collaboration-transparency-in-partnerships/",
+   "source": "Senior Housing News",
+   "published": "2026-12-18T19:19:05Z"
+  },
+  {
+   "title": "AI could spot early signs of Alzheimer’s in under a minute",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261215225746.htm",
+   "source": "ScienceDaily",
+   "published": "2026-12-18T12:53:19Z"
+  },
+  {
+   "title": "Your voice may reveal how fast your brain and body are aging",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261213035442.htm",
+   "source": "ScienceDaily",
+   "published": "2026-12-18T10:47:39Z"
+  },
+  {
+   "title": "What Will Drive the Next Senior Housing Construction Cycle? NIC MAP at Argentum’s 2026 Leadership Summit",
+   "link": "https://www.nicmap.com/blog/senior-housing-construction-cycle/",
+   "source": "NIC MAP",
+   "published": "2026-12-15T21:22:11Z"
+  },
+  {
+   "title": "Simple amino acid supplement dramatically reduces Alzheimer’s damage in mice",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261214203101.htm",
+   "source": "ScienceDaily",
+   "published": "2026-12-15T10:38:55Z"
+  },
+  {
+   "title": "Dementia Fears Fuel an $11B Global Market for Unproven Brain Supplements",
+   "link": "https://kffhealthnews.org/aging/dementia-supplements-brain-memory-unproven-older-people-rfk-oz-fda-neuroscience/",
    "source": "KFF Health News",
-   "published": "2026-11-19T10:00:00Z"
-  },
-  {
-   "title": "MIT discovers that aging weakens the brain’s nighttime cleaning system",
-   "link": "https://www.sciencedaily.com/releases/2026/11/261114202137.htm",
-   "source": "ScienceDaily",
-   "published": "2026-11-18T12:06:44Z"
-  },
-  {
-   "title": "A little-known protein could be a powerful weapon against Alzheimer’s",
-   "link": "https://www.sciencedaily.com/releases/2026/11/261114202233.htm",
-   "source": "ScienceDaily",
-   "published": "2026-11-18T11:53:30Z"
-  },
-  {
-   "title": "Alzheimer’s may start shrinking two brain regions years before memory loss",
-   "link": "https://www.sciencedaily.com/releases/2026/11/261114202130.htm",
-   "source": "ScienceDaily",
-   "published": "2026-11-15T04:31:56Z"
-  },
-  {
-   "title": "Stanford scientists discover hidden brain signals that predict Alzheimer’s years before symptoms",
-   "link": "https://www.sciencedaily.com/releases/2026/11/261112230444.htm",
-   "source": "ScienceDaily",
-   "published": "2026-11-14T12:25:05Z"
-  },
-  {
-   "title": "Yale scientists reveal what really slows aging and what doesn't",
-   "link": "https://www.sciencedaily.com/releases/2026/11/261112230452.htm",
-   "source": "ScienceDaily",
-   "published": "2026-11-14T04:26:12Z"
+   "published": "2026-12-15T10:00:00Z"
   }
  ]
 }
