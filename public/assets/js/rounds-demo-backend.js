@@ -9,13 +9,14 @@
   window.KG_SURVEY = Object.assign({ url: "demo", anonKey: "demo", demo: true }, DB_CFG);
   var PREFIX = DB_CFG.storageKey || "kg-rounds-demo", DOMAIN = DB_CFG.staffDomain || "@staff.kirbygateliving.com";
 
-  var DB_KEY = PREFIX + "-db-v2", AUTH_KEY = PREFIX + "-auth", OUT_KEY = PREFIX + "-signedout";
+  var DB_KEY = PREFIX + "-db-v5", AUTH_KEY = PREFIX + "-auth", OUT_KEY = PREFIX + "-signedout";
   var TZ = "America/Chicago";
   var ITEMS = { nursing: 23, activities: 1, dietary: 14, maint: 28, admin: 37 };
   var USERS = {};
   USERS["partner" + DOMAIN] = { pw: "demo", id: "demo-partner", username: "partner", name: DB_CFG.leaderName || "Partner (demo)", role: "admin", depts: [] };
   USERS["don" + DOMAIN] = { pw: "demo", id: "demo-don", username: "don", name: "Director of Nursing (demo)", role: "director", depts: ["nursing"] };
   USERS["owner" + DOMAIN] = { pw: "demo", id: "demo-owner", username: "owner", name: "Owner (demo)", role: "viewer", depts: [] };
+  USERS["maintenance" + DOMAIN] = { pw: "demo", id: "demo-maintenance", username: "maintenance", name: "Maintenance Director (demo)", role: "director", depts: ["maint"] };
   USERS["dietary" + DOMAIN] = { pw: "demo", id: "demo-dietary", username: "dietary", name: "Dietary Director (demo)", role: "director", depts: ["dietary"] };
 
   function ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
@@ -31,35 +32,67 @@
   var seed = 20261125;
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
 
+  // Sample times for today are kept in the past, whatever time the demo is opened.
+  function past(day, h, m) {
+    var iso = centralISO(day, h, m); if (day !== today()) return iso;
+    var start = +new Date(centralISO(day, 0, 0)), now = Date.now(), want = +new Date(iso);
+    return want < now ? iso : new Date(start + (now - start) * ((want - start) / 86400000)).toISOString();
+  }
   function makeSample() {
     var db = { checks: {}, actions: {}, audits: {} }, t = today();
-    var who = { nursing: "DON (sample)", activities: "Activities Director (sample)", dietary: "Dietary Director (sample)", maint: "Maintenance Director (sample)", admin: "Administrator (sample)" };
-    for (var back = 13; back >= 0; back--) {
+    var who = { nursing: "Nursing Director", activities: "Activities Director", dietary: "Dining Manager", maint: "Maintenance Director", admin: "Executive Director" };
+    var LATE = { "2-maint": 1, "5-admin": 1, "9-dietary": 1 };
+    // Sample findings: checklist item, what was found, immediate fix, permanent fix.
+    var POOL = {
+      nursing: [[3, "New order not yet matched in the record", "Order matched and confirmed", "Check new orders at shift change"], [7, "Service plan not updated after a change", "Plan updated", "Review plans every Monday"], [9, "Staff assignment sheet incomplete", "Sheet completed", "Charge nurse signs each sheet"], [11, "Monthly summary missing", "Summary completed", "Track due dates on one list"], [15, "Prevention notes missing from handoff", "Notes shared with the shift", "Add notes to the handoff form"]],
+      dietary: [[6, "Two containers without date labels", "Items labeled", "Label station by the cooler"], [8, "Dishwasher test strip not logged", "Tested and logged", "Post the log at the machine"], [9, "Menu substitution not written down", "Substitution recorded", "Add a line to the daily menu"], [13, "Storage shelf needs cleaning", "Shelf cleaned", "Add shelf to the weekly list"], [14, "Closing log not signed", "Log completed", "Manager checks the log nightly"]],
+      maint: [[4, "Fire extinguisher blocked by a cart", "Cart moved", "Mark the floor area"], [6, "Boxes stacked near a sprinkler", "Boxes moved", "Mark the height limit on the wall"], [7, "Exit sign bulb out", "Bulb replaced", "Check signs every Friday"], [11, "Slow drain in a bathroom", "Drain cleared", "Service the line"], [16, "Handrail in a shower room needs cleaning", "Handrail cleaned", "Add to the daily route"], [20, "Linen shelf low", "Shelf restocked", "Raise the restock level"], [24, "Wet floor sign missing", "Sign placed", "Keep a sign on every cart"]],
+      admin: [[1, "Posted notice out of date", "New notice posted", "Review postings monthly"], [10, "Glove delivery late", "Extra stock moved in", "Add a second supplier"], [18, "Staff certificate due to expire", "Renewal requested", "Reminder 60 days ahead"], [19, "Orientation form incomplete", "Form completed", "Check forms on day one"], [20, "Two missing time punches", "Times confirmed", "Review punches daily"], [37, "Admissions file missing a signature", "Signature requested", "Checklist on every file"]]
+    };
+    var turn = { nursing: 0, dietary: 0, maint: 0, admin: 0 };
+    function act(id, dept, day, item, text, o) {
+      id = item ? day + "_" + dept + "_" + item : id;
+      db.actions[id] = { id: id, dept: dept, day: day, data: Object.assign({ dept: dept, date: day, item: item, itemText: text, status: "Open", urgent: false, createdAt: past(day, 9, 12), createdByName: who[dept], source: item ? "checklist" : "manual" }, o) };
+      if (item && db.checks[day + "_" + dept]) db.checks[day + "_" + dept].data.marks[item] = "NC";
+    }
+    for (var back = 29; back >= 0; back--) {
       var d = addDays(t, -back);
       Object.keys(ITEMS).forEach(function (dept, di) {
-        if (back === 0 && (dept === "admin" || dept === "activities")) return;           // not started yet today
-        var marks = {}, n = ITEMS[dept], upto = (back === 0 && dept === "maint") ? 17 : n; // in progress today
-        for (var i = 1; i <= upto; i++) { var r = rnd(); marks[i] = r < 0.05 ? "NC" : r < 0.12 ? "NA" : "C"; }
-        var doc = { date: d, dept: dept, marks: marks, reviewer: who[dept], updatedAt: centralISO(d, 13, 0) };
+        if (back === 0 && (dept === "admin" || dept === "activities")) return;            // not started yet today
+        var n = ITEMS[dept], upto = (back === 0 && dept === "maint") ? 17 : n, marks = {}; // in progress today
+        for (var i = 1; i <= upto; i++) marks[i] = rnd() < 0.06 ? "NA" : "C";
+        // points lost: fewer each week, so the readiness score rises
+        var off = back === 0 ? 0 : ({ nursing: 0.8, activities: 0, dietary: 0.8, maint: 2.6, admin: 2.6 })[dept] + Math.min(back, 14) * ({ nursing: 0.09, activities: 0, dietary: 0.07, maint: 0.11, admin: 0.13 })[dept];
+        off = Math.round(off); var found = Math.ceil(off / 3), open = off - found;
+        for (i = 0; i < open; i++) delete marks[({ nursing: 23, dietary: 12, maint: 28, admin: 36 })[dept] - i];
+        var doc = { date: d, dept: dept, marks: marks, reviewer: who[dept], updatedAt: past(d, 13, 0) };
         if (upto === n) {
-          var late = rnd() < 0.15, hh = late ? 14 : 13, mm = late ? 35 + Math.floor(rnd() * 20) : 10 + Math.floor(rnd() * 45);
-          doc.submitted = true; doc.submittedAt = centralISO(d, hh, mm); doc.signature = who[dept]; doc.urgentEscalated = "N/A";
+          var late = LATE[back + "-" + dept];
+          doc.submitted = true; doc.submittedAt = late ? past(d, 14, 41 + di * 3) : past(d, 13, 10 + Math.floor(rnd() * 45)); doc.signature = who[dept]; doc.urgentEscalated = "N/A";
         }
         db.checks[d + "_" + dept] = { id: d + "_" + dept, dept: dept, day: d, data: doc };
+        for (i = 0; i < found; i++) {
+          var f = POOL[dept][turn[dept]++ % POOL[dept].length], nx = addDays(d, 1);
+          act("", dept, d, f[0], "", { deficiency: f[1], safety: f[2], corrective: f[3], responsible: who[dept], targetDate: addDays(d, 3), status: "Closed", createdAt: past(d, 9 + i, 20), fixedAt: past(d, 11 + i, 5), fixedBy: who[dept], signedAt: past(d, 15, 10 + i * 6), signedBy: who[dept], closedAt: past(nx, 9, 5 + di * 4 + i), verifiedBy: "Executive Director", actualDate: nx });
+        }
       });
     }
-    function act(id, dept, day, item, text, deficiency, corrective, responsible, target, status, urgent) {
-      db.actions[id] = { id: id, dept: dept, day: day, data: { dept: dept, date: day, item: item, itemText: text, deficiency: deficiency, safety: urgent ? "Door closed and staff posted until repaired" : "", corrective: corrective, responsible: responsible, targetDate: target, status: status, urgent: !!urgent, createdAt: centralISO(day, 11, 20), source: "checklist" } };
-      db.checks[day + "_" + dept] && (db.checks[day + "_" + dept].data.marks[item] = "NC");
+    act("", "maint", t, 2, "Fire/smoke doors unobstructed and functioning; not improperly propped open.", { deficiency: "Fire door propped open", safety: "Door closed and checked", corrective: "New door closer", responsible: "Maintenance Director", targetDate: addDays(t, 2), status: "In Progress", urgent: true, fixedAt: past(t, 9, 40), fixedBy: "Maintenance Director" });
+    act("", "dietary", addDays(t, -4), 5, "Refrigerator and freezer temperatures documented; excursions addressed.", { deficiency: "Freezer log missing two readings", safety: "Temperature taken and logged", corrective: "Add the log to closing duties", responsible: "Dining Manager", targetDate: addDays(t, -1) });
+    act("", "admin", addDays(t, -2), 7, "Resident/family concerns assigned and tracked.", { deficiency: "Family concern not logged", safety: "Family called back", corrective: "Log every call the same day", responsible: "Executive Director", targetDate: addDays(t, 1) });
+    act("sample-light", "maint", addDays(t, -1), null, "", { deficiency: "Dining room light out", safety: "Lamp added", corrective: "New fixture", responsible: "Maintenance Director", targetDate: addDays(t, 3), status: "In Progress", fixedAt: past(addDays(t, -1), 14, 5), fixedBy: "Maintenance Director", signedAt: past(addDays(t, -1), 16, 30), signedBy: "Maintenance Director" });
+    // Past audits, so each one shows a history
+    function audit(id, dept, key, day, by) { var k = id + "_" + key; db.audits[k] = { id: k, dept: dept, day: day > addDays(t, -190) ? day : addDays(t, -190), data: { audit: id, period: key, dept: dept, doneBy: by, result: "No issues", note: "", doneAt: past(day, 10, 15), doneDate: day } }; }
+    function week(day) { var x = new Date(day + "T00:00:00Z"), w = (x.getUTCDay() + 6) % 7; x.setUTCDate(x.getUTCDate() - w + 3); var y = x.getUTCFullYear(), j = new Date(Date.UTC(y, 0, 4)); return y + "-W" + ("0" + (1 + Math.round(((x - j) / 864e5 - 3 + ((j.getUTCDay() + 6) % 7)) / 7))).slice(-2); }
+    [["wk-clin", "nursing"], ["wk-diet", "dietary"], ["wk-evs", "maint"]].forEach(function (a, i) { for (var w = i === 0 ? 1 : 0; w < 8; w++) { var dd = w ? addDays(t, -7 * w) : t; audit(a[0], a[1], week(dd), dd, who[a[1]]); } });
+    for (var m = 0; m < 8; m++) {
+      var y0 = +t.slice(0, 4), m0 = +t.slice(5, 7) - 1 - m, first = new Date(Date.UTC(y0, m0, 1)).toISOString().slice(0, 10), key = first.slice(0, 7);
+      if (m || +t.slice(8) >= 4) audit("mo-weights", "nursing", key, addDays(first, 3), who.nursing);
+      if (m) [["mo-summ", "nursing"], ["mo-maint", "maint"], ["mo-hr", "admin"], ["mo-qapi", "admin"]].forEach(function (a) { audit(a[0], a[1], key, addDays(first, 24), who[a[1]]); });
+      if (m) { var q0 = Math.floor((+t.slice(5, 7) - 1) / 3) - m, qy = y0 + Math.floor(q0 / 4), qq = ((q0 % 4) + 4) % 4; audit("q-isp", "nursing", qy + "-Q" + (qq + 1), new Date(Date.UTC(qy, qq * 3 + 2, 20)).toISOString().slice(0, 10), who.nursing); }
     }
-    act("a1", "maint", t, 2, "Fire/smoke doors unobstructed and functioning; not improperly propped open.", "Courtyard fire door found propped open with a wedge (sample)", "Remove wedge, install magnetic hold-open tied to alarm", "Maintenance Director", addDays(t, 2), "In Progress", true);
-    act("a2", "dietary", addDays(t, -4), 5, "Refrigerator and freezer temperatures documented; excursions addressed.", "Walk-in freezer log missing two evening readings (sample)", "Re-train evening cook; add log check to closing duties", "Dietary Director", addDays(t, -1), "Open", false);
-    act("a3", "nursing", addDays(t, -6), 6, "Skin findings, treatments, and overdue weekly skin assessments reviewed.", "Two weekly skin assessments overdue, Rooms 112 and 118 (sample)", "Complete assessments; add weekly reminder to shift report", "DON", addDays(t, -3), "Closed", false);
-    db.actions.a3.data.verifiedBy = "Administrator (sample)"; db.actions.a3.data.actualDate = addDays(t, -4);
-    act("a4", "admin", addDays(t, -2), 7, "Resident/family concerns assigned and tracked.", "Family concern from Room 204 not logged in the grievance binder (sample)", "Log concern, assign owner, call family back", "Administrator", addDays(t, 1), "Open", false);
-    var wk = function (d) { return d; };
-    db.audits["mo-maint_" + t.slice(0, 7)] = { id: "mo-maint_" + t.slice(0, 7), dept: "maint", day: addDays(t, -9), data: { audit: "mo-maint", period: t.slice(0, 7), dept: "maint", doneBy: "Maintenance Director (sample)", result: "No issues", note: "Fire drill, all shifts", doneAt: centralISO(addDays(t, -9), 10, 5), doneDate: addDays(t, -9) } };
-    db.audits["shift-med_" + t + "-D"] = { id: "shift-med_" + t + "-D", dept: "nursing", day: t, data: { audit: "shift-med", period: t + "-D", dept: "nursing", doneBy: "Charge nurse (sample)", result: "No issues", note: "", doneAt: centralISO(t, 14, 40), doneDate: t } };
+    db.audits["mo-maint_" + t.slice(0, 7)] = { id: "mo-maint_" + t.slice(0, 7), dept: "maint", day: t, data: { audit: "mo-maint", period: t.slice(0, 7), dept: "maint", doneBy: "Maintenance Director", result: "No issues", note: "Fire drill, all shifts", doneAt: past(t, 8, 5), doneDate: t } };
+    db.audits["shift-med_" + t + "-D"] = { id: "shift-med_" + t + "-D", dept: "nursing", day: t, data: { audit: "shift-med", period: t + "-D", dept: "nursing", doneBy: "Charge Nurse", result: "No issues", note: "", doneAt: past(t, 8, 40), doneDate: t } };
     return db;
   }
 
@@ -83,7 +116,7 @@
     if (u.role === "director" && u.depts.indexOf(dept) < 0) return err("42501", "Your account cannot change this department");
     ["updatedAt", "updatedBy", "submittedAt", "submittedBy", "createdAt", "createdBy", "doneAt", "closedAt",
      "reopenedBy", "reopenedAt", "previousSubmittedAt", "previousSubmittedBy", "previousSignature"].forEach(function (k) { delete patch[k]; });
-    var stamp = new Date().toISOString(); patch.updatedAt = stamp; patch.updatedBy = u.id;
+    var stamp = new Date().toISOString(); ["fixedAt", "signedAt", "returnedAt"].forEach(function (k) { if (patch[k]) patch[k] = stamp; }); patch.updatedAt = stamp; patch.updatedBy = u.id;
     if (table === "checks") {
       var wasSubmitted = !!(cur && cur.data.submitted);
       if (wasSubmitted && !("submitted" in patch)) return err("55000", "This checklist is already submitted. Reopen it to make changes.");

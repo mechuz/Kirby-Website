@@ -81,7 +81,8 @@ def write_rounds_sw():
     import hashlib, json
     pages = "".join((PUBLIC / d / "index.html").read_text() for d in ("rounds", "rounds/demo"))
     assets = sorted(set(re.findall(r'(?:src|href)="(/(?:assets|rounds)/[^"]+\.(?:js|css|png|webmanifest)(?:\?[^"]*)?)"', pages))
-                    | {"/assets/img/mock-survey-192.png"})
+                    | {"/assets/img/mock-survey-192.png"}
+                    | {f"/assets/fonts/outfit-{w}.ttf" for w in (400, 500, 600, 700)})
     src = (ROOT / "templates" / "rounds-sw.js").read_text()
     version = hashlib.sha256((src + pages).encode()).hexdigest()[:10]
     (PUBLIC / "rounds" / "sw.js").write_text(src.replace("{{version}}", version).replace("{{assets}}", json.dumps(assets)))
