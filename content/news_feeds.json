@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-28T20:01:19Z",
+ "fetched_at": "2026-12-29T17:16:08Z",
  "sources": [
   {
    "name": "Senior Housing News",
@@ -33,7 +33,7 @@
    "name": "KFF Health News",
    "url": "https://kffhealthnews.org/topics/aging/feed/",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": ""
   },
   {
@@ -55,7 +55,7 @@
    "url": "https://www.beingpatient.com/feed/",
    "ok": false,
    "count": 0,
-   "error": "ParseError: junk after document element: line 12, column 0"
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "name": "Alzheimer's News Today",
@@ -68,7 +68,7 @@
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/mind_brain/alzheimer's.xml",
    "ok": true,
-   "count": 4,
+   "count": 3,
    "error": ""
   },
   {
@@ -89,7 +89,7 @@
    "name": "NPR Health",
    "url": "https://feeds.npr.org/1128/rss.xml",
    "ok": true,
-   "count": 1,
+   "count": 2,
    "error": ""
   },
   {
@@ -108,6 +108,12 @@
   }
  ],
  "items": [
+  {
+   "title": "New blood test can detect changes associated with Alzheimer's disease",
+   "link": "https://www.npr.org/2026/12/28/nx-s1-6019546-e1/new-blood-test-can-detect-changes-associated-with-alzheimers-disease",
+   "source": "NPR Health",
+   "published": "2026-12-28T22:04:32Z"
+  },
   {
    "title": "Dementia symptoms can cause a psychiatric crisis. Healthcare systems aren't prepared",
    "link": "https://www.npr.org/2026/12/27/nx-s1-6035816/dementia-psychiatric-crisis-suicide-alzheimers-aging-montana",
@@ -239,18 +245,6 @@
    "link": "https://www.nicmap.com/blog/senior-housing-construction-cycle/",
    "source": "NIC MAP",
    "published": "2026-12-15T21:22:11Z"
-  },
-  {
-   "title": "Simple amino acid supplement dramatically reduces Alzheimer’s damage in mice",
-   "link": "https://www.sciencedaily.com/releases/2026/12/261214203101.htm",
-   "source": "ScienceDaily",
-   "published": "2026-12-15T10:38:55Z"
-  },
-  {
-   "title": "Dementia Fears Fuel an $11B Global Market for Unproven Brain Supplements",
-   "link": "https://kffhealthnews.org/aging/dementia-supplements-brain-memory-unproven-older-people-rfk-oz-fda-neuroscience/",
-   "source": "KFF Health News",
-   "published": "2026-12-15T10:00:00Z"
   }
  ]
 }
