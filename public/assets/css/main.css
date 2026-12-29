@@ -635,6 +635,7 @@ body { letter-spacing: -0.005em; }
 /* Plain gradient hero (reserve page) */
 .hero-plain { background: linear-gradient(120deg, #1f4d2b, #35703a 55%, #4e9a51); min-height: 260px; }
 .hero-plain::before { display: none; }
+.hero-plain .eyebrow { color: #f4fbe8; }
 
 /* Clickable price cards */
 a.price-card { text-decoration: none; color: inherit; cursor: pointer; }
@@ -727,6 +728,17 @@ a.price-card:hover .price-go { text-decoration: underline; }
 .finance-contacts strong { display: block; color: var(--navy); }
 .finance-contacts span { font-size: 0.95rem; }
 .finance-disclaimer { font-size: 0.9rem; color: #5c6a5e; }
+.resource-note { background: var(--ice); border-left: 4px solid var(--green); border-radius: 8px; padding: 0.9rem 1.1rem; margin-top: 1.5rem; }
+.resource-subhead { margin: 2.25rem 0 1rem; }
+.resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+.resource-card { background: #fff; border-radius: var(--radius); padding: 1.25rem 1.35rem; box-shadow: var(--shadow); }
+.resource-card h3 { font-size: 1.2rem; margin: 0 0 0.6rem; }
+.resource-card p { margin: 0 0 0.75rem; }
+.resource-meta { list-style: none; margin: 0 0 0.85rem; padding: 0; display: grid; gap: 0.3rem; }
+.resource-links { margin: 0; font-weight: 600; }
+.guide-block { background: #fff; border-radius: var(--radius); padding: 1.25rem 1.4rem; box-shadow: var(--shadow); margin-top: 1.15rem; scroll-margin-top: 7.5rem; }
+.guide-block h3 { margin: 0 0 0.6rem; }
+#local-resources, #caregiver-guides, #senior-news, #faq { scroll-margin-top: 7.5rem; }
 .finance-feature { display: flex; gap: 2rem; align-items: center; justify-content: space-between; flex-wrap: wrap; background: #fff; border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 2.5rem); box-shadow: var(--shadow); border-top: 4px solid var(--green-light); margin-bottom: 2.5rem; }
 .finance-feature > div { flex: 1 1 420px; }
 .finance-feature h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
