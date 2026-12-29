@@ -40,9 +40,14 @@
 .kgc-input button { border: 0; border-radius: 999px; padding: 0 1rem; background: var(--navy, #1f4d2b); color: #fff; font-family: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
 .kgc-note { margin: 0; padding: 0 0.9rem 0.6rem; font-size: 0.75rem; color: #5f6b60; }
 .kgc-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 700px) {
+  /* Sit above the Call / Book a Tour bar, including the iPhone home indicator. */
+  .kgc-launch { right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(84px + env(safe-area-inset-bottom, 0px)); padding: 0.7rem 1rem; font-size: 0.9rem; }
+  .kgc-panel { right: calc(8px + env(safe-area-inset-right, 0px)); left: calc(8px + env(safe-area-inset-left, 0px)); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); width: auto; height: min(560px, calc(100dvh - 180px)); }
+}
 @media (max-width: 520px) {
   /* Kept clear of the iPhone home indicator and rounded corners (safe-area insets). */
-  .kgc-launch { right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding: 0.7rem 1rem; font-size: 0.9rem; }
-  .kgc-panel { right: calc(8px + env(safe-area-inset-right, 0px)); left: calc(8px + env(safe-area-inset-left, 0px)); bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: auto; }
+  .kgc-launch { right: calc(12px + env(safe-area-inset-right, 0px)); }
+  .kgc-panel { right: calc(8px + env(safe-area-inset-right, 0px)); left: calc(8px + env(safe-area-inset-left, 0px)); width: auto; }
 }
 @media print { .kgc-launch, .kgc-panel { display: none !important; } }

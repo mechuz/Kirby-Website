@@ -111,7 +111,7 @@
   }
 
   var css = document.createElement("link");
-  css.rel = "stylesheet"; css.href = "/assets/css/chat.css?v=2";
+  css.rel = "stylesheet"; css.href = "/assets/css/chat.css?v=3";
   document.head.appendChild(css);
 
   var launcher = document.createElement("button");
