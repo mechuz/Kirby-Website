@@ -1,18 +1,18 @@
 {
- "fetched_at": "2026-12-29T17:16:08Z",
+ "fetched_at": "2026-12-30T17:00:05Z",
  "sources": [
   {
    "name": "Senior Housing News",
    "url": "https://seniorhousingnews.com/feed/",
    "ok": true,
-   "count": 7,
+   "count": 5,
    "error": ""
   },
   {
    "name": "NIC MAP",
    "url": "https://www.nicmap.com/feed/",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": ""
   },
   {
@@ -55,7 +55,7 @@
    "url": "https://www.beingpatient.com/feed/",
    "ok": false,
    "count": 0,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "error": "ParseError: junk after document element: line 12, column 0"
   },
   {
    "name": "Alzheimer's News Today",
@@ -68,7 +68,7 @@
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/mind_brain/alzheimer's.xml",
    "ok": true,
-   "count": 3,
+   "count": 4,
    "error": ""
   },
   {
@@ -89,7 +89,7 @@
    "name": "NPR Health",
    "url": "https://feeds.npr.org/1128/rss.xml",
    "ok": true,
-   "count": 2,
+   "count": 1,
    "error": ""
   },
   {
@@ -109,16 +109,16 @@
  ],
  "items": [
   {
+   "title": "A simple blood test catches 3 out of 4 Alzheimer’s diagnostic errors",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261229020635.htm",
+   "source": "ScienceDaily",
+   "published": "2026-12-30T12:56:44Z"
+  },
+  {
    "title": "New blood test can detect changes associated with Alzheimer's disease",
    "link": "https://www.npr.org/2026/12/28/nx-s1-6019546-e1/new-blood-test-can-detect-changes-associated-with-alzheimers-disease",
    "source": "NPR Health",
    "published": "2026-12-28T22:04:32Z"
-  },
-  {
-   "title": "Dementia symptoms can cause a psychiatric crisis. Healthcare systems aren't prepared",
-   "link": "https://www.npr.org/2026/12/27/nx-s1-6035816/dementia-psychiatric-crisis-suicide-alzheimers-aging-montana",
-   "source": "NPR Health",
-   "published": "2026-12-27T12:00:00Z"
   },
   {
    "title": "9 Quotes That Defined Senior Living in 2026, Set the Stage for 2027",
@@ -199,12 +199,6 @@
    "published": "2026-12-18T20:55:04Z"
   },
   {
-   "title": "Movers and Shakers: National Development Promotes Managing Partner; Westminster Creates Position to Expand Services",
-   "link": "https://seniorhousingnews.com/2026/12/18/movers-and-shakers-national-development-promotes-managing-partner-westminster-creates-position-to-expand-services/",
-   "source": "Senior Housing News",
-   "published": "2026-12-18T20:50:13Z"
-  },
-  {
    "title": "EPOCH Senior Living Reinforces Commitment to Dementia Care Excellence as Three Connecticut Communities Earn Purple Flag™ Reaccreditation",
    "link": "https://www.argentum.org/epoch-senior-living-reinforces-commitment-to-dementia-care-excellence-as-three-connecticut-communities-earn-purple-flag-reaccreditation/",
    "source": "Argentum",
@@ -223,12 +217,6 @@
    "published": "2026-12-18T19:56:56Z"
   },
   {
-   "title": "More Senior Living Operators, Tech Vendors Seeking Collaboration, Transparency in Partnerships",
-   "link": "https://seniorhousingnews.com/2026/12/18/more-senior-living-operators-tech-vendors-seeking-collaboration-transparency-in-partnerships/",
-   "source": "Senior Housing News",
-   "published": "2026-12-18T19:19:05Z"
-  },
-  {
    "title": "AI could spot early signs of Alzheimer’s in under a minute",
    "link": "https://www.sciencedaily.com/releases/2026/12/261215225746.htm",
    "source": "ScienceDaily",
@@ -239,12 +227,6 @@
    "link": "https://www.sciencedaily.com/releases/2026/12/261213035442.htm",
    "source": "ScienceDaily",
    "published": "2026-12-18T10:47:39Z"
-  },
-  {
-   "title": "What Will Drive the Next Senior Housing Construction Cycle? NIC MAP at Argentum’s 2026 Leadership Summit",
-   "link": "https://www.nicmap.com/blog/senior-housing-construction-cycle/",
-   "source": "NIC MAP",
-   "published": "2026-12-15T21:22:11Z"
   }
  ]
 }
