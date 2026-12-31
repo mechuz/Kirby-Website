@@ -213,3 +213,11 @@ html{background:var(--bg)}h1,h2,h3{color:inherit}
 @media print{.notice-foot,.install{display:none!important}}
 .tabs:empty{display:none}
 .rows.nav-rows li{padding:0}
+
+/* Leasing CRM button in the header: full label on wide screens, short on phones */
+.crm-pill { white-space: nowrap; flex: none; }
+.crm-pill .crm-short { display: none; }
+@media (max-width: 520px) {
+  .crm-pill .crm-long { display: none; }
+  .crm-pill .crm-short { display: inline; }
+}

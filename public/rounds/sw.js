@@ -2,9 +2,9 @@
    Keeps only the app's own public files (page shell, scripts, styles, icons) so it
    opens fast and shows a clear message offline. It never handles requests to the
    database, so no checklist, finding or resident information is stored here. */
-const CACHE = "daily-rounds-96ec9e6026";
+const CACHE = "daily-rounds-47083ed5f9";
 const PAGES = ["/rounds/", "/rounds/demo/"];
-const ASSETS = ["/assets/css/mock-survey.css?v=999c5ba1", "/assets/css/rounds-kirby.css?v=2152047c", "/assets/fonts/outfit-400.ttf", "/assets/fonts/outfit-500.ttf", "/assets/fonts/outfit-600.ttf", "/assets/fonts/outfit-700.ttf", "/assets/img/favicon-32.png", "/assets/img/kirby-mark.png", "/assets/img/mock-survey-180.png", "/assets/img/mock-survey-192.png", "/assets/js/mock-survey-config.js?v=3e3686b6", "/assets/js/mock-survey.js?v=86db9232", "/assets/js/rounds-demo-backend.js?v=d179741c", "/assets/js/vendor/supabase-2.119.2.js", "/rounds/manifest.webmanifest"];
+const ASSETS = ["/assets/css/mock-survey.css?v=999c5ba1", "/assets/css/rounds-kirby.css?v=caa48af9", "/assets/fonts/outfit-400.ttf", "/assets/fonts/outfit-500.ttf", "/assets/fonts/outfit-600.ttf", "/assets/fonts/outfit-700.ttf", "/assets/img/favicon-32.png", "/assets/img/kirby-mark.png", "/assets/img/mock-survey-180.png", "/assets/img/mock-survey-192.png", "/assets/js/mock-survey-config.js?v=3e3686b6", "/assets/js/mock-survey.js?v=a4c4c2d3", "/assets/js/rounds-demo-backend.js?v=d179741c", "/assets/js/vendor/supabase-2.119.2.js", "/rounds/manifest.webmanifest"];
 const KNOWN = new Set(ASSETS);
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(PAGES.concat(ASSETS).map(u => new Request(u, {cache:"reload"})))).then(() => self.skipWaiting()));
