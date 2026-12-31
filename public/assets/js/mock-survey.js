@@ -510,6 +510,7 @@ function renderStatus(){
   row.append(h("span", {class:"pill " + cls, title:"Sync status"}, h("span", {class:"dot"}), txt));
   if (IS_DEMO) row.append(h("span", {class:"pill demo-pill"}, "Sample data"));
   if (S.readOnly) row.append(h("span", {class:"pill"}, "View only"));
+  row.append(h("a", {class:"pill crm-pill", href:"https://kirby-gate-crm.vercel.app/", target:"_blank", rel:"noopener", title:"Open the Kirby Gate leasing CRM in a new tab"}, "Leasing CRM ↗"));
   row.append(h("a", {class:"pill who", href:"#account", title:"Your account"}, ic("account"), S.meName || "Account"));
   renderTabs();
 }
