@@ -476,6 +476,7 @@ def render_blog_index(posts):
     <p class="eyebrow">{BLOG_TITLE}</p>
     <h1>Guidance for families, from people who do this every day</h1>
     <p class="tagline">Plain answers about assisted living, memory care, paying for care, and daily life in our East Memphis community.</p>
+    <p class="tagline">Looking for care itself? See <a href="/memory-care/">memory care in Memphis</a> and <a href="/assisted-living/">assisted living in Memphis</a> at The Pointe at Kirby Gate.</p>
   </div>
 </section>
 <section class="section">
