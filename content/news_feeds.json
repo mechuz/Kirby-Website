@@ -1,11 +1,11 @@
 {
- "fetched_at": "2026-12-30T17:00:05Z",
+ "fetched_at": "2026-12-31T17:12:08Z",
  "sources": [
   {
    "name": "Senior Housing News",
    "url": "https://seniorhousingnews.com/feed/",
    "ok": true,
-   "count": 5,
+   "count": 6,
    "error": ""
   },
   {
@@ -109,6 +109,18 @@
  ],
  "items": [
   {
+   "title": "Distinctive Living Takes on $200M Renovation of Campus Formerly Used by Pfizer",
+   "link": "https://seniorhousingnews.com/2026/12/30/distinctive-living-takes-on-200m-renovation-of-campus-formerly-used-by-pfizer/",
+   "source": "Senior Housing News",
+   "published": "2026-12-30T20:05:28Z"
+  },
+  {
+   "title": "In the Pipeline: Active Adult Plan Unveiled in South Carolina; Life Plan Community Announced in Kentucky",
+   "link": "https://seniorhousingnews.com/2026/12/30/in-the-pipeline-active-adult-plan-unveiled-in-south-carolina-life-plan-community-announced-in-kentucky/",
+   "source": "Senior Housing News",
+   "published": "2026-12-30T18:00:00Z"
+  },
+  {
    "title": "A simple blood test catches 3 out of 4 Alzheimer’s diagnostic errors",
    "link": "https://www.sciencedaily.com/releases/2026/12/261229020635.htm",
    "source": "ScienceDaily",
@@ -191,12 +203,6 @@
    "link": "https://www.sciencedaily.com/releases/2026/12/261215075926.htm",
    "source": "ScienceDaily",
    "published": "2026-12-21T12:23:15Z"
-  },
-  {
-   "title": "75% of Assisted Living Residents In Survey Say They Don’t Always Get the Care They Need",
-   "link": "https://seniorhousingnews.com/2026/12/18/survey-75-of-assisted-living-residents-dont-always-get-the-care-they-need/",
-   "source": "Senior Housing News",
-   "published": "2026-12-18T20:55:04Z"
   },
   {
    "title": "EPOCH Senior Living Reinforces Commitment to Dementia Care Excellence as Three Connecticut Communities Earn Purple Flag™ Reaccreditation",
