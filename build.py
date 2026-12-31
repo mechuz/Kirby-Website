@@ -466,7 +466,7 @@ def render_post(p, posts):
 def render_blog_index(posts):
     import html as _h
     meta = {
-        "title": "Guides & Resources: Assisted Living & Memory Care Guides | The Pointe at Kirby Gate",
+        "title": "Family Caregiver Guides | The Pointe at Kirby Gate",
         "description": "Plain-language guides for families comparing assisted living and memory care in East Memphis: paying for care, what to look for on a tour, memory loss, and life at The Pointe at Kirby Gate.",
         "path": "/blog/", "nav": "blog",
     }
@@ -474,7 +474,7 @@ def render_blog_index(posts):
     body = f"""<section class="hero hero-page" style="background-image:url('{BLOG_INDEX_IMAGE}')">
   <div class="container">
     <p class="eyebrow">{BLOG_TITLE}</p>
-    <h1>Guidance for families, from people who do this every day</h1>
+    <h1>Family Caregiver Guides</h1>
     <p class="tagline">Plain answers about assisted living, memory care, paying for care, and daily life in our East Memphis community.</p>
     <p class="tagline">Looking for care itself? See <a href="/memory-care/">memory care in Memphis</a> and <a href="/assisted-living/">assisted living in Memphis</a> at The Pointe at Kirby Gate.</p>
   </div>
