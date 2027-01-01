@@ -65,6 +65,22 @@
     window.scrollTo(0, 0);
   }
 
+  // Count a tour only after the booking request actually went through.
+  // Spam-screened submissions still show the confirmation, but they are not leads.
+  function trackSuccessfulBooking() {
+    if (typeof gtag !== "function") return;
+    gtag("event", "generate_lead", {
+      event_category: "lead",
+      lead_source: "visit_booking",
+      transport_type: "beacon"
+    });
+    // Google Ads conversion "Tour booking (/visit/ page)" (ID 7898949491).
+    gtag("event", "conversion", {
+      send_to: "AW-18300279647/YoG6CPPOwbYdEN-2oJZE",
+      transport_type: "beacon"
+    });
+  }
+
   $("kv-form").addEventListener("submit", function (ev) {
     ev.preventDefault();
     if (!day) { msg("Please pick a day."); return; }
@@ -105,13 +121,12 @@
     ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) { if (q.get(k)) body.set(k, q.get(k)); });
     body.set("hp", $("kv-hp").value);
     body.set("el", String(Date.now() - loaded));
-    fetch(HOOK, { method: "POST", body: body }).then(function (r) {
-      if (!r.ok) throw new Error("status " + r.status);
-      if (typeof gtag === "function") {
-        gtag("event", "generate_lead", { event_category: "lead", lead_source: "visit_booking" });
-        // Google Ads conversion "Tour booking (/visit/ page)" (ID 7898949491), added 2026-11-11.
-        gtag("event", "conversion", { send_to: "AW-18300279647/YoG6CPPOwbYdEN-2oJZE" });
-      }
+    // Zapier's catch hook accepts the POST, but a browser CORS check can still
+    // reject the response and skip the conversion. no-cors matches the other
+    // lead forms: a resolved request is treated as sent, and a network failure
+    // still shows the call fallback and does not count a conversion.
+    fetch(HOOK, { method: "POST", mode: "no-cors", body: body }).then(function () {
+      trackSuccessfulBooking();
       if (typeof fbq === "function") {
         fbq("track", "Lead");
         fbq("track", "Schedule");
@@ -120,7 +135,7 @@
     }).catch(function () {
       btn.disabled = false;
       btn.textContent = "Book my visit";
-      msg("Sorry, that didn't go through. Please call or text (901) 247-5835 and we'll book it for you.");
+      msg("Sorry, that didn't go through. Please call (901) 753-3449 and we'll book it for you.");
     });
   });
 })();
