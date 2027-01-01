@@ -1,11 +1,11 @@
 {
- "fetched_at": "2026-12-31T17:12:08Z",
+ "fetched_at": "2027-01-01T17:25:24Z",
  "sources": [
   {
    "name": "Senior Housing News",
    "url": "https://seniorhousingnews.com/feed/",
    "ok": true,
-   "count": 6,
+   "count": 5,
    "error": ""
   },
   {
@@ -68,14 +68,14 @@
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/mind_brain/alzheimer's.xml",
    "ok": true,
-   "count": 4,
+   "count": 5,
    "error": ""
   },
   {
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/health_medicine/healthy_aging.xml",
    "ok": true,
-   "count": 2,
+   "count": 0,
    "error": ""
   },
   {
@@ -108,6 +108,12 @@
   }
  ],
  "items": [
+  {
+   "title": "Avoiding these three risk factors could mean living 13 more years without dementia",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261215075928.htm",
+   "source": "ScienceDaily",
+   "published": "2027-01-01T14:34:43Z"
+  },
   {
    "title": "Distinctive Living Takes on $200M Renovation of Campus Formerly Used by Pfizer",
    "link": "https://seniorhousingnews.com/2026/12/30/distinctive-living-takes-on-200m-renovation-of-campus-formerly-used-by-pfizer/",
@@ -163,12 +169,6 @@
    "published": "2026-12-21T21:17:37Z"
   },
   {
-   "title": "How Lenders, Operators Work Together to Find Funding for New Projects",
-   "link": "https://seniorhousingnews.com/2026/12/21/how-lenders-operators-work-together-to-find-funding-for-new-projects/",
-   "source": "Senior Housing News",
-   "published": "2026-12-21T19:54:19Z"
-  },
-  {
    "title": "Tenera Care Launches Tenera Connect to Bring AI-Powered Care and Operational Insights to Senior Living",
    "link": "https://www.argentum.org/tenera-care-launches-tenera-connect-to-bring-ai-powered-care-and-operational-insights-to-senior-living/",
    "source": "Argentum",
@@ -221,18 +221,6 @@
    "link": "https://www.argentum.org/argentum-launches-i-love-senior-living-magazine-to-help-families-explore-senior-living/",
    "source": "Argentum",
    "published": "2026-12-18T19:56:56Z"
-  },
-  {
-   "title": "AI could spot early signs of Alzheimer’s in under a minute",
-   "link": "https://www.sciencedaily.com/releases/2026/12/261215225746.htm",
-   "source": "ScienceDaily",
-   "published": "2026-12-18T12:53:19Z"
-  },
-  {
-   "title": "Your voice may reveal how fast your brain and body are aging",
-   "link": "https://www.sciencedaily.com/releases/2026/12/261213035442.htm",
-   "source": "ScienceDaily",
-   "published": "2026-12-18T10:47:39Z"
   }
  ]
 }
