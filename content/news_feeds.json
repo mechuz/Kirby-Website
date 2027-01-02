@@ -1,5 +1,5 @@
 {
- "fetched_at": "2027-01-01T17:25:24Z",
+ "fetched_at": "2027-01-02T16:16:28Z",
  "sources": [
   {
    "name": "Senior Housing News",
@@ -19,7 +19,7 @@
    "name": "Argentum",
    "url": "https://www.argentum.org/feed/",
    "ok": true,
-   "count": 8,
+   "count": 5,
    "error": ""
   },
   {
@@ -68,7 +68,7 @@
    "name": "ScienceDaily",
    "url": "https://www.sciencedaily.com/rss/mind_brain/alzheimer's.xml",
    "ok": true,
-   "count": 5,
+   "count": 6,
    "error": ""
   },
   {
@@ -89,7 +89,7 @@
    "name": "NPR Health",
    "url": "https://feeds.npr.org/1128/rss.xml",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": ""
   },
   {
@@ -108,6 +108,12 @@
   }
  ],
  "items": [
+  {
+   "title": "A radical new Alzheimer’s drug could restore memory by reprogramming brain cells",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261215225747.htm",
+   "source": "ScienceDaily",
+   "published": "2027-01-02T10:13:10Z"
+  },
   {
    "title": "Avoiding these three risk factors could mean living 13 more years without dementia",
    "link": "https://www.sciencedaily.com/releases/2026/12/261215075928.htm",
@@ -131,12 +137,6 @@
    "link": "https://www.sciencedaily.com/releases/2026/12/261229020635.htm",
    "source": "ScienceDaily",
    "published": "2026-12-30T12:56:44Z"
-  },
-  {
-   "title": "New blood test can detect changes associated with Alzheimer's disease",
-   "link": "https://www.npr.org/2026/12/28/nx-s1-6019546-e1/new-blood-test-can-detect-changes-associated-with-alzheimers-disease",
-   "source": "NPR Health",
-   "published": "2026-12-28T22:04:32Z"
   },
   {
    "title": "9 Quotes That Defined Senior Living in 2026, Set the Stage for 2027",
@@ -203,24 +203,6 @@
    "link": "https://www.sciencedaily.com/releases/2026/12/261215075926.htm",
    "source": "ScienceDaily",
    "published": "2026-12-21T12:23:15Z"
-  },
-  {
-   "title": "EPOCH Senior Living Reinforces Commitment to Dementia Care Excellence as Three Connecticut Communities Earn Purple Flag™ Reaccreditation",
-   "link": "https://www.argentum.org/epoch-senior-living-reinforces-commitment-to-dementia-care-excellence-as-three-connecticut-communities-earn-purple-flag-reaccreditation/",
-   "source": "Argentum",
-   "published": "2026-12-18T20:07:23Z"
-  },
-  {
-   "title": "Global Study Reveals Top Three Priorities for Aging Well",
-   "link": "https://www.argentum.org/global-study-reveals-top-three-priorities-for-aging-well/",
-   "source": "Argentum",
-   "published": "2026-12-18T20:00:16Z"
-  },
-  {
-   "title": "Argentum Launches I Love Senior Living Magazine to Help Families Explore Senior Living",
-   "link": "https://www.argentum.org/argentum-launches-i-love-senior-living-magazine-to-help-families-explore-senior-living/",
-   "source": "Argentum",
-   "published": "2026-12-18T19:56:56Z"
   }
  ]
 }
